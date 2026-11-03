@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Midcentury Atomic / Landing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;700&family=Yellowtail&family=Hanken+Grotesk:wght@400;700&display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+/* theme:start */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-*: initial;
+  --color-bg: #F6EBD4;
+  --color-surface: #FFF8E8;
+  --color-ink: #23302F;
+  --color-muted: #59625B;
+  --color-line: #E0CFA9;
+  --color-edge: #857659;
+  --color-accent: #C23A1E;
+  --color-accent-press: #9E2E16;
+  --color-accent-ink: #FFF8E8;
+  --color-teal: #17696B;
+  --color-teal-tint: #C9E2DA;
+  --color-panel: #17696B;
+  --color-panel-tint: #C9E2DA;
+  --color-panel-ink: #FFF8E8;
+  --color-mustard: #E3A921;
+  --color-mustard-tint: #F5DE9E;
+
+  --font-display: "League Spartan", ui-sans-serif, sans-serif;
+  --font-script: "Yellowtail", cursive;
+  --font-body: "Hanken Grotesk", ui-sans-serif, sans-serif;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.5rem;
+  --text-lg--line-height: 1.25;
+  --text-xl: 2.25rem;
+  --text-xl--line-height: 1.1;
+  --text-2xl: 3.375rem;
+  --text-2xl--line-height: 1;
+  --text-display: 5.0625rem;
+  --text-display--line-height: 0.98;
+  --text-hero: 7.625rem;
+  --text-hero--line-height: 0.95;
+
+  --radius-*: initial;
+  --radius-nick: 0.5rem;
+  --radius-tile: 2rem;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+
+  --ease-bounce-soft: cubic-bezier(0.3, 1.3, 0.6, 1);
+}
+
+@utility tile-corners { border-radius: var(--radius-tile) var(--radius-nick) var(--radius-tile) var(--radius-nick); }
+@utility sputnik { background-color: currentColor; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' stroke='black' stroke-width='2'><path d='M100 100L194.0 100.0M188.0 100.0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M100 100L153.7 131.0M149.7 131.0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M100 100L147.0 181.4M141.0 181.4a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M100 100L100.0 162.0M96.0 162.0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M100 100L53.0 181.4M47.0 181.4a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M100 100L46.3 131.0M42.3 131.0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M100 100L6.0 100.0M0.0 100.0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M100 100L46.3 69.0M42.3 69.0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M100 100L53.0 18.6M47.0 18.6a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M100 100L100.0 38.0M96.0 38.0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M100 100L147.0 18.6M141.0 18.6a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M100 100L153.7 69.0M149.7 69.0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M88 100a12 12 0 1 0 24 0a12 12 0 1 0-24 0'/></svg>") center / contain no-repeat; }
+@utility boomerang { background-color: currentColor; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'><path d='M8 98C22 44 74 8 150 6C186 5 200 34 170 46C134 60 116 76 106 102C98 120 72 118 58 104C44 92 26 96 16 110C8 118 4 108 8 98Z'/></svg>") center / contain no-repeat; }
+
+@layer base {
+  .dark {
+    --color-bg: #12282B;
+    --color-surface: #1B3639;
+    --color-ink: #F6EBD4;
+    --color-muted: #AEBBAF;
+    --color-line: #2F4E50;
+    --color-edge: #7C9491;
+    --color-accent: #FF7A55;
+    --color-accent-press: #FF9B7D;
+    --color-accent-ink: #12282B;
+    --color-teal: #5CC4BE;
+    --color-teal-tint: #1D4A4C;
+    --color-panel: #1D4A4C;
+    --color-panel-tint: #2F7F80;
+    --color-panel-ink: #F6EBD4;
+    --color-mustard: #F0BE3E;
+    --color-mustard-tint: #4A4220;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+/* theme:end */
+  </style>
+</head>
+<body>
+  <!-- snippet:start -->
+  <header class="relative flex min-h-[68px] items-center justify-between gap-4 border-b-2 border-ink bg-bg px-4 md:min-h-20 md:px-8">
+      <a href="#" class="inline-flex min-h-11 items-center gap-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">
+        <svg aria-hidden="true" viewBox="0 0 32 32" class="size-8 shrink-0 text-accent" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M16 2v28M2 16h28M6 6l20 20M26 6 6 26"/><circle cx="16" cy="16" r="3.5"/></svg>
+        <span class="whitespace-nowrap font-script text-xl leading-none text-accent">Starlite</span>
+      </a>
+      <nav aria-label="Main" class="hidden lg:block">
+        <ul class="flex items-center gap-10">
+          <li><a href="#" class="inline-flex min-h-11 items-center text-base font-bold text-ink underline decoration-transparent hover:decoration-edge underline-offset-8 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Rooms</a></li>
+          <li><a href="#" class="inline-flex min-h-11 items-center text-base font-bold text-ink underline decoration-transparent hover:decoration-edge underline-offset-8 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">The pool</a></li>
+          <li><a href="#" class="inline-flex min-h-11 items-center text-base font-bold text-ink underline decoration-transparent hover:decoration-edge underline-offset-8 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Getting here</a></li>
+          <li><a href="#" class="inline-flex min-h-11 items-center text-base font-bold text-ink underline decoration-transparent hover:decoration-edge underline-offset-8 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Diner</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <span class="hidden md:block"><a href="#" class="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full font-body text-base font-bold transition-colors duration-200 ease-bounce-soft border-2 border-ink px-6 text-ink hover:bg-mustard-tint active:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Reserve</a></span>
+        <details class="group lg:hidden">
+          <summary class="grid size-11 cursor-pointer list-none place-items-center text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden">
+            <span class="sr-only">Menu</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18" class="group-open:hidden"/><path d="M5 5l14 14M19 5 5 19" class="hidden group-open:block"/></svg>
+          </summary>
+          <nav aria-label="Main, mobile" class="absolute inset-x-0 top-full z-10 border-b-2 border-ink bg-bg px-4">
+            <ul class="flex flex-col">
+              <li><a href="#" class="flex min-h-14 items-center font-display text-lg font-bold text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Rooms</a></li>
+              <li><a href="#" class="flex min-h-14 items-center border-t-2 border-line font-display text-lg font-bold text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">The pool</a></li>
+              <li><a href="#" class="flex min-h-14 items-center border-t-2 border-line font-display text-lg font-bold text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Getting here</a></li>
+              <li><a href="#" class="flex min-h-14 items-center border-t-2 border-line font-display text-lg font-bold text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Diner</a></li>
+              <li class="border-t-2 border-line py-4 md:hidden"><a href="#" class="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full font-body text-base font-bold transition-colors duration-200 ease-bounce-soft border-2 border-ink px-6 text-ink hover:bg-mustard-tint active:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink w-full">Reserve</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </header>
+  <main>
+    <section class="grid lg:min-h-[47.5rem] lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+      <div class="relative h-80 overflow-hidden rounded-br-[7.5rem] bg-panel lg:order-2 lg:h-auto lg:rounded-br-none lg:rounded-tl-[15rem]">
+        <span aria-hidden="true" class="absolute -right-16 -top-20 size-64 rounded-full bg-mustard lg:-right-28 lg:-top-28 lg:size-[26rem]"></span>
+        <span aria-hidden="true" class="sputnik absolute left-7 top-3 size-36 text-panel-ink lg:left-14 lg:top-16 lg:size-60"></span>
+        <span aria-hidden="true" class="boomerang absolute -right-5 bottom-2 h-24 w-40 text-accent lg:-right-12 lg:bottom-4 lg:h-48 lg:w-80"></span>
+        <div class="tile-corners absolute bottom-5 left-5 flex w-60 flex-col items-center gap-1 border-3 border-mustard bg-bg px-4 py-3 lg:bottom-28 lg:left-8 lg:w-[calc(100%-4rem)] lg:max-w-[26rem] lg:border-4 lg:py-6">
+          <div aria-hidden="true" class="hidden gap-3 lg:flex"><span class="size-3 rounded-full bg-mustard"></span><span class="size-3 rounded-full bg-mustard"></span><span class="size-3 rounded-full bg-mustard"></span><span class="size-3 rounded-full bg-mustard"></span><span class="size-3 rounded-full bg-mustard"></span><span class="size-3 rounded-full bg-mustard"></span><span class="size-3 rounded-full bg-mustard"></span><span class="size-3 rounded-full bg-mustard"></span><span class="size-3 rounded-full bg-mustard"></span><span class="size-3 rounded-full bg-mustard"></span><span class="size-3 rounded-full bg-mustard"></span><span class="size-3 rounded-full bg-mustard"></span></div>
+          <p class="font-script text-2xl leading-tight text-accent lg:text-display lg:leading-tight">Vacancy</p>
+          <p class="font-display text-xs font-bold uppercase tracking-[0.08em] text-ink">Rooms from $84 a night</p>
+        </div>
+      </div>
+      <div class="flex flex-col justify-center gap-5 px-4 py-8 md:p-12 lg:gap-6 lg:p-16">
+        <p class="font-display text-xs font-bold uppercase tracking-[0.08em] text-teal">Old Route 9, mile 212</p>
+        <h1 class="font-display text-2xl font-bold text-ink md:max-[1399px]:text-display min-[1400px]:text-hero">Sleep where<br>the neon<br>is on.</h1>
+        <p class="max-w-xl text-base text-ink md:text-lg">Twelve ground-floor rooms, a heated pool and a diner that serves pie until the sign goes off. You park at your own door.</p>
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+          <a href="#" class="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full font-body text-base font-bold transition-colors duration-200 ease-bounce-soft bg-accent px-6 text-accent-ink hover:bg-accent-press active:bg-accent-press focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Book a room</a>
+          <a href="#" class="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full font-body text-base font-bold transition-colors duration-200 ease-bounce-soft px-2 text-ink underline decoration-edge decoration-2 underline-offset-4 hover:decoration-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">See the rooms</a>
+        </div>
+      </div>
+    </section>
+    <svg aria-hidden="true" class="block h-7 w-full" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="band-landing" width="84" height="28" patternUnits="userSpaceOnUse"><path d="M14 4l10 10-10 10L4 14z" class="fill-accent"/><path d="M42 4l10 10-10 10-10-10z" class="fill-teal"/><path d="M70 4l10 10-10 10-10-10z" class="fill-mustard"/></pattern></defs><rect width="100%" height="100%" fill="url(#band-landing)"/></svg>
+
+    <section aria-labelledby="rooms-title" class="grid gap-8 px-4 py-12 md:px-12 md:py-20 lg:grid-cols-[25rem_minmax(0,1fr)] lg:gap-16 lg:px-16 lg:py-24">
+      <div class="flex flex-col gap-6">
+        <h2 id="rooms-title" class="font-display text-xl font-bold text-ink md:text-2xl">Pick your door</h2>
+        <article class="tile-corners flex flex-col overflow-hidden bg-surface ">
+        <div aria-hidden="true" class="relative h-44 overflow-hidden bg-teal-tint">
+          <span class="absolute -right-12 -top-14 size-48 rounded-full bg-mustard"></span>
+          <span class="sputnik absolute left-8 top-4 size-36 text-teal"></span>
+          <span class="boomerang absolute bottom-0 right-10 h-20 w-32 text-accent"></span>
+        </div>
+        <div class="flex flex-col gap-2 p-6">
+          <h3 class="font-display text-lg font-bold text-ink"><a href="#" class="underline decoration-transparent underline-offset-4 hover:decoration-edge focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Poolside double</a></h3>
+          <p class="text-sm text-muted">Sliding door to the water and a chair with your number on it.</p>
+          <div class="mt-1 flex items-center justify-between gap-3"><p class="text-base font-bold tabular-nums text-ink">$118 a night</p><span class="inline-flex h-7 items-center whitespace-nowrap rounded-full px-3 text-xs font-bold bg-teal-tint text-teal dark:text-ink">Vacancy</span></div>
+        </div>
+      </article>
+      </div>
+      <ul class="flex flex-col">
+        <li class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 border-b-2 border-line py-4 md:grid-cols-[auto_minmax(0,1fr)_7rem_5rem] md:gap-x-6 md:py-6">
+          <span class="relative grid size-[72px] shrink-0 place-items-center"><span aria-hidden="true" class="absolute size-[50px] rotate-45 rounded-nick bg-teal"></span><span class="relative font-display text-lg font-bold text-surface"><span class="sr-only">Room </span>3</span></span>
+          <div class="min-w-0"><h3 class="font-display text-lg font-bold text-ink md:text-xl"><a href="#" class="underline decoration-transparent underline-offset-4 hover:decoration-edge focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Courtyard single</a></h3><p class="hidden text-base text-muted md:block">A quiet room facing the oleander, for one traveller.</p></div>
+          <div class="hidden md:block"><span class="inline-flex h-7 items-center whitespace-nowrap rounded-full px-3 text-xs font-bold border-2 border-ink text-ink">1 guest</span></div>
+          <p class="text-right font-display text-lg font-bold tabular-nums text-ink">$84</p>
+        </li>
+        <li class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 border-b-2 border-line py-4 md:grid-cols-[auto_minmax(0,1fr)_7rem_5rem] md:gap-x-6 md:py-6">
+          <span class="relative grid size-[72px] shrink-0 place-items-center"><span aria-hidden="true" class="absolute size-[50px] rotate-45 rounded-nick bg-teal"></span><span class="relative font-display text-lg font-bold text-surface"><span class="sr-only">Room </span>7</span></span>
+          <div class="min-w-0"><h3 class="font-display text-lg font-bold text-ink md:text-xl"><a href="#" class="underline decoration-transparent underline-offset-4 hover:decoration-edge focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Family cabana</a></h3><p class="hidden text-base text-muted md:block">Two beds, a kitchenette and a table on the terrace.</p></div>
+          <div class="hidden md:block"><span class="inline-flex h-7 items-center whitespace-nowrap rounded-full px-3 text-xs font-bold border-2 border-ink text-ink">4 guests</span></div>
+          <p class="text-right font-display text-lg font-bold tabular-nums text-ink">$164</p>
+        </li>
+        <li class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 border-b-2 border-line py-4 md:grid-cols-[auto_minmax(0,1fr)_7rem_5rem] md:gap-x-6 md:py-6">
+          <span class="relative grid size-[72px] shrink-0 place-items-center"><span aria-hidden="true" class="absolute size-[50px] rotate-45 rounded-nick bg-teal"></span><span class="relative font-display text-lg font-bold text-surface"><span class="sr-only">Room </span>12</span></span>
+          <div class="min-w-0"><h3 class="font-display text-lg font-bold text-ink md:text-xl"><a href="#" class="underline decoration-transparent underline-offset-4 hover:decoration-edge focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">The Satellite suite</a></h3><p class="hidden text-base text-muted md:block">The corner room under the sign, with a curved sofa.</p></div>
+          <div class="hidden md:block"><span class="inline-flex h-7 items-center whitespace-nowrap rounded-full px-3 text-xs font-bold bg-mustard-tint text-ink">Pool side</span></div>
+          <p class="text-right font-display text-lg font-bold tabular-nums text-ink">$210</p>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-label="The lodge in figures" class="px-4 pb-12 md:px-12 md:pb-20 lg:px-16 lg:pb-24">
+      <div class="grid gap-3 md:grid-cols-[minmax(0,1fr)_15rem] lg:grid-cols-[minmax(0,1fr)_15rem_14rem]">
+        <div class="tile-corners relative h-72 overflow-hidden bg-panel md:row-span-2 md:h-auto md:min-h-[26rem]">
+          <span aria-hidden="true" class="absolute -bottom-24 left-[15%] h-72 w-[75%] rounded-[50%] bg-panel-tint"></span>
+          <span aria-hidden="true" class="boomerang absolute right-[6%] top-[30%] h-20 w-36 text-mustard md:right-[12%] md:top-[14%] md:h-36 md:w-60"></span>
+          <p class="absolute left-7 top-5 font-script text-2xl text-panel-ink">The pool</p>
+        </div>
+        <div class="flex min-h-40 flex-col justify-end gap-1 rounded-tile bg-mustard-tint p-6"><p class="font-display text-xl font-bold tabular-nums text-ink">78°F</p><p class="text-sm text-ink">Water, all summer</p></div>
+        <div class="flex min-h-40 flex-col justify-end gap-1 rounded-tile bg-surface p-6 md:col-start-2"><p class="font-display text-xl font-bold tabular-nums text-ink">12</p><p class="text-sm text-ink">Rooms, all ground floor</p></div>
+        <div class="flex min-h-40 flex-col justify-between gap-6 rounded-[0.5rem_2rem_0.5rem_2rem] border-2 border-ink bg-surface p-6 md:col-span-2 lg:col-span-1 lg:col-start-3 lg:row-span-2 lg:row-start-1"><p class="font-script text-xl text-teal">Diner</p><p class="text-base text-ink">Eggs from 7 am. Pie until the neon goes off.</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="rate-title" class="grid gap-8 px-4 pb-12 md:px-12 md:pb-20 lg:grid-cols-[25rem_minmax(0,1fr)] lg:gap-16 lg:px-16 lg:pb-24">
+      <div class="flex flex-col gap-3">
+        <h2 id="rate-title" class="font-display text-xl font-bold text-ink">The rate is the rate</h2>
+        <p class="text-base text-ink">No resort fee, no parking charge. Pay at the desk when you leave, the way it has always worked here.</p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[30rem] border-collapse text-left">
+          <caption class="sr-only">Nightly rates by room</caption>
+          <thead>
+            <tr class="border-b-2 border-ink font-display text-xs font-bold uppercase tracking-[0.08em] text-ink">
+              <th scope="col" class="h-10 font-bold">Room</th><th scope="col" class="w-20 font-bold">Sleeps</th><th scope="col" class="w-28 font-bold">Weeknight</th><th scope="col" class="w-24 font-bold">Weekend</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="h-13 border-b-2 border-line text-base tabular-nums text-ink"><th scope="row" class="font-bold">Courtyard single</th><td>1</td><td>$84</td><td>$96</td></tr>
+            <tr class="h-13 border-b-2 border-line text-base tabular-nums text-ink"><th scope="row" class="font-bold">Poolside double</th><td>2</td><td>$118</td><td>$136</td></tr>
+            <tr class="h-13 border-b-2 border-line text-base tabular-nums text-ink"><th scope="row" class="font-bold">Family cabana</th><td>4</td><td>$164</td><td>$188</td></tr>
+            <tr class="h-13 border-b-2 border-line text-base tabular-nums text-ink"><th scope="row" class="font-bold">The Satellite suite</th><td>2</td><td>$210</td><td>$240</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="light-title" class="dark relative flex flex-col justify-center gap-4 overflow-hidden bg-bg px-4 py-12 md:min-h-[30rem] md:px-12 lg:p-16">
+      <span aria-hidden="true" class="sputnik absolute right-[4%] top-1/2 hidden size-80 -translate-y-1/2 text-mustard md:block lg:size-[22.5rem]"></span>
+      <span aria-hidden="true" class="boomerang absolute bottom-3 right-[32%] hidden h-40 w-64 text-teal lg:block"></span>
+      <h2 id="light-title" class="relative font-display text-xl font-bold text-ink md:text-display">We leave the <span class="block font-script text-display font-normal leading-[1.35] text-accent md:text-hero md:leading-[1.35]">light on</span></h2>
+      <a href="#" class="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full font-body text-base font-bold transition-colors duration-200 ease-bounce-soft bg-accent px-6 text-accent-ink hover:bg-accent-press active:bg-accent-press focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink relative self-stretch sm:self-start">Reserve a room</a>
+    </section>
+  </main>
+  <footer class="flex flex-col gap-2 px-4 py-6 md:flex-row md:items-center md:justify-between md:px-12 lg:px-16">
+    <a href="#" class="inline-flex min-h-11 items-center gap-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">
+        <svg aria-hidden="true" viewBox="0 0 32 32" class="size-8 shrink-0 text-accent" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M16 2v28M2 16h28M6 6l20 20M26 6 6 26"/><circle cx="16" cy="16" r="3.5"/></svg>
+        <span class="whitespace-nowrap font-script text-xl leading-none text-accent">Starlite</span>
+      </a>
+    <p class="text-sm text-muted">212 Old Route 9. Front desk open until midnight.</p>
+    <a href="tel:5550142" class="inline-flex min-h-11 items-center text-base font-bold tabular-nums text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">555 0142</a>
+  </footer>
+  <!-- snippet:end -->
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Midcentury Atomic / Navbar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;700&family=Yellowtail&family=Hanken+Grotesk:wght@400;700&display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+/* theme:start */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-*: initial;
+  --color-bg: #F6EBD4;
+  --color-surface: #FFF8E8;
+  --color-ink: #23302F;
+  --color-muted: #59625B;
+  --color-line: #E0CFA9;
+  --color-edge: #857659;
+  --color-accent: #C23A1E;
+  --color-accent-press: #9E2E16;
+  --color-accent-ink: #FFF8E8;
+  --color-teal: #17696B;
+  --color-teal-tint: #C9E2DA;
+  --color-panel: #17696B;
+  --color-panel-tint: #C9E2DA;
+  --color-panel-ink: #FFF8E8;
+  --color-mustard: #E3A921;
+  --color-mustard-tint: #F5DE9E;
+
+  --font-display: "League Spartan", ui-sans-serif, sans-serif;
+  --font-script: "Yellowtail", cursive;
+  --font-body: "Hanken Grotesk", ui-sans-serif, sans-serif;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.5rem;
+  --text-lg--line-height: 1.25;
+  --text-xl: 2.25rem;
+  --text-xl--line-height: 1.1;
+  --text-2xl: 3.375rem;
+  --text-2xl--line-height: 1;
+  --text-display: 5.0625rem;
+  --text-display--line-height: 0.98;
+  --text-hero: 7.625rem;
+  --text-hero--line-height: 0.95;
+
+  --radius-*: initial;
+  --radius-nick: 0.5rem;
+  --radius-tile: 2rem;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+
+  --ease-bounce-soft: cubic-bezier(0.3, 1.3, 0.6, 1);
+}
+
+@utility tile-corners { border-radius: var(--radius-tile) var(--radius-nick) var(--radius-tile) var(--radius-nick); }
+@utility sputnik { background-color: currentColor; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' stroke='black' stroke-width='2'><path d='M100 100L194.0 100.0M188.0 100.0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M100 100L153.7 131.0M149.7 131.0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M100 100L147.0 181.4M141.0 181.4a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M100 100L100.0 162.0M96.0 162.0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M100 100L53.0 181.4M47.0 181.4a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M100 100L46.3 131.0M42.3 131.0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M100 100L6.0 100.0M0.0 100.0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M100 100L46.3 69.0M42.3 69.0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M100 100L53.0 18.6M47.0 18.6a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M100 100L100.0 38.0M96.0 38.0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M100 100L147.0 18.6M141.0 18.6a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M100 100L153.7 69.0M149.7 69.0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M88 100a12 12 0 1 0 24 0a12 12 0 1 0-24 0'/></svg>") center / contain no-repeat; }
+@utility boomerang { background-color: currentColor; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'><path d='M8 98C22 44 74 8 150 6C186 5 200 34 170 46C134 60 116 76 106 102C98 120 72 118 58 104C44 92 26 96 16 110C8 118 4 108 8 98Z'/></svg>") center / contain no-repeat; }
+
+@layer base {
+  .dark {
+    --color-bg: #12282B;
+    --color-surface: #1B3639;
+    --color-ink: #F6EBD4;
+    --color-muted: #AEBBAF;
+    --color-line: #2F4E50;
+    --color-edge: #7C9491;
+    --color-accent: #FF7A55;
+    --color-accent-press: #FF9B7D;
+    --color-accent-ink: #12282B;
+    --color-teal: #5CC4BE;
+    --color-teal-tint: #1D4A4C;
+    --color-panel: #1D4A4C;
+    --color-panel-tint: #2F7F80;
+    --color-panel-ink: #F6EBD4;
+    --color-mustard: #F0BE3E;
+    --color-mustard-tint: #4A4220;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+/* theme:end */
+  </style>
+</head>
+<body class="p-6">
+  <!-- snippet:start -->
+  <div class="flex flex-col gap-10">
+    <header class="relative flex min-h-[68px] items-center justify-between gap-4 border-b-2 border-ink bg-bg px-4 md:min-h-20 md:px-8">
+      <a href="#" class="inline-flex min-h-11 items-center gap-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">
+        <svg aria-hidden="true" viewBox="0 0 32 32" class="size-8 shrink-0 text-accent" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M16 2v28M2 16h28M6 6l20 20M26 6 6 26"/><circle cx="16" cy="16" r="3.5"/></svg>
+        <span class="whitespace-nowrap font-script text-xl leading-none text-accent">Starlite</span>
+      </a>
+      <nav aria-label="Main" class="hidden lg:block">
+        <ul class="flex items-center gap-10">
+          <li><a href="#" class="inline-flex min-h-11 items-center text-base font-bold text-ink underline decoration-transparent hover:decoration-edge underline-offset-8 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Rooms</a></li>
+          <li><a href="#" class="inline-flex min-h-11 items-center text-base font-bold text-ink underline decoration-transparent hover:decoration-edge underline-offset-8 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">The pool</a></li>
+          <li><a href="#" class="inline-flex min-h-11 items-center text-base font-bold text-ink underline decoration-transparent hover:decoration-edge underline-offset-8 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Getting here</a></li>
+          <li><a href="#" class="inline-flex min-h-11 items-center text-base font-bold text-ink underline decoration-transparent hover:decoration-edge underline-offset-8 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Diner</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <span class="hidden md:block"><a href="#" class="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full font-body text-base font-bold transition-colors duration-200 ease-bounce-soft border-2 border-ink px-6 text-ink hover:bg-mustard-tint active:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Reserve</a></span>
+        <details class="group lg:hidden">
+          <summary class="grid size-11 cursor-pointer list-none place-items-center text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden">
+            <span class="sr-only">Menu</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18" class="group-open:hidden"/><path d="M5 5l14 14M19 5 5 19" class="hidden group-open:block"/></svg>
+          </summary>
+          <nav aria-label="Main, mobile" class="absolute inset-x-0 top-full z-10 border-b-2 border-ink bg-bg px-4">
+            <ul class="flex flex-col">
+              <li><a href="#" class="flex min-h-14 items-center font-display text-lg font-bold text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Rooms</a></li>
+              <li><a href="#" class="flex min-h-14 items-center border-t-2 border-line font-display text-lg font-bold text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">The pool</a></li>
+              <li><a href="#" class="flex min-h-14 items-center border-t-2 border-line font-display text-lg font-bold text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Getting here</a></li>
+              <li><a href="#" class="flex min-h-14 items-center border-t-2 border-line font-display text-lg font-bold text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Diner</a></li>
+              <li class="border-t-2 border-line py-4 md:hidden"><a href="#" class="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full font-body text-base font-bold transition-colors duration-200 ease-bounce-soft border-2 border-ink px-6 text-ink hover:bg-mustard-tint active:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink w-full">Reserve</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <div class="flex flex-col gap-2 lg:hidden">
+      <p class="font-display text-xs font-bold uppercase tracking-[0.08em] text-muted">Mobile menu, open</p>
+      <div class="relative min-h-80">
+        <div class="relative flex min-h-[68px] items-center justify-between gap-4 border-b-2 border-ink px-4">
+          <a href="#" class="inline-flex min-h-11 items-center gap-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">
+        <svg aria-hidden="true" viewBox="0 0 32 32" class="size-8 shrink-0 text-accent" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M16 2v28M2 16h28M6 6l20 20M26 6 6 26"/><circle cx="16" cy="16" r="3.5"/></svg>
+        <span class="whitespace-nowrap font-script text-xl leading-none text-accent">Starlite</span>
+      </a>
+          <details open class="group">
+            <summary class="grid size-11 cursor-pointer list-none place-items-center text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden">
+              <span class="sr-only">Close menu</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg>
+            </summary>
+            <nav aria-label="Main, mobile example" class="absolute inset-x-0 top-full border-b-2 border-ink bg-bg px-4">
+              <ul class="flex flex-col">
+                <li><a href="#" aria-current="page" class="flex min-h-14 items-center justify-between font-display text-lg font-bold text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Rooms <span class="font-body text-xs text-accent">You are here</span></a></li>
+                <li><a href="#" class="flex min-h-14 items-center border-t-2 border-line font-display text-lg font-bold text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">The pool</a></li>
+                <li><a href="#" class="flex min-h-14 items-center border-t-2 border-line font-display text-lg font-bold text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Getting here</a></li>
+                <li><a href="#" class="flex min-h-14 items-center border-t-2 border-line font-display text-lg font-bold text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Diner</a></li>
+              </ul>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- snippet:end -->
+</body>
+</html>
