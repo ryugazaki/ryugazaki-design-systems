@@ -38,6 +38,12 @@ describe('helpers', () => {
     expect(tileSpan(6)).toBe(tileSpan(0));
   });
 
+  it('stretches a last tile that would otherwise sit alone in its row', () => {
+    expect(tileSpan(10, 11)).toBe('col-span-2 md:col-span-4');
+    expect(tileSpan(10, 12)).toBe(tileSpan(4));
+    expect(tileSpan(9, 10)).toBe(tileSpan(3));
+  });
+
   it('pads entry numbers', () => {
     expect(padNumber(2)).toBe('02');
   });

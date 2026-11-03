@@ -25,8 +25,13 @@ const SPANS = [
   'col-span-2 md:col-span-3',
 ];
 
-export function tileSpan(index: number): string {
-  return SPANS[index % SPANS.length];
+const ALONE_IN_ROW = 4;
+
+/** A last tile at position 4 would leave its row three columns short, so it takes the whole row. */
+export function tileSpan(index: number, total = Infinity): string {
+  const position = index % SPANS.length;
+  if (index === total - 1 && position === ALONE_IN_ROW) return 'col-span-2 md:col-span-4';
+  return SPANS[position];
 }
 
 export function padNumber(n: number): string {

@@ -110,6 +110,6 @@ export class Catalog {
   }
 
   protected span(index: number): string {
-    return tileSpan(index);
+    return tileSpan(index, this.visible().length);
   }
 }
