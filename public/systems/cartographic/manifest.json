@@ -1,0 +1,244 @@
+{
+  "slug": "cartographic",
+  "number": 11,
+  "name": "Cartographic",
+  "tagline": "Read the interface like a survey sheet.",
+  "description": "A system drawn from topographic maps. Paper tones, contour lines as the only texture, place names in italic serif and measurements in mono. One magenta route line carries every primary action and selected state.",
+  "tags": [
+    "light",
+    "editorial",
+    "outdoor",
+    "data",
+    "textured"
+  ],
+  "defaultMode": "light",
+  "useCases": [
+    "outdoor and travel products",
+    "route and logistics planners",
+    "field research and survey tools",
+    "data-rich editorial sites"
+  ],
+  "fonts": [
+    {
+      "family": "Alegreya",
+      "role": "headings, body text and italic place names",
+      "weights": [
+        400,
+        500,
+        700
+      ],
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Spline+Sans+Mono:wght@400;600&display=swap"
+    },
+    {
+      "family": "Spline Sans Mono",
+      "role": "measurements, labels and buttons",
+      "weights": [
+        400,
+        600
+      ],
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Spline+Sans+Mono:wght@400;600&display=swap"
+    }
+  ],
+  "typeScale": {
+    "ratio": 1.414,
+    "steps": {
+      "xs": "12px",
+      "sm": "14px",
+      "base": "16px",
+      "lg": "23px",
+      "xl": "32px",
+      "2xl": "45px",
+      "display": "64px",
+      "hero": "90px"
+    }
+  },
+  "palette": [
+    {
+      "token": "--color-bg",
+      "light": "#F2EEE0",
+      "dark": "#11181A",
+      "role": "map paper"
+    },
+    {
+      "token": "--color-surface",
+      "light": "#FAF7EC",
+      "dark": "#18211F",
+      "role": "raised sheets and fields"
+    },
+    {
+      "token": "--color-ink",
+      "light": "#1D2A26",
+      "dark": "#E9E4D2",
+      "role": "spruce ink text"
+    },
+    {
+      "token": "--color-muted",
+      "light": "#55615A",
+      "dark": "#A3ACA4",
+      "role": "secondary text"
+    },
+    {
+      "token": "--color-line",
+      "light": "#D5CAB0",
+      "dark": "#303B37",
+      "role": "hairline rules"
+    },
+    {
+      "token": "--color-edge",
+      "light": "#857B66",
+      "dark": "#748078",
+      "role": "control edges that need 3:1"
+    },
+    {
+      "token": "--color-contour",
+      "light": "#A8946C",
+      "dark": "#52665B",
+      "role": "contour lines, decorative only"
+    },
+    {
+      "token": "--color-accent",
+      "light": "#B0135F",
+      "dark": "#F06AA5",
+      "role": "route magenta: the route line, the primary action, the selected state"
+    },
+    {
+      "token": "--color-accent-press",
+      "light": "#8E0E4C",
+      "dark": "#F68BBA",
+      "role": "hovered and pressed route"
+    },
+    {
+      "token": "--color-accent-ink",
+      "light": "#FAF7EC",
+      "dark": "#11181A",
+      "role": "text on route magenta"
+    },
+    {
+      "token": "--color-water",
+      "light": "#2A6585",
+      "dark": "#7FB6D1",
+      "role": "lake names and water badges"
+    },
+    {
+      "token": "--color-water-tint",
+      "light": "#D5E4E6",
+      "dark": "#16303A",
+      "role": "water fill"
+    },
+    {
+      "token": "--color-forest",
+      "light": "#42683D",
+      "dark": "#8FBF86",
+      "role": "woodland names and badges"
+    },
+    {
+      "token": "--color-forest-tint",
+      "light": "#DFE6C9",
+      "dark": "#1C2C22",
+      "role": "woodland fill"
+    }
+  ],
+  "allowedGradients": [],
+  "rules": {
+    "do": [
+      "Reserve route magenta for the route line, the one primary action and the selected state",
+      "Set place names in italic Alegreya and measurements in Spline Sans Mono with tabular numerals",
+      "Use the contour-lines utility as the only texture, always behind content",
+      "Show maps as windows on one shared 1440 by 900 sheet so the contours and the route stay aligned",
+      "Build depth from tint fills and 1px rules"
+    ],
+    "dont": [
+      "Do not use shadows or radii above 2px, except round waypoints and map fills",
+      "Do not run contour lines behind body text that needs close reading",
+      "Do not use water or forest colours for actions",
+      "Do not draw decorative compasses, pins or mountain icons",
+      "Do not set measurements in the serif outside headline figures"
+    ]
+  },
+  "components": [
+    {
+      "id": "button",
+      "name": "Button",
+      "file": "components/button.html",
+      "notes": "Primary is a route magenta fill with a mono label; secondary is a 1px edge outline; ghost is an underlined label. All 44 px tall with a 2 px radius."
+    },
+    {
+      "id": "input",
+      "name": "Input",
+      "file": "components/input.html",
+      "notes": "Mono label above, typed value in serif. Errors take a 2 px route edge and a message saying what to fix."
+    },
+    {
+      "id": "select",
+      "name": "Select",
+      "file": "components/select.html",
+      "notes": "The input field with a chevron; a native select with the option list left to the platform."
+    },
+    {
+      "id": "checkbox-toggle",
+      "name": "Checkbox and toggle",
+      "file": "components/checkbox-toggle.html",
+      "notes": "Square checkbox filled with route magenta when on. The toggle is a stretch of trail with a round waypoint that moves along it."
+    },
+    {
+      "id": "badge",
+      "name": "Badge",
+      "file": "components/badge.html",
+      "notes": "Mono labels for grades and map features. Tints come straight from the water and forest map fills."
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "file": "components/card.html",
+      "notes": "A route sheet: a window on the map, an italic place name, then three measurements in mono."
+    },
+    {
+      "id": "navbar",
+      "name": "Navbar",
+      "file": "components/navbar.html",
+      "notes": "Wordmark on a survey marker, widely spaced mono links, one outline action. Mobile menu is a details disclosure with italic rows."
+    },
+    {
+      "id": "modal",
+      "name": "Modal and sheet",
+      "file": "components/modal.html",
+      "notes": "A flat sheet over a contour backdrop with a coordinate above the title. Rises from the bottom edge on phones, floats from md up."
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "file": "components/table.html",
+      "notes": "A route card with tabular mono figures, italic place names and generous rows. Scrolls sideways on narrow screens."
+    },
+    {
+      "id": "bento",
+      "name": "Bento grid",
+      "file": "components/bento.html",
+      "notes": "The map takes the room, figures take the corners, and a tall water tile holds the note."
+    },
+    {
+      "id": "empty-state",
+      "name": "Empty state",
+      "file": "components/empty-state.html",
+      "notes": "An unsurveyed patch of map, one plain sentence, one ghost action."
+    },
+    {
+      "id": "toast",
+      "name": "Toast",
+      "file": "components/toast.html",
+      "notes": "A waypoint dot and a short status in a hairline bar. Failures take a 2 px route edge and a retry."
+    }
+  ],
+  "pages": [
+    {
+      "id": "landing",
+      "name": "Landing",
+      "file": "pages/landing.html"
+    },
+    {
+      "id": "app",
+      "name": "Route planner",
+      "file": "pages/app.html"
+    }
+  ]
+}
