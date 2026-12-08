@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Porcelain Clinic / Table</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Figtree:wght@400;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+/* theme:start */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-*: initial;
+  --color-bg: #F7F1EE;
+  --color-surface: #FFFCFA;
+  --color-ink: #2B1B20;
+  --color-muted: #6E5B60;
+  --color-line: #E8DAD5;
+  --color-edge: #9A8288;
+  --color-accent: #9E3354;
+  --color-accent-press: #7F2742;
+  --color-accent-ink: #FFFCFA;
+  --color-blush: #F3DCD8;
+  --color-blush-deep: #E7BFB9;
+  --color-sage: #44624F;
+  --color-sage-tint: #DCE7DF;
+
+  --font-display: "Cormorant Garamond", ui-serif, serif;
+  --font-body: "Figtree", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.4375rem;
+  --text-lg--line-height: 1.3;
+  --text-xl: 2rem;
+  --text-xl--line-height: 1.15;
+  --text-2xl: 2.8125rem;
+  --text-2xl--line-height: 1.05;
+  --text-display: 4rem;
+  --text-display--line-height: 1;
+  --text-hero: 5.625rem;
+  --text-hero--line-height: 0.95;
+
+  --radius-*: initial;
+  --radius-tick: 0.375rem;
+  --radius-soft: 0.75rem;
+  --radius-card: 1.5rem;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@utility arch { border-radius: 9999px 9999px 0 0; }
+@utility droplet { background-color: currentColor; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140'><path d='M50 0C50 0 6 58 6 92a44 44 0 0 0 88 0C94 58 50 0 50 0Z'/></svg>") center / contain no-repeat; }
+@utility graduation { background-color: currentColor; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='24'><path d='M0.5 0v24M12.5 0v8M24.5 0v8M36.5 0v14M48.5 0v8' stroke='black'/></svg>") left top / 60px 24px repeat-x; }
+
+@layer base {
+  .dark {
+    --color-bg: #1C1416;
+    --color-surface: #261C1F;
+    --color-ink: #F5EBE7;
+    --color-muted: #BCA9AD;
+    --color-line: #3B2D31;
+    --color-edge: #8C7680;
+    --color-accent: #EE93AB;
+    --color-accent-press: #F5B2C3;
+    --color-accent-ink: #1C1416;
+    --color-blush: #3A2A2E;
+    --color-blush-deep: #5A3D44;
+    --color-sage: #97C1A6;
+    --color-sage-tint: #23362B;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-variant-numeric: lining-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+/* theme:end */
+  </style>
+</head>
+<body class="p-6">
+  <!-- snippet:start -->
+  <section class="flex max-w-4xl flex-col gap-3">
+    <div class="flex flex-wrap items-baseline justify-between gap-2"><h2 class="font-display text-xl font-medium text-ink">What it costs</h2><p class="text-sm text-muted">Per session, products included.</p></div>
+    <div class="overflow-x-auto">
+        <table class="w-full min-w-[34rem] border-collapse text-left">
+          <caption class="sr-only">Treatments with length, usual course and price per session</caption>
+          <thead>
+            <tr class="border-b border-ink font-mono text-xs uppercase tracking-[0.12em] text-ink">
+              <th scope="col" class="h-10 font-normal">Treatment</th><th scope="col" class="w-24 font-normal">Time</th><th scope="col" class="w-28 font-normal">Usual course</th><th scope="col" class="w-24 text-right font-normal">Per session</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-line text-ink"><th scope="row" class="py-3 pr-4 font-normal"><span class="block font-display text-lg font-medium">First consultation</span><span class="block text-sm text-muted">A doctor looks, asks, and writes you a plan</span></th><td class="font-mono text-sm">30 min</td><td class="font-mono text-sm">1</td><td class="text-right font-mono text-base">$40</td></tr>
+            <tr class="border-b border-line text-ink"><th scope="row" class="py-3 pr-4 font-normal"><span class="block font-display text-lg font-medium">Hydrating facial</span><span class="block text-sm text-muted">Cleanse, mild exfoliation, hyaluronic mask</span></th><td class="font-mono text-sm">60 min</td><td class="font-mono text-sm">1</td><td class="text-right font-mono text-base">$70</td></tr>
+            <tr class="border-b border-line text-ink"><th scope="row" class="py-3 pr-4 font-normal"><span class="block font-display text-lg font-medium">Gentle peel</span><span class="block text-sm text-muted">Mandelic acid for dull skin and early marks</span></th><td class="font-mono text-sm">45 min</td><td class="font-mono text-sm">3 to 4</td><td class="text-right font-mono text-base">$95</td></tr>
+            <tr class="border-b border-line text-ink"><th scope="row" class="py-3 pr-4 font-normal"><span class="block font-display text-lg font-medium">Acne clearing programme</span><span class="block text-sm text-muted">Peel, extraction and a home routine</span></th><td class="font-mono text-sm">50 min</td><td class="font-mono text-sm">6</td><td class="text-right font-mono text-base">$110</td></tr>
+            <tr class="border-b border-line text-ink"><th scope="row" class="py-3 pr-4 font-normal"><span class="block font-display text-lg font-medium">Laser toning</span><span class="block text-sm text-muted">Q-switched laser for uneven pigment</span></th><td class="font-mono text-sm">30 min</td><td class="font-mono text-sm">5 to 8</td><td class="text-right font-mono text-base">$160</td></tr>
+          </tbody>
+        </table>
+      </div>
+    <p class="text-sm text-muted">The course length is a guess until a doctor has seen your skin.</p>
+  </section>
+  <!-- snippet:end -->
+</body>
+</html>

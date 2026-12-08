@@ -1,0 +1,236 @@
+{
+  "slug": "porcelain-clinic",
+  "number": 13,
+  "name": "Porcelain Clinic",
+  "tagline": "Soft on the skin, exact on paper.",
+  "description": "A dermatologist-led beauty clinic. Porcelain and blush with one deep rose for the booking button, arched frames like a treatment room doorway, and a mono face for every dose, minute and price. The pipette scale is the only ornament. At night the room dims to cocoa and the rose turns to a lit pink.",
+  "tags": [
+    "light",
+    "soft",
+    "clinical",
+    "beauty",
+    "booking"
+  ],
+  "defaultMode": "light",
+  "useCases": [
+    "aesthetic and dermatology clinics",
+    "salon and spa booking",
+    "skincare brands with a clinical voice",
+    "patient intake forms"
+  ],
+  "fonts": [
+    {
+      "family": "Cormorant Garamond",
+      "role": "headings, treatment names and figures",
+      "weights": [
+        500,
+        600
+      ],
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    },
+    {
+      "family": "Figtree",
+      "role": "body text, labels and buttons",
+      "weights": [
+        400,
+        600
+      ],
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    },
+    {
+      "family": "IBM Plex Mono",
+      "role": "doses, durations, times, prices and eyebrow labels",
+      "weights": [
+        400,
+        500
+      ],
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    }
+  ],
+  "typeScale": {
+    "ratio": 1.414,
+    "steps": {
+      "xs": "12px",
+      "sm": "14px",
+      "base": "16px",
+      "lg": "23px",
+      "xl": "32px",
+      "2xl": "45px",
+      "display": "64px",
+      "hero": "90px"
+    }
+  },
+  "palette": [
+    {
+      "token": "--color-bg",
+      "light": "#F7F1EE",
+      "dark": "#1C1416",
+      "role": "porcelain by day, cocoa after dark"
+    },
+    {
+      "token": "--color-surface",
+      "light": "#FFFCFA",
+      "dark": "#261C1F",
+      "role": "cards, fields and the booking summary"
+    },
+    {
+      "token": "--color-ink",
+      "light": "#2B1B20",
+      "dark": "#F5EBE7",
+      "role": "text and firm control edges"
+    },
+    {
+      "token": "--color-muted",
+      "light": "#6E5B60",
+      "dark": "#BCA9AD",
+      "role": "secondary text and eyebrow labels"
+    },
+    {
+      "token": "--color-line",
+      "light": "#E8DAD5",
+      "dark": "#3B2D31",
+      "role": "hairline rules and resting card edges"
+    },
+    {
+      "token": "--color-edge",
+      "light": "#9A8288",
+      "dark": "#8C7680",
+      "role": "field edges, the pipette scale and off toggles, all at 3:1"
+    },
+    {
+      "token": "--color-accent",
+      "light": "#9E3354",
+      "dark": "#EE93AB",
+      "role": "deep rose: the one booking action, selected day, focus ring, errors"
+    },
+    {
+      "token": "--color-accent-press",
+      "light": "#7F2742",
+      "dark": "#F5B2C3",
+      "role": "hovered and pressed rose"
+    },
+    {
+      "token": "--color-accent-ink",
+      "light": "#FFFCFA",
+      "dark": "#1C1416",
+      "role": "text on rose"
+    },
+    {
+      "token": "--color-blush",
+      "light": "#F3DCD8",
+      "dark": "#3A2A2E",
+      "role": "arch panels, hover fills and the selected treatment"
+    },
+    {
+      "token": "--color-blush-deep",
+      "light": "#E7BFB9",
+      "dark": "#5A3D44",
+      "role": "shapes laid on blush"
+    },
+    {
+      "token": "--color-sage",
+      "light": "#44624F",
+      "dark": "#97C1A6",
+      "role": "approved and safe: on toggles, doctor notes"
+    },
+    {
+      "token": "--color-sage-tint",
+      "light": "#DCE7DF",
+      "dark": "#23362B",
+      "role": "sage notes and the figures panel"
+    }
+  ],
+  "allowedGradients": [],
+  "rules": {
+    "do": [
+      "TODO(human): write 4 to 6 do rules here, then fill \"dont\" the same way"
+    ],
+    "dont": []
+  },
+  "components": [
+    {
+      "id": "button",
+      "name": "Button",
+      "file": "components/button.html",
+      "notes": "Full pills, 48 px tall. Primary is deep rose; secondary has a 1 px ink edge and fills with blush on hover; ghost is an underlined label."
+    },
+    {
+      "id": "input",
+      "name": "Input",
+      "file": "components/input.html",
+      "notes": "Semibold label above a soft-cornered field with a 1 px edge that firms to ink on hover. Errors take a 2 px rose edge and say what to fix."
+    },
+    {
+      "id": "select",
+      "name": "Select",
+      "file": "components/select.html",
+      "notes": "The same field with a thin chevron; a native select with the option list left to the platform."
+    },
+    {
+      "id": "checkbox-toggle",
+      "name": "Checkbox and toggle",
+      "file": "components/checkbox-toggle.html",
+      "notes": "A small rounded square that fills with rose. The toggle track turns sage when on, because on means safe to go ahead."
+    },
+    {
+      "id": "badge",
+      "name": "Badge",
+      "file": "components/badge.html",
+      "notes": "Status pills for visit state, plus dose chips: mono, square-cornered and quiet, with every unit written out."
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "file": "components/card.html",
+      "notes": "A treatment card: arch and droplet on blush, dose chips, the name in Cormorant and the price in mono. The compact card keeps a small arch."
+    },
+    {
+      "id": "navbar",
+      "name": "Navbar",
+      "file": "components/navbar.html",
+      "notes": "Droplet and italic wordmark, plain links underlined in rose when current, one outline booking action. Mobile menu is a details disclosure."
+    },
+    {
+      "id": "modal",
+      "name": "Modal and sheet",
+      "file": "components/modal.html",
+      "notes": "A booking confirmation with a summary list. Rises from the bottom edge on phones, floats from md up."
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "file": "components/table.html",
+      "notes": "A price list with treatment names in Cormorant over a one-line note, and time, course and price in mono. Scrolls sideways on narrow screens."
+    },
+    {
+      "id": "bento",
+      "name": "Bento grid",
+      "file": "components/bento.html",
+      "notes": "A sage figures panel takes the room, two small figures sit beside it, and a tall arch holds the house rule."
+    },
+    {
+      "id": "empty-state",
+      "name": "Empty state",
+      "file": "components/empty-state.html",
+      "notes": "A dashed empty arch, one plain sentence that offers another doctor, one ghost action."
+    },
+    {
+      "id": "toast",
+      "name": "Toast",
+      "file": "components/toast.html",
+      "notes": "A dark pill with a sage droplet. Failures take a 2 px rose edge, say what was not charged, and offer another time."
+    }
+  ],
+  "pages": [
+    {
+      "id": "landing",
+      "name": "Landing",
+      "file": "pages/landing.html"
+    },
+    {
+      "id": "app",
+      "name": "Booking",
+      "file": "pages/app.html"
+    }
+  ]
+}
