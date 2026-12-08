@@ -1,0 +1,292 @@
+{
+  "slug": "wayfinding",
+  "number": 16,
+  "name": "Wayfinding",
+  "tagline": "Tell people where to go, then get out of the way.",
+  "description": "A system taken from station signage and departure boards. Dark sign panels carry white text and a signal yellow arrow, line colours appear only as route bullets, times flip into place on a split flap board, and every journey is drawn as a route diagram. Signal yellow means look here: the primary action, the selected option and the train that is leaving now.",
+  "tags": [
+    "light",
+    "transit",
+    "signage",
+    "data",
+    "functional"
+  ],
+  "defaultMode": "light",
+  "useCases": [
+    "transit and journey planners",
+    "airports, venues and campus maps",
+    "logistics and dispatch tools",
+    "status pages and live boards"
+  ],
+  "fonts": [
+    {
+      "family": "Overpass",
+      "role": "headings, sign text, body and buttons",
+      "weights": [
+        400,
+        600,
+        800
+      ],
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap"
+    },
+    {
+      "family": "Overpass Mono",
+      "role": "times, platforms, durations and the split flap board",
+      "weights": [
+        400,
+        600
+      ],
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap"
+    }
+  ],
+  "typeScale": {
+    "ratio": 1.414,
+    "steps": {
+      "xs": "12px",
+      "sm": "14px",
+      "base": "16px",
+      "lg": "23px",
+      "xl": "32px",
+      "2xl": "45px",
+      "display": "64px",
+      "hero": "90px"
+    }
+  },
+  "palette": [
+    {
+      "token": "--color-bg",
+      "light": "#ECEAE4",
+      "dark": "#0E1214",
+      "role": "concourse: the page"
+    },
+    {
+      "token": "--color-surface",
+      "light": "#FAF9F6",
+      "dark": "#161C1F",
+      "role": "panels, fields and cards"
+    },
+    {
+      "token": "--color-ink",
+      "light": "#15191B",
+      "dark": "#E9EAE6",
+      "role": "text and 2px rules"
+    },
+    {
+      "token": "--color-muted",
+      "light": "#545B5E",
+      "dark": "#9BA4A7",
+      "role": "secondary text"
+    },
+    {
+      "token": "--color-rule",
+      "light": "#D3D0C8",
+      "dark": "#283236",
+      "role": "hairline dividers"
+    },
+    {
+      "token": "--color-edge",
+      "light": "#7D8283",
+      "dark": "#687377",
+      "role": "control edges that need 3:1"
+    },
+    {
+      "token": "--color-sign",
+      "light": "#1E2A2F",
+      "dark": "#24323A",
+      "role": "sign panels, the navbar and the primary button body"
+    },
+    {
+      "token": "--color-sign-press",
+      "light": "#121A1E",
+      "dark": "#2E3F48",
+      "role": "hovered and pressed sign"
+    },
+    {
+      "token": "--color-sign-ink",
+      "light": "#F4F3EE",
+      "dark": "#F4F3EE",
+      "role": "text on sign panels"
+    },
+    {
+      "token": "--color-sign-muted",
+      "light": "#A9B4B8",
+      "dark": "#A9B4B8",
+      "role": "secondary text on sign panels"
+    },
+    {
+      "token": "--color-accent",
+      "light": "#F2C230",
+      "dark": "#F5C842",
+      "role": "signal yellow: the arrow cell of the primary action, the selected option, the train leaving now"
+    },
+    {
+      "token": "--color-accent-press",
+      "light": "#E0AE12",
+      "dark": "#FFD866",
+      "role": "hovered and pressed signal yellow"
+    },
+    {
+      "token": "--color-accent-ink",
+      "light": "#15191B",
+      "dark": "#15191B",
+      "role": "text and arrows on signal yellow"
+    },
+    {
+      "token": "--color-board",
+      "light": "#0B0F11",
+      "dark": "#070A0B",
+      "role": "departure board body"
+    },
+    {
+      "token": "--color-board-ink",
+      "light": "#F4F3EE",
+      "dark": "#F4F3EE",
+      "role": "text on the board"
+    },
+    {
+      "token": "--color-flap",
+      "light": "#1C2327",
+      "dark": "#1C2327",
+      "role": "split flap cells"
+    },
+    {
+      "token": "--color-l1",
+      "light": "#0E7C4B",
+      "dark": "#0E7C4B",
+      "role": "line S1, route bullets and diagrams only"
+    },
+    {
+      "token": "--color-l2",
+      "light": "#BF4A14",
+      "dark": "#BF4A14",
+      "role": "line S2, route bullets and diagrams only"
+    },
+    {
+      "token": "--color-l3",
+      "light": "#1F62B0",
+      "dark": "#1F62B0",
+      "role": "line S3, route bullets and diagrams only"
+    },
+    {
+      "token": "--color-l4",
+      "light": "#7B5432",
+      "dark": "#7B5432",
+      "role": "tram T4, route bullets and diagrams only"
+    },
+    {
+      "token": "--color-bullet-ink",
+      "light": "#FFFFFF",
+      "dark": "#FFFFFF",
+      "role": "text on route bullets"
+    },
+    {
+      "token": "--color-scrim",
+      "light": "#15191B",
+      "dark": "#000000",
+      "role": "backdrop behind dialogs, used at 60 percent"
+    }
+  ],
+  "allowedGradients": [],
+  "rules": {
+    "do": [
+      "Lead with the arrow: the primary action is a sign panel with a signal yellow arrow cell",
+      "Show every line as a bullet in its own colour with white text, and draw journeys as route diagrams in the same colours",
+      "Set times, platforms and durations in Overpass Mono so columns of figures line up",
+      "Use signal yellow for one thing per screen that needs looking at now",
+      "Write like a sign: verb first, place names in full, no more than eight words"
+    ],
+    "dont": [
+      "Do not use line colours for buttons, links, text or backgrounds",
+      "Do not use radii above 6px except round stops and toggles",
+      "Do not add shadows; panels separate by colour and 2px ink rules",
+      "Do not draw icons other than arrows, vehicles and the few pictograms a station uses",
+      "Do not animate anything except the split flap and arrows nudging on hover"
+    ]
+  },
+  "components": [
+    {
+      "id": "button",
+      "name": "Button",
+      "file": "components/button.html",
+      "notes": "Primary is a sign: dark panel, white label and a signal yellow arrow cell. On sign panels it turns to a yellow fill. Secondary is a 2px ink outline, ghost an underlined label."
+    },
+    {
+      "id": "input",
+      "name": "Input",
+      "file": "components/input.html",
+      "notes": "Bold label above a surface field. Errors take a 2px ink edge, a yellow marker and a sentence saying what to fix."
+    },
+    {
+      "id": "select",
+      "name": "Select",
+      "file": "components/select.html",
+      "notes": "The input field with a chevron; a native select so the option list stays with the platform."
+    },
+    {
+      "id": "checkbox-toggle",
+      "name": "Checkbox and toggle",
+      "file": "components/checkbox-toggle.html",
+      "notes": "Square checkbox filled with signal yellow and an ink tick. The toggle knob turns yellow on a sign coloured track."
+    },
+    {
+      "id": "badge",
+      "name": "Badge",
+      "file": "components/badge.html",
+      "notes": "Route bullets in line colours, platform tags in mono and service status words. Delays take signal yellow."
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "file": "components/card.html",
+      "notes": "A journey: departure and arrival in large mono, legs as bullets, a route bar sized by time and the number of changes."
+    },
+    {
+      "id": "navbar",
+      "name": "Navbar",
+      "file": "components/navbar.html",
+      "notes": "A sign panel across the top: wordmark, mono links, the current page underlined in yellow and one yellow action. The mobile menu is a details disclosure."
+    },
+    {
+      "id": "modal",
+      "name": "Modal and sheet",
+      "file": "components/modal.html",
+      "notes": "Set a departure alert: a sign header, two fields and the action. Rises from the bottom on phones, floats from md up."
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "file": "components/table.html",
+      "notes": "The departure board: times and platforms flip in on split flap cells, the next train leaving is marked yellow, cancellations are struck through."
+    },
+    {
+      "id": "bento",
+      "name": "Bento grid",
+      "file": "components/bento.html",
+      "notes": "The network map takes the room, the next departure takes a corner and a service notice fills the long tile."
+    },
+    {
+      "id": "empty-state",
+      "name": "Empty state",
+      "file": "components/empty-state.html",
+      "notes": "A line ending at a buffer stop, one plain sentence and one ghost action."
+    },
+    {
+      "id": "toast",
+      "name": "Toast",
+      "file": "components/toast.html",
+      "notes": "A sign panel with a yellow arrow cell and one line of news. Failures take a yellow edge and a retry."
+    }
+  ],
+  "pages": [
+    {
+      "id": "landing",
+      "name": "Landing",
+      "file": "pages/landing.html"
+    },
+    {
+      "id": "app",
+      "name": "Journey results",
+      "file": "pages/app.html"
+    }
+  ]
+}
