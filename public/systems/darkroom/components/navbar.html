@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Darkroom / Navbar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&amp;family=Sofia+Sans:wght@400;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+/* theme:start */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-*: initial;
+  --color-bg: #F1EEE8;
+  --color-surface: #FBFAF7;
+  --color-ink: #161412;
+  --color-muted: #5E5852;
+  --color-line: #D9D3CA;
+  --color-edge: #8A8279;
+  --color-accent: #C2311A;
+  --color-accent-press: #9E2513;
+  --color-accent-ink: #FBFAF7;
+  --color-film: #2E1D13;
+  --color-edgeprint: #E0A062;
+  --color-print: #EEE9E0;
+  --color-silver: #141210;
+  --color-scrim: #161412;
+
+  --font-display: "Sofia Sans Extra Condensed", ui-sans-serif, sans-serif;
+  --font-body: "Sofia Sans", ui-sans-serif, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.5rem;
+  --text-lg--line-height: 1.2;
+  --text-xl: 2.25rem;
+  --text-xl--line-height: 1;
+  --text-2xl: 3.375rem;
+  --text-2xl--line-height: 0.95;
+  --text-display: 5.0625rem;
+  --text-display--line-height: 0.88;
+  --text-hero: 7.625rem;
+  --text-hero--line-height: 0.84;
+
+  --radius-*: initial;
+  --radius-tab: 2px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+
+  --animate-develop: develop 900ms ease-out both;
+  @keyframes develop {
+    from { opacity: 0; filter: contrast(0.35) brightness(1.5); }
+    to { opacity: 1; filter: none; }
+  }
+}
+
+@utility sprockets { background-color: var(--color-bg); mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='8'><rect x='4' y='1' width='8' height='6' rx='1.2'/></svg>") left center / 16px 8px repeat-x; }
+@utility edge-print { font-family: var(--font-mono); font-size: 9px; line-height: 1; letter-spacing: 0.12em; color: var(--color-edgeprint); }
+@utility grease { color: var(--color-accent); pointer-events: none; }
+
+@layer base {
+  .dark {
+    --color-bg: #0F0D0C;
+    --color-surface: #1A1614;
+    --color-ink: #EDE6DC;
+    --color-muted: #A69C90;
+    --color-line: #2E2824;
+    --color-edge: #6F655B;
+    --color-accent: #F0533A;
+    --color-accent-press: #FF7A5E;
+    --color-accent-ink: #0F0D0C;
+    --color-film: #3B2416;
+    --color-edgeprint: #E0A062;
+    --color-print: #E6E0D5;
+    --color-silver: #141210;
+    --color-scrim: #000000;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+/* theme:end */
+  </style>
+</head>
+<body class="p-6">
+  <!-- snippet:start -->
+  <div class="flex flex-col gap-10">
+    <header class="border-b border-line bg-bg">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6">
+        <a href="#" class="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+          <span aria-hidden="true" class="size-2.5 rounded-full bg-accent"></span>
+          <span class="whitespace-nowrap font-display text-xl font-extrabold uppercase leading-none tracking-[0.02em] text-ink">Halide Lab</span>
+        </a>
+        <nav aria-label="Main" class="hidden items-center gap-1 md:flex">
+          <a href="#" aria-current="page" class="inline-flex min-h-11 items-center px-3 font-mono text-xs uppercase tracking-[0.14em] text-ink underline decoration-accent decoration-2 underline-offset-[8px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Rolls</a>
+          <a href="#"  class="inline-flex min-h-11 items-center px-3 font-mono text-xs uppercase tracking-[0.14em] text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Prices</a>
+          <a href="#"  class="inline-flex min-h-11 items-center px-3 font-mono text-xs uppercase tracking-[0.14em] text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Prints</a>
+          <a href="#"  class="inline-flex min-h-11 items-center px-3 font-mono text-xs uppercase tracking-[0.14em] text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">The lab</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="#" class="hidden min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-tab font-body text-base font-semibold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink bg-accent px-5 text-accent-ink hover:bg-accent-press active:bg-accent-press md:inline-flex"><svg aria-hidden="true" viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="3" width="7" height="10" rx="1"/><path d="M9 5h5v6H9M11 5v6"/></svg>Send a roll</a>
+          <details class="relative md:hidden">
+            <summary class="inline-flex size-11 cursor-pointer list-none items-center justify-center rounded-tab border border-ink text-ink hover:bg-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden"><span class="sr-only">Menu</span><svg aria-hidden="true" viewBox="0 0 16 16" class="size-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 4.5h12M2 8h12M2 11.5h12"/></svg></summary>
+            <nav aria-label="Main" class="absolute right-0 top-13 z-10 w-64 border border-ink bg-surface">
+              <a href="#" aria-current="page" class="flex min-h-12 items-center justify-between border-b border-line px-4 font-display text-lg font-bold uppercase text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Rolls<span class="font-mono text-xs font-normal text-muted">1A</span></a>
+              <a href="#"  class="flex min-h-12 items-center justify-between border-b border-line px-4 font-display text-lg font-bold uppercase text-ink hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Prices<span class="font-mono text-xs font-normal text-muted">2A</span></a>
+              <a href="#"  class="flex min-h-12 items-center justify-between border-b border-line px-4 font-display text-lg font-bold uppercase text-ink hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Prints<span class="font-mono text-xs font-normal text-muted">3A</span></a>
+              <a href="#"  class="flex min-h-12 items-center justify-between border-b border-line px-4 font-display text-lg font-bold uppercase text-ink hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">The lab<span class="font-mono text-xs font-normal text-muted">4A</span></a>
+              <div class="p-3"><a href="#" class="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-tab font-body text-base font-semibold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink bg-accent px-5 text-accent-ink hover:bg-accent-press active:bg-accent-press w-full"><svg aria-hidden="true" viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="3" width="7" height="10" rx="1"/><path d="M9 5h5v6H9M11 5v6"/></svg>Send a roll</a></div>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+    <p class="px-4 text-sm text-muted md:px-6">The lamp dot is the only safelight in the bar besides the action. Below md the links fold into a disclosure, numbered like frames.</p>
+  </div>
+  <!-- snippet:end -->
+</body>
+</html>

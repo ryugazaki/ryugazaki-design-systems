@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Darkroom / Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&amp;family=Sofia+Sans:wght@400;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+/* theme:start */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-*: initial;
+  --color-bg: #F1EEE8;
+  --color-surface: #FBFAF7;
+  --color-ink: #161412;
+  --color-muted: #5E5852;
+  --color-line: #D9D3CA;
+  --color-edge: #8A8279;
+  --color-accent: #C2311A;
+  --color-accent-press: #9E2513;
+  --color-accent-ink: #FBFAF7;
+  --color-film: #2E1D13;
+  --color-edgeprint: #E0A062;
+  --color-print: #EEE9E0;
+  --color-silver: #141210;
+  --color-scrim: #161412;
+
+  --font-display: "Sofia Sans Extra Condensed", ui-sans-serif, sans-serif;
+  --font-body: "Sofia Sans", ui-sans-serif, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.5rem;
+  --text-lg--line-height: 1.2;
+  --text-xl: 2.25rem;
+  --text-xl--line-height: 1;
+  --text-2xl: 3.375rem;
+  --text-2xl--line-height: 0.95;
+  --text-display: 5.0625rem;
+  --text-display--line-height: 0.88;
+  --text-hero: 7.625rem;
+  --text-hero--line-height: 0.84;
+
+  --radius-*: initial;
+  --radius-tab: 2px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+
+  --animate-develop: develop 900ms ease-out both;
+  @keyframes develop {
+    from { opacity: 0; filter: contrast(0.35) brightness(1.5); }
+    to { opacity: 1; filter: none; }
+  }
+}
+
+@utility sprockets { background-color: var(--color-bg); mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='8'><rect x='4' y='1' width='8' height='6' rx='1.2'/></svg>") left center / 16px 8px repeat-x; }
+@utility edge-print { font-family: var(--font-mono); font-size: 9px; line-height: 1; letter-spacing: 0.12em; color: var(--color-edgeprint); }
+@utility grease { color: var(--color-accent); pointer-events: none; }
+
+@layer base {
+  .dark {
+    --color-bg: #0F0D0C;
+    --color-surface: #1A1614;
+    --color-ink: #EDE6DC;
+    --color-muted: #A69C90;
+    --color-line: #2E2824;
+    --color-edge: #6F655B;
+    --color-accent: #F0533A;
+    --color-accent-press: #FF7A5E;
+    --color-accent-ink: #0F0D0C;
+    --color-film: #3B2416;
+    --color-edgeprint: #E0A062;
+    --color-print: #E6E0D5;
+    --color-silver: #141210;
+    --color-scrim: #000000;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+/* theme:end */
+  </style>
+</head>
+<body class="p-6">
+  <!-- snippet:start -->
+  <div class="grid max-w-5xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]">
+      <article class="group flex flex-col border border-line bg-surface hover:border-edge">
+        <div class="bg-film py-1 ">
+          <div aria-hidden="true" class="flex items-center gap-3 px-1"><div class="sprockets h-2 flex-1"></div><span class="edge-print shrink-0">B&AMP;W 400 AT 1600</span><div class="sprockets h-2 w-10"></div></div>
+          <div class="grid gap-x-1.5 gap-y-3 px-1.5 pb-1 pt-2 " style="grid-template-columns:repeat(4,minmax(0,1fr))"><div><div class="relative aspect-[3/2] bg-print "><svg aria-hidden="true" viewBox="0 0 36 24" preserveAspectRatio="xMidYMid slice" class="block h-full w-full"><rect width="36" height="24" fill="var(--color-print)"/><rect width="36" height="24" fill="var(--color-silver)" fill-opacity="0.06"/><rect x="0" y="4" width="10" height="20" fill="var(--color-silver)" fill-opacity="0.72"/><rect x="10" y="9" width="9" height="15" fill="var(--color-silver)" fill-opacity="0.48"/><rect x="25" y="2" width="11" height="22" fill="var(--color-silver)" fill-opacity="0.86"/><rect x="19" y="13" width="6" height="11" fill="var(--color-silver)" fill-opacity="0.3"/><rect x="2" y="7" width="2" height="3" fill="var(--color-print)"/><rect x="6" y="7" width="2" height="3" fill="var(--color-print)"/><rect x="2" y="13" width="2" height="3" fill="var(--color-print)"/><rect y="20" width="36" height="4" fill="var(--color-silver)" fill-opacity="0.55"/><rect x="20.5" y="15" width="1.2" height="5" fill="var(--color-silver)" fill-opacity="0.95"/><circle cx="21.1" cy="14.2" r="0.9" fill="var(--color-silver)" fill-opacity="0.95"/><path d="M21.7 20 33 23.4 33 24 21.4 20.4Z" fill="var(--color-silver)" fill-opacity="0.4"/></svg></div><span aria-hidden="true" class="edge-print mt-1.5 block truncate">1&nbsp;&#9656;1A</span></div><div><div class="relative aspect-[3/2] bg-print "><svg aria-hidden="true" viewBox="0 0 36 24" preserveAspectRatio="xMidYMid slice" class="block h-full w-full"><rect width="36" height="24" fill="var(--color-print)"/><rect width="36" height="14" fill="var(--color-silver)" fill-opacity="0.16"/><rect y="9" width="36" height="5" fill="var(--color-silver)" fill-opacity="0.08"/><circle cx="26" cy="8.5" r="2.4" fill="var(--color-print)"/><rect y="14" width="36" height="10" fill="var(--color-silver)" fill-opacity="0.62"/><rect x="22" y="14" width="8" height="10" fill="var(--color-silver)" fill-opacity="0.35"/><rect x="2" y="12.4" width="15" height="0.7" fill="var(--color-silver)" fill-opacity="0.9"/><rect x="4" y="12.4" width="0.6" height="5" fill="var(--color-silver)" fill-opacity="0.9"/><rect x="9" y="12.4" width="0.6" height="5.6" fill="var(--color-silver)" fill-opacity="0.9"/><rect x="14" y="12.4" width="0.6" height="6" fill="var(--color-silver)" fill-opacity="0.9"/><rect x="11" y="10.2" width="0.9" height="2.2" fill="var(--color-silver)" fill-opacity="0.95"/></svg><svg aria-hidden="true" viewBox="0 0 100 66" preserveAspectRatio="none" class="grease absolute -inset-2 overflow-visible" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" stroke-width="2.6" d="M14 9C30 1 74 0 90 10c10 7 10 32 2 42-10 12-60 14-78 6C2 52-2 30 4 20 8 12 22 6 40 4"/><path vector-effect="non-scaling-stroke" stroke-width="1.2" stroke-opacity="0.55" d="M10 14C24 4 70 2 88 12c11 8 9 30 0 41"/></svg></div><span aria-hidden="true" class="edge-print mt-1.5 block truncate">2&nbsp;&#9656;2A</span></div><div><div class="relative aspect-[3/2] bg-print "><svg aria-hidden="true" viewBox="0 0 36 24" preserveAspectRatio="xMidYMid slice" class="block h-full w-full"><rect width="36" height="24" fill="var(--color-print)"/><rect width="36" height="24" fill="var(--color-silver)" fill-opacity="0.62"/><rect x="24" y="2" width="9" height="13" fill="var(--color-silver)" fill-opacity="0.08"/><rect x="28.2" y="2" width="0.6" height="13" fill="var(--color-silver)" fill-opacity="0.5"/><ellipse cx="15" cy="10" rx="3.8" ry="4.6" fill="var(--color-silver)" fill-opacity="0.92"/><path d="M18.2 7.2c1.1 1.6 1.2 4.2.2 6.2-.4-2-.4-4.2-.2-6.2Z" fill="var(--color-silver)" fill-opacity="0.3"/><path d="M5 24c1-6.4 5.6-8.4 10-8.4s9 2 10 8.4Z" fill="var(--color-silver)" fill-opacity="0.94"/></svg></div><span aria-hidden="true" class="edge-print mt-1.5 block truncate">3&nbsp;&#9656;3A</span></div><div><div class="relative aspect-[3/2] bg-print "><svg aria-hidden="true" viewBox="0 0 36 24" preserveAspectRatio="xMidYMid slice" class="block h-full w-full"><rect width="36" height="24" fill="var(--color-print)"/><rect width="36" height="24" fill="var(--color-silver)" fill-opacity="0.12"/><rect y="12" width="36" height="12" fill="var(--color-silver)" fill-opacity="0.66"/><path d="M16.5 12h3L30 24H6Z" fill="var(--color-silver)" fill-opacity="0.3"/><path d="M17.8 14h.4l.4 2.6h-1.2ZM17.6 18.2h.8l.6 3.6h-2Z" fill="var(--color-print)"/><rect x="2" y="7" width="0.5" height="5" fill="var(--color-silver)" fill-opacity="0.85"/><rect x="1" y="7" width="8" height="0.4" fill="var(--color-silver)" fill-opacity="0.85"/></svg><svg aria-hidden="true" viewBox="0 0 100 66" preserveAspectRatio="none" class="grease absolute inset-[12%] overflow-visible" fill="none" stroke="currentColor" stroke-linecap="round"><path vector-effect="non-scaling-stroke" stroke-width="2.6" d="M6 6C34 24 62 42 94 62M92 4C66 20 36 42 8 62"/></svg></div><span aria-hidden="true" class="edge-print mt-1.5 block truncate">4&nbsp;&#9656;4A</span></div></div>
+          <div aria-hidden="true" class="sprockets mx-1 h-2"></div>
+        </div>
+        <div class="flex flex-1 flex-col gap-3 p-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="font-display text-xl font-bold uppercase leading-none text-ink"><a href="#" class="underline decoration-transparent underline-offset-4 group-hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Lisbon, May</a></h3>
+            <span class="font-mono text-sm text-muted">No. 0412</span>
+          </div>
+          <dl class="mt-auto grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 border-t border-line pt-3 font-mono text-sm">
+            <dt class="text-muted">Stock</dt><dd class="text-right text-ink">B&amp;W 400 at 1600</dd>
+            <dt class="text-muted">Exposures</dt><dd class="text-right text-ink">36</dd>
+          </dl>
+          <div><span class="inline-flex min-h-7 items-center gap-2 rounded-tab border px-2 font-mono text-xs uppercase tracking-[0.1em] border-ink text-ink"><span aria-hidden="true" class="inline-flex overflow-hidden border border-edge bg-print h-2 w-8"><span class="flex-1 bg-silver/10  "></span><span class="flex-1 bg-silver/25  "></span><span class="flex-1 bg-silver/45  "></span><span class="flex-1 bg-silver/70  "></span><span class="flex-1 bg-silver/90  "></span></span>Ready</span></div>
+        </div>
+      </article>
+      <article class="group flex flex-col border border-line bg-surface hover:border-edge">
+        <div class="bg-film py-1 ">
+          <div aria-hidden="true" class="flex items-center gap-3 px-1"><div class="sprockets h-2 flex-1"></div><span class="edge-print shrink-0">B&AMP;W 100</span><div class="sprockets h-2 w-10"></div></div>
+          <div class="grid gap-x-1.5 gap-y-3 px-1.5 pb-1 pt-2 " style="grid-template-columns:repeat(4,minmax(0,1fr))"><div><div class="relative aspect-[3/2] bg-print "><svg aria-hidden="true" viewBox="0 0 36 24" preserveAspectRatio="xMidYMid slice" class="block h-full w-full"><rect width="36" height="24" fill="var(--color-print)"/><rect width="36" height="24" fill="var(--color-silver)" fill-opacity="0.62"/><rect x="24" y="2" width="9" height="13" fill="var(--color-silver)" fill-opacity="0.08"/><rect x="28.2" y="2" width="0.6" height="13" fill="var(--color-silver)" fill-opacity="0.5"/><ellipse cx="15" cy="10" rx="3.8" ry="4.6" fill="var(--color-silver)" fill-opacity="0.92"/><path d="M18.2 7.2c1.1 1.6 1.2 4.2.2 6.2-.4-2-.4-4.2-.2-6.2Z" fill="var(--color-silver)" fill-opacity="0.3"/><path d="M5 24c1-6.4 5.6-8.4 10-8.4s9 2 10 8.4Z" fill="var(--color-silver)" fill-opacity="0.94"/></svg><svg aria-hidden="true" viewBox="0 0 100 66" preserveAspectRatio="none" class="grease absolute -inset-2 overflow-visible" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" stroke-width="2.6" d="M14 9C30 1 74 0 90 10c10 7 10 32 2 42-10 12-60 14-78 6C2 52-2 30 4 20 8 12 22 6 40 4"/><path vector-effect="non-scaling-stroke" stroke-width="1.2" stroke-opacity="0.55" d="M10 14C24 4 70 2 88 12c11 8 9 30 0 41"/></svg></div><span aria-hidden="true" class="edge-print mt-1.5 block truncate">1&nbsp;&#9656;1A</span></div><div><div class="relative aspect-[3/2] bg-print "><svg aria-hidden="true" viewBox="0 0 36 24" preserveAspectRatio="xMidYMid slice" class="block h-full w-full"><rect width="36" height="24" fill="var(--color-print)"/><rect width="36" height="24" fill="var(--color-silver)" fill-opacity="0.4"/><rect x="2" y="0" width="7" height="16" fill="var(--color-silver)" fill-opacity="0.12"/><rect y="16" width="36" height="8" fill="var(--color-silver)" fill-opacity="0.74"/><path d="M17 16c-2.2-.6-2.6-3.4-1.4-5.6.6-1 .6-1.8.4-2.4h4c-.2.6-.2 1.4.4 2.4 1.2 2.2.8 5-1.4 5.6Z" fill="var(--color-silver)" fill-opacity="0.9"/><path d="M18 8c-1-3 .4-5.4 3-6.4-.4 2.6-1.2 4.8-3 6.4Z" fill="var(--color-silver)" fill-opacity="0.85"/><path d="M18 8c-2.6-1.6-5.4-1.2-7 .6 2.4.6 4.8.4 7-.6Z" fill="var(--color-silver)" fill-opacity="0.7"/><ellipse cx="25" cy="14.8" rx="2.2" ry="1.3" fill="var(--color-print)"/><ellipse cx="25" cy="16.4" rx="2.6" ry="0.5" fill="var(--color-silver)" fill-opacity="0.35"/></svg></div><span aria-hidden="true" class="edge-print mt-1.5 block truncate">2&nbsp;&#9656;2A</span></div><div><div class="relative aspect-[3/2] bg-print "><svg aria-hidden="true" viewBox="0 0 36 24" preserveAspectRatio="xMidYMid slice" class="block h-full w-full"><rect width="36" height="24" fill="var(--color-print)"/><rect width="36" height="24" fill="var(--color-silver)" fill-opacity="0.62"/><rect x="24" y="2" width="9" height="13" fill="var(--color-silver)" fill-opacity="0.08"/><rect x="28.2" y="2" width="0.6" height="13" fill="var(--color-silver)" fill-opacity="0.5"/><ellipse cx="15" cy="10" rx="3.8" ry="4.6" fill="var(--color-silver)" fill-opacity="0.92"/><path d="M18.2 7.2c1.1 1.6 1.2 4.2.2 6.2-.4-2-.4-4.2-.2-6.2Z" fill="var(--color-silver)" fill-opacity="0.3"/><path d="M5 24c1-6.4 5.6-8.4 10-8.4s9 2 10 8.4Z" fill="var(--color-silver)" fill-opacity="0.94"/></svg></div><span aria-hidden="true" class="edge-print mt-1.5 block truncate">3&nbsp;&#9656;3A</span></div><div><div class="relative aspect-[3/2] bg-print "><svg aria-hidden="true" viewBox="0 0 36 24" preserveAspectRatio="xMidYMid slice" class="block h-full w-full"><rect width="36" height="24" fill="var(--color-print)"/><rect width="36" height="24" fill="var(--color-silver)" fill-opacity="0.04"/><rect y="15" width="36" height="9" fill="var(--color-silver)" fill-opacity="0.08"/></svg><svg aria-hidden="true" viewBox="0 0 100 66" preserveAspectRatio="none" class="grease absolute inset-[12%] overflow-visible" fill="none" stroke="currentColor" stroke-linecap="round"><path vector-effect="non-scaling-stroke" stroke-width="2.6" d="M6 6C34 24 62 42 94 62M92 4C66 20 36 42 8 62"/></svg></div><span aria-hidden="true" class="edge-print mt-1.5 block truncate">4&nbsp;&#9656;4A</span></div></div>
+          <div aria-hidden="true" class="sprockets mx-1 h-2"></div>
+        </div>
+        <div class="flex flex-1 flex-col gap-3 p-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="font-display text-xl font-bold uppercase leading-none text-ink"><a href="#" class="underline decoration-transparent underline-offset-4 group-hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Grandmother at 90</a></h3>
+            <span class="font-mono text-sm text-muted">No. 0409</span>
+          </div>
+          <dl class="mt-auto grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 border-t border-line pt-3 font-mono text-sm">
+            <dt class="text-muted">Stock</dt><dd class="text-right text-ink">B&amp;W 100</dd>
+            <dt class="text-muted">Exposures</dt><dd class="text-right text-ink">36</dd>
+          </dl>
+          <div><span class="inline-flex min-h-7 items-center gap-2 rounded-tab border px-2 font-mono text-xs uppercase tracking-[0.1em] border-edge text-ink"><span aria-hidden="true" class="inline-flex overflow-hidden border border-edge bg-print h-2 w-8"><span class="flex-1 bg-silver/10  "></span><span class="flex-1 bg-silver/25  "></span><span class="flex-1 bg-silver/45  "></span><span class="flex-1 bg-print  "></span><span class="flex-1 bg-print  "></span></span>Drying</span></div>
+        </div>
+      </article>
+      <article class="group flex flex-col border border-line bg-surface hover:border-edge">
+        <div class="bg-film py-1 ">
+          <div aria-hidden="true" class="flex items-center gap-3 px-1"><div class="sprockets h-2 flex-1"></div><span class="edge-print shrink-0">COLOUR NEG 200</span><div class="sprockets h-2 w-10"></div></div>
+          <div class="grid gap-x-1.5 gap-y-3 px-1.5 pb-1 pt-2 " style="grid-template-columns:repeat(4,minmax(0,1fr))"><div><div class="relative aspect-[3/2] bg-print "><svg aria-hidden="true" viewBox="0 0 36 24" preserveAspectRatio="xMidYMid slice" class="block h-full w-full"><rect width="36" height="24" fill="var(--color-print)"/><rect width="36" height="24" fill="var(--color-silver)" fill-opacity="0.1"/><path d="M0 13 7 8.5 13 11.5 21 6 29 10.5 36 8V24H0Z" fill="var(--color-silver)" fill-opacity="0.28"/><path d="M0 16 9 12.5 18 15.5 27 12 36 14.5V24H0Z" fill="var(--color-silver)" fill-opacity="0.5"/><path d="M0 20c8-3 14-3.5 22-1.6S32 20 36 19V24H0Z" fill="var(--color-silver)" fill-opacity="0.8"/><circle cx="8" cy="5" r="1.3" fill="var(--color-print)"/></svg></div><span aria-hidden="true" class="edge-print mt-1.5 block truncate">1&nbsp;&#9656;1A</span></div><div><div class="relative aspect-[3/2] bg-print "><svg aria-hidden="true" viewBox="0 0 36 24" preserveAspectRatio="xMidYMid slice" class="block h-full w-full"><rect width="36" height="24" fill="var(--color-print)"/><rect width="36" height="24" fill="var(--color-silver)" fill-opacity="0.14"/><rect y="16" width="36" height="8" fill="var(--color-silver)" fill-opacity="0.46"/><rect x="20.4" y="9" width="1.2" height="8" fill="var(--color-silver)" fill-opacity="0.9"/><ellipse cx="21" cy="8" rx="5.4" ry="4.6" fill="var(--color-silver)" fill-opacity="0.88"/><ellipse cx="21" cy="17" rx="5" ry="0.7" fill="var(--color-silver)" fill-opacity="0.6"/></svg></div><span aria-hidden="true" class="edge-print mt-1.5 block truncate">2&nbsp;&#9656;2A</span></div><div><div class="relative aspect-[3/2] bg-print "><svg aria-hidden="true" viewBox="0 0 36 24" preserveAspectRatio="xMidYMid slice" class="block h-full w-full"><rect width="36" height="24" fill="var(--color-print)"/><rect width="36" height="24" fill="var(--color-silver)" fill-opacity="0.1"/><path d="M0 13 7 8.5 13 11.5 21 6 29 10.5 36 8V24H0Z" fill="var(--color-silver)" fill-opacity="0.28"/><path d="M0 16 9 12.5 18 15.5 27 12 36 14.5V24H0Z" fill="var(--color-silver)" fill-opacity="0.5"/><path d="M0 20c8-3 14-3.5 22-1.6S32 20 36 19V24H0Z" fill="var(--color-silver)" fill-opacity="0.8"/><circle cx="8" cy="5" r="1.3" fill="var(--color-print)"/></svg><svg aria-hidden="true" viewBox="0 0 100 66" preserveAspectRatio="none" class="grease absolute -inset-2 overflow-visible" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" stroke-width="2.6" d="M14 9C30 1 74 0 90 10c10 7 10 32 2 42-10 12-60 14-78 6C2 52-2 30 4 20 8 12 22 6 40 4"/><path vector-effect="non-scaling-stroke" stroke-width="1.2" stroke-opacity="0.55" d="M10 14C24 4 70 2 88 12c11 8 9 30 0 41"/></svg></div><span aria-hidden="true" class="edge-print mt-1.5 block truncate">3&nbsp;&#9656;3A</span></div><div><div class="relative aspect-[3/2] bg-print "><svg aria-hidden="true" viewBox="0 0 36 24" preserveAspectRatio="xMidYMid slice" class="block h-full w-full"><rect width="36" height="24" fill="var(--color-print)"/><rect width="36" height="24" fill="var(--color-silver)" fill-opacity="0.12"/><rect y="12" width="36" height="12" fill="var(--color-silver)" fill-opacity="0.66"/><path d="M16.5 12h3L30 24H6Z" fill="var(--color-silver)" fill-opacity="0.3"/><path d="M17.8 14h.4l.4 2.6h-1.2ZM17.6 18.2h.8l.6 3.6h-2Z" fill="var(--color-print)"/><rect x="2" y="7" width="0.5" height="5" fill="var(--color-silver)" fill-opacity="0.85"/><rect x="1" y="7" width="8" height="0.4" fill="var(--color-silver)" fill-opacity="0.85"/></svg></div><span aria-hidden="true" class="edge-print mt-1.5 block truncate">4&nbsp;&#9656;4A</span></div></div>
+          <div aria-hidden="true" class="sprockets mx-1 h-2"></div>
+        </div>
+        <div class="flex flex-1 flex-col gap-3 p-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="font-display text-xl font-bold uppercase leading-none text-ink"><a href="#" class="underline decoration-transparent underline-offset-4 group-hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Serra da Estrela</a></h3>
+            <span class="font-mono text-sm text-muted">No. 0398</span>
+          </div>
+          <dl class="mt-auto grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 border-t border-line pt-3 font-mono text-sm">
+            <dt class="text-muted">Stock</dt><dd class="text-right text-ink">Colour neg 200</dd>
+            <dt class="text-muted">Exposures</dt><dd class="text-right text-ink">24</dd>
+          </dl>
+          <div><span class="inline-flex min-h-7 items-center gap-2 rounded-tab border px-2 font-mono text-xs uppercase tracking-[0.1em] border-edge text-ink"><span aria-hidden="true" class="inline-flex overflow-hidden border border-edge bg-print h-2 w-8"><span class="flex-1 bg-silver/10  "></span><span class="flex-1 bg-silver/25  "></span><span class="flex-1 bg-print  "></span><span class="flex-1 bg-print  "></span><span class="flex-1 bg-print  "></span></span>In the tank</span></div>
+        </div>
+      </article>
+    </div>
+  <!-- snippet:end -->
+</body>
+</html>

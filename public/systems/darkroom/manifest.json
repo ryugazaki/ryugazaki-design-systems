@@ -1,0 +1,252 @@
+{
+  "slug": "darkroom",
+  "number": 15,
+  "name": "Darkroom",
+  "tagline": "Work by the light of one red lamp.",
+  "description": "A system taken from a black and white darkroom and the contact sheets that come out of it. The room stays dark, film strips keep their sprocket holes and edge print, and choices are marked the way photographers mark them: a grease pencil circle around the frame worth printing. Safelight red is the only colour that acts.",
+  "tags": [
+    "dark",
+    "photography",
+    "tactile",
+    "editorial",
+    "ordering"
+  ],
+  "defaultMode": "dark",
+  "useCases": [
+    "film labs and photo printing services",
+    "photo archives and portfolio review tools",
+    "camera shops and rental desks",
+    "media libraries that need picking and rejecting"
+  ],
+  "fonts": [
+    {
+      "family": "Sofia Sans Extra Condensed",
+      "role": "display headings, frame numbers and big figures",
+      "weights": [
+        700,
+        800
+      ],
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600&family=DM+Mono:wght@400;500&display=swap"
+    },
+    {
+      "family": "Sofia Sans",
+      "role": "body text, field values and buttons",
+      "weights": [
+        400,
+        600
+      ],
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600&family=DM+Mono:wght@400;500&display=swap"
+    },
+    {
+      "family": "DM Mono",
+      "role": "edge print, times, temperatures, prices and labels",
+      "weights": [
+        400,
+        500
+      ],
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600&family=DM+Mono:wght@400;500&display=swap"
+    }
+  ],
+  "typeScale": {
+    "ratio": 1.5,
+    "steps": {
+      "xs": "12px",
+      "sm": "14px",
+      "base": "16px",
+      "lg": "24px",
+      "xl": "36px",
+      "2xl": "54px",
+      "display": "81px",
+      "hero": "122px"
+    }
+  },
+  "palette": [
+    {
+      "token": "--color-bg",
+      "light": "#F1EEE8",
+      "dark": "#0F0D0C",
+      "role": "the room: fibre paper with the lights on, near black with them off"
+    },
+    {
+      "token": "--color-surface",
+      "light": "#FBFAF7",
+      "dark": "#1A1614",
+      "role": "panels, fields and the contact sheet"
+    },
+    {
+      "token": "--color-ink",
+      "light": "#161412",
+      "dark": "#EDE6DC",
+      "role": "text and rules"
+    },
+    {
+      "token": "--color-muted",
+      "light": "#5E5852",
+      "dark": "#A69C90",
+      "role": "secondary text and mono labels"
+    },
+    {
+      "token": "--color-line",
+      "light": "#D9D3CA",
+      "dark": "#2E2824",
+      "role": "hairline rules"
+    },
+    {
+      "token": "--color-edge",
+      "light": "#8A8279",
+      "dark": "#6F655B",
+      "role": "control edges that need 3:1"
+    },
+    {
+      "token": "--color-accent",
+      "light": "#C2311A",
+      "dark": "#F0533A",
+      "role": "safelight red: the one primary action, the selected state and grease pencil marks"
+    },
+    {
+      "token": "--color-accent-press",
+      "light": "#9E2513",
+      "dark": "#FF7A5E",
+      "role": "hovered and pressed safelight"
+    },
+    {
+      "token": "--color-accent-ink",
+      "light": "#FBFAF7",
+      "dark": "#0F0D0C",
+      "role": "text on safelight"
+    },
+    {
+      "token": "--color-film",
+      "light": "#2E1D13",
+      "dark": "#3B2416",
+      "role": "film base behind frames, dark in both modes"
+    },
+    {
+      "token": "--color-edgeprint",
+      "light": "#E0A062",
+      "dark": "#E0A062",
+      "role": "edge print numbers on film, decorative only"
+    },
+    {
+      "token": "--color-print",
+      "light": "#EEE9E0",
+      "dark": "#E6E0D5",
+      "role": "print paper white, stays positive in both modes"
+    },
+    {
+      "token": "--color-silver",
+      "light": "#141210",
+      "dark": "#141210",
+      "role": "print black, used at stepped opacities for photographs and test strips"
+    },
+    {
+      "token": "--color-scrim",
+      "light": "#161412",
+      "dark": "#000000",
+      "role": "backdrop behind dialogs, used at 60 percent"
+    }
+  ],
+  "allowedGradients": [],
+  "rules": {
+    "do": [
+      "Keep the room dark by default and let one safelight red element lead each screen",
+      "Show photographs as prints: print paper white and silver black at stepped opacities, the same in both modes",
+      "Mark picks with the grease pencil circle and rejects with the grease pencil cross, both in safelight",
+      "Set frame numbers, times, temperatures and prices in DM Mono with tabular figures",
+      "Show progress as a test strip: stepped bands of silver that darken one step per stage"
+    ],
+    "dont": [
+      "Do not use rounded corners above 2px, except round toggles and dots",
+      "Do not use shadows or glows; a safelight lights the room, it does not glow on screen",
+      "Do not colour photographs or tint them with the accent",
+      "Do not draw grease pencil marks on anything that is not chosen or rejected",
+      "Do not name real film stocks or camera brands; describe the stock instead"
+    ]
+  },
+  "components": [
+    {
+      "id": "button",
+      "name": "Button",
+      "file": "components/button.html",
+      "notes": "Primary is a safelight fill, secondary a 1px ink outline, ghost an underlined label. Square, 44 px tall, sentence case."
+    },
+    {
+      "id": "input",
+      "name": "Input",
+      "file": "components/input.html",
+      "notes": "Mono label above a surface field. Errors take a 2 px safelight edge and a sentence saying what to fix."
+    },
+    {
+      "id": "select",
+      "name": "Select",
+      "file": "components/select.html",
+      "notes": "The input field with a chevron; a native select so the option list stays with the platform."
+    },
+    {
+      "id": "checkbox-toggle",
+      "name": "Checkbox and toggle",
+      "file": "components/checkbox-toggle.html",
+      "notes": "Square checkbox filled with safelight when on. The toggle is a lamp switch whose knob turns safelight when on."
+    },
+    {
+      "id": "badge",
+      "name": "Badge",
+      "file": "components/badge.html",
+      "notes": "Mono process and status labels with a 1px edge. Status carries a small test strip that darkens by stage."
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "file": "components/card.html",
+      "notes": "A roll: a strip of four frames with sprocket holes and edge print, the roll name, then stock, exposures and process in mono."
+    },
+    {
+      "id": "navbar",
+      "name": "Navbar",
+      "file": "components/navbar.html",
+      "notes": "Extra condensed wordmark with a lamp dot, mono links, one safelight action. The mobile menu is a details disclosure."
+    },
+    {
+      "id": "modal",
+      "name": "Modal and sheet",
+      "file": "components/modal.html",
+      "notes": "Order prints from one frame: the frame, size, paper and a running price. Rises from the bottom on phones, floats from md up."
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "file": "components/table.html",
+      "notes": "The tank log: roll numbers, development times and temperatures in mono, status with a test strip. Scrolls sideways on narrow screens."
+    },
+    {
+      "id": "bento",
+      "name": "Bento grid",
+      "file": "components/bento.html",
+      "notes": "A contact print takes the big tile, development time and temperature take the corners, and a test strip fills the long tile."
+    },
+    {
+      "id": "empty-state",
+      "name": "Empty state",
+      "file": "components/empty-state.html",
+      "notes": "An unexposed strip of film, one plain sentence and one ghost action."
+    },
+    {
+      "id": "toast",
+      "name": "Toast",
+      "file": "components/toast.html",
+      "notes": "One line of status with a small test strip. Failures take a 2 px safelight edge and a retry."
+    }
+  ],
+  "pages": [
+    {
+      "id": "landing",
+      "name": "Landing",
+      "file": "pages/landing.html"
+    },
+    {
+      "id": "app",
+      "name": "Contact sheet",
+      "file": "pages/app.html"
+    }
+  ]
+}
