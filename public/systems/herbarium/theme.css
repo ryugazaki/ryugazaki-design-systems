@@ -1,0 +1,75 @@
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-*: initial;
+  --color-bg: #ECE5D3;
+  --color-surface: #F8F4E8;
+  --color-ink: #2A2520;
+  --color-muted: #625A4C;
+  --color-line: #D8CDB5;
+  --color-edge: #887D67;
+  --color-accent: #9A2B1E;
+  --color-accent-press: #7A2016;
+  --color-accent-ink: #F8F4E8;
+  --color-leaf: #4C6838;
+  --color-leaf-tint: #DCE2C8;
+  --color-tape: #D9C79A;
+  --color-scrim: #2A2520;
+
+  --font-display: "IM Fell English", ui-serif, Georgia, serif;
+  --font-body: "Public Sans", ui-sans-serif, sans-serif;
+  --font-mono: "Cutive Mono", ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.5rem;
+  --text-lg--line-height: 1.25;
+  --text-xl: 2.25rem;
+  --text-xl--line-height: 1.1;
+  --text-2xl: 3.375rem;
+  --text-2xl--line-height: 1.02;
+  --text-display: 5.0625rem;
+  --text-display--line-height: 0.95;
+  --text-hero: 7.625rem;
+  --text-hero--line-height: 0.9;
+
+  --radius-*: initial;
+  --radius-slip: 2px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+}
+
+@utility binomial { font-family: var(--font-display); font-style: italic; font-weight: 400; }
+@utility tape { background-color: color-mix(in oklab, var(--color-tape) 80%, transparent); }
+@utility stamp { color: var(--color-accent); border: 2px solid currentColor; outline: 1px solid currentColor; outline-offset: 2px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; line-height: 1.2; }
+
+@layer base {
+  .dark {
+    --color-bg: #171511;
+    --color-surface: #211E18;
+    --color-ink: #EDE5D0;
+    --color-muted: #A99F89;
+    --color-line: #363128;
+    --color-edge: #7F7560;
+    --color-accent: #E0705A;
+    --color-accent-press: #EA9180;
+    --color-accent-ink: #171511;
+    --color-leaf: #9CBA82;
+    --color-leaf-tint: #25301E;
+    --color-tape: #5A4E37;
+    --color-scrim: #000000;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--color-tape); color: var(--color-ink); }
+}

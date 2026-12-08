@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Herbarium / Bento grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&amp;family=Public+Sans:wght@400;600&amp;family=Cutive+Mono&amp;display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+/* theme:start */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-*: initial;
+  --color-bg: #ECE5D3;
+  --color-surface: #F8F4E8;
+  --color-ink: #2A2520;
+  --color-muted: #625A4C;
+  --color-line: #D8CDB5;
+  --color-edge: #887D67;
+  --color-accent: #9A2B1E;
+  --color-accent-press: #7A2016;
+  --color-accent-ink: #F8F4E8;
+  --color-leaf: #4C6838;
+  --color-leaf-tint: #DCE2C8;
+  --color-tape: #D9C79A;
+  --color-scrim: #2A2520;
+
+  --font-display: "IM Fell English", ui-serif, Georgia, serif;
+  --font-body: "Public Sans", ui-sans-serif, sans-serif;
+  --font-mono: "Cutive Mono", ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.5rem;
+  --text-lg--line-height: 1.25;
+  --text-xl: 2.25rem;
+  --text-xl--line-height: 1.1;
+  --text-2xl: 3.375rem;
+  --text-2xl--line-height: 1.02;
+  --text-display: 5.0625rem;
+  --text-display--line-height: 0.95;
+  --text-hero: 7.625rem;
+  --text-hero--line-height: 0.9;
+
+  --radius-*: initial;
+  --radius-slip: 2px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+}
+
+@utility binomial { font-family: var(--font-display); font-style: italic; font-weight: 400; }
+@utility tape { background-color: color-mix(in oklab, var(--color-tape) 80%, transparent); }
+@utility stamp { color: var(--color-accent); border: 2px solid currentColor; outline: 1px solid currentColor; outline-offset: 2px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; line-height: 1.2; }
+
+@layer base {
+  .dark {
+    --color-bg: #171511;
+    --color-surface: #211E18;
+    --color-ink: #EDE5D0;
+    --color-muted: #A99F89;
+    --color-line: #363128;
+    --color-edge: #7F7560;
+    --color-accent: #E0705A;
+    --color-accent-press: #EA9180;
+    --color-accent-ink: #171511;
+    --color-leaf: #9CBA82;
+    --color-leaf-tint: #25301E;
+    --color-tape: #5A4E37;
+    --color-scrim: #000000;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--color-tape); color: var(--color-ink); }
+}
+/* theme:end */
+  </style>
+</head>
+<body class="p-6">
+  <!-- snippet:start -->
+  <div class="grid max-w-5xl grid-cols-2 gap-3 md:grid-cols-4 md:grid-rows-[auto_auto_auto]">
+    <div class="col-span-2 border border-line bg-bg p-4 md:row-span-3">
+      <figure class="relative aspect-[29/42] w-full overflow-hidden border border-line bg-surface ">
+        <div class="absolute left-[-1%] top-[3%] h-[68%] aspect-[200/320] text-ink"><svg aria-hidden="true" viewBox="0 0 200 320" class="h-full w-full" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M104 312C96 220 118 110 92 14M102.4 283.9Q91.3 263.2 67.7 264Q78.9 284.7 102.4 283.9ZM102.4 283.9L74 267.5M102.3 278.7Q127.5 278.2 138.4 255.5Q113.2 256.1 102.3 278.7ZM102.3 278.7L131.9 259.7M102.1 266.6Q88.8 241.2 60.2 241Q73.5 266.4 102.1 266.6ZM102.1 266.6L67.7 245.6M102.1 261.3Q132.2 261 146.2 234.4Q116.1 234.7 102.1 261.3ZM102.1 261.3L138.2 239.3M102.2 249Q87.3 219.6 54.3 218.6Q69.3 248 102.2 249ZM102.2 249L62.9 224.1M102.3 243.7Q136.4 243.7 153 213.9Q118.9 213.9 102.3 243.7ZM102.3 243.7L143.9 219.2M102.6 231.2Q87.2 200.3 52.8 198.7Q68.1 229.6 102.6 231.2ZM102.6 231.2L61.7 204.5M102.8 225.8Q136.5 226.2 153.2 196.8Q119.5 196.5 102.8 225.8ZM102.8 225.8L144.2 202M103.2 213.2Q89.2 184.4 57.3 182.8Q71.2 211.6 103.2 213.2ZM103.2 213.2L65.5 188.3M103.4 207.7Q134.6 208.4 150.1 181.2Q118.8 180.6 103.4 207.7ZM103.4 207.7L141.7 186M103.8 195Q91.1 168.4 61.7 167.1Q74.4 193.7 103.8 195ZM103.8 195L69.3 172.1M104 189.5Q132.7 190.2 146.7 165.2Q118.1 164.5 104 189.5ZM104 189.5L139 169.6M104.4 176.7Q92.9 152.5 66 151.5Q77.6 175.8 104.4 176.7ZM104.4 176.7L72.9 156M104.6 171.2Q130.7 171.9 143.2 149Q117.1 148.3 104.6 171.2ZM104.6 171.2L136.2 153M104.9 158.4Q94.4 136.5 70.1 136Q80.6 157.9 104.9 158.4ZM104.9 158.4L76.4 140.1M105 152.9Q128.5 153.4 139.4 132.5Q115.9 132 105 152.9ZM105 152.9L133.2 136.2M105.1 140Q95.7 120.5 74 120.6Q83.5 140.1 105.1 140ZM105.1 140L79.6 124.1M105.2 134.5Q126 134.8 135.2 116Q114.3 115.8 105.2 134.5ZM105.2 134.5L129.8 119.4M105.1 121.6Q96.6 104.6 77.6 105.4Q86.1 122.3 105.1 121.6ZM105.1 121.6L82.6 108.3M105 116.1Q123.1 116.2 130.5 99.6Q112.4 99.5 105 116.1ZM105 116.1L125.9 102.6M104.5 103.3Q97.1 88.8 80.9 90.1Q88.3 104.6 104.5 103.3ZM104.5 103.3L85.2 92.5M104.3 97.8Q119.7 97.7 125.4 83.4Q110 83.5 104.3 97.8ZM104.3 97.8L121.6 86M103.5 85.1Q97.2 73.1 83.8 74.9Q90.1 86.9 103.5 85.1ZM103.5 85.1L87.4 76.8M103.1 79.7Q115.8 79.5 119.7 67.4Q107 67.6 103.1 79.7ZM103.1 79.7L116.7 69.6M101.8 67Q96.8 57.5 86.4 59.8Q91.4 69.2 101.8 67ZM101.8 67L89.1 61.1M101.2 61.6Q111 61.5 113.3 51.9Q103.5 52 101.2 61.6ZM101.2 61.6L111.1 53.7M99.4 49.1Q95.9 42.1 88.5 44.6Q92 51.5 99.4 49.1ZM99.4 49.1L90.4 45.4M98.5 43.8Q105.5 43.9 106.2 37Q99.3 36.9 98.5 43.8ZM98.5 43.8L104.9 38.2M96.2 31.4Q94.4 26.9 90.2 29.3Q92 33.8 96.2 31.4ZM96.2 31.4L91.3 29.7M95 26.2Q98.9 26.8 98.3 22.9Q94.4 22.3 95 26.2ZM95 26.2L97.7 23.5M94.6 24.1Q98.7 15.5 91.1 9.5Q87 18.2 94.6 24.1ZM94.6 24.1L91.7 12.2"/></svg><span aria-hidden="true" class="tape absolute h-[4%] w-[26%] -translate-x-1/2 -translate-y-1/2" style="left:51.2%;top:88.7%;rotate:-9deg"></span><span aria-hidden="true" class="tape absolute h-[4%] w-[26%] -translate-x-1/2 -translate-y-1/2" style="left:52%;top:59%;rotate:7deg"></span><span aria-hidden="true" class="tape absolute h-[4%] w-[26%] -translate-x-1/2 -translate-y-1/2" style="left:52.1%;top:30.4%;rotate:-4deg"></span></div>
+        <span aria-hidden="true" class="stamp absolute right-[7%] top-[5%] -rotate-6 px-1.5 py-0.5 text-[10px] sm:text-xs">WH 031877</span>
+        <div aria-hidden="true" class="absolute right-[7%] top-[14%] text-ink"><svg aria-hidden="true" viewBox="0 0 48 24" preserveAspectRatio="none" class="h-5 w-20" fill="currentColor"><rect x="0" y="0" width="1" height="24"/><rect x="3" y="0" width="2" height="24"/><rect x="7" y="0" width="1" height="24"/><rect x="9" y="0" width="1" height="24"/><rect x="11" y="0" width="1" height="24"/><rect x="13" y="0" width="1" height="24"/><rect x="15" y="0" width="1" height="24"/><rect x="17" y="0" width="2" height="24"/><rect x="21" y="0" width="2" height="24"/><rect x="24" y="0" width="1" height="24"/><rect x="27" y="0" width="3" height="24"/><rect x="31" y="0" width="2" height="24"/><rect x="34" y="0" width="2" height="24"/><rect x="38" y="0" width="1" height="24"/><rect x="41" y="0" width="2" height="24"/><rect x="45" y="0" width="1" height="24"/></svg></div>
+        <figcaption class="absolute bottom-[4%] right-[5%] w-[58%] border border-edge bg-surface p-2 sm:p-3">
+          <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Whitlow Herbarium</p>
+          <p class="binomial mt-0.5 text-sm leading-tight text-ink sm:text-base">Polystichum munitum</p>
+          <div class="mt-2"><dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 font-mono text-[11px] leading-snug text-ink sm:text-xs">
+            <dt class="text-muted">Fam.</dt><dd>Dryopteridaceae</dd>
+            <dt class="text-muted">Loc.</dt><dd>Fennick Ridge, north slope, 420 m</dd>
+            <dt class="text-muted">Coll.</dt><dd>E. Marrow 212</dd>
+            <dt class="text-muted">Date</dt><dd>14 Jun 1931</dd>
+          </dl></div>
+        </figcaption>
+        <div aria-hidden="true" class="absolute bottom-[5%] left-[6%] text-ink"><svg aria-hidden="true" viewBox="0 0 101 9" class="h-2.5 w-16"><rect x="0" y="2" width="20" height="5" fill="currentColor" stroke="currentColor" stroke-width="0.8"/><rect x="20" y="2" width="20" height="5" fill="none" stroke="currentColor" stroke-width="0.8"/><rect x="40" y="2" width="20" height="5" fill="currentColor" stroke="currentColor" stroke-width="0.8"/><rect x="60" y="2" width="20" height="5" fill="none" stroke="currentColor" stroke-width="0.8"/><rect x="80" y="2" width="20" height="5" fill="currentColor" stroke="currentColor" stroke-width="0.8"/></svg></div>
+      </figure>
+    </div>
+    <div class="flex flex-col justify-between gap-6 border border-line bg-surface p-4">
+      <p class="font-mono text-sm uppercase tracking-[0.08em] text-muted">Sheets</p>
+      <p class="font-display text-2xl leading-none text-ink">48,210</p>
+    </div>
+    <div class="flex flex-col justify-between gap-6 border border-line bg-surface p-4">
+      <p class="font-mono text-sm uppercase tracking-[0.08em] text-muted">Oldest</p>
+      <p class="font-display text-2xl leading-none text-ink">1889</p>
+    </div>
+    <blockquote class="col-span-2 flex flex-col gap-4 border border-line bg-surface p-5">
+      <p class="font-display text-lg italic leading-snug text-ink">"Fronds to two feet under the firs, sori not yet ripe. Took three, left the rest for next June."</p>
+      <footer class="font-mono text-sm text-muted">E. Marrow, field notebook 4, p. 61</footer>
+    </blockquote>
+    <div class="flex flex-col justify-between gap-6 border border-leaf bg-leaf-tint p-4">
+      <p class="font-mono text-sm uppercase tracking-[0.08em] text-ink">Families</p>
+      <p class="font-display text-2xl leading-none text-ink">164</p>
+    </div>
+    <a href="#" class="group flex flex-col justify-between gap-6 border border-ink bg-surface p-4 hover:bg-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+      <p class="font-mono text-sm uppercase tracking-[0.08em] text-muted">To transcribe</p>
+      <p class="flex items-end justify-between font-display text-2xl leading-none text-accent">3,102 <span class="text-ink transition-transform duration-150 group-hover:translate-x-1"><svg aria-hidden="true" viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></p>
+    </a>
+  </div>
+  <!-- snippet:end -->
+</body>
+</html>
