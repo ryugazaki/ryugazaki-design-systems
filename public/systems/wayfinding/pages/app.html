@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wayfinding / Journey results</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&amp;family=Overpass+Mono:wght@400;600&amp;display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+/* theme:start */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme static {
+  --color-*: initial;
+  --color-bg: #ECEAE4;
+  --color-surface: #FAF9F6;
+  --color-ink: #15191B;
+  --color-muted: #545B5E;
+  --color-rule: #D3D0C8;
+  --color-edge: #7D8283;
+  --color-sign: #1E2A2F;
+  --color-sign-press: #121A1E;
+  --color-sign-ink: #F4F3EE;
+  --color-sign-muted: #A9B4B8;
+  --color-accent: #F2C230;
+  --color-accent-press: #E0AE12;
+  --color-accent-ink: #15191B;
+  --color-board: #0B0F11;
+  --color-board-ink: #F4F3EE;
+  --color-flap: #1C2327;
+  --color-bullet-ink: #FFFFFF;
+  --color-l1: #0E7C4B;
+  --color-l2: #BF4A14;
+  --color-l3: #1F62B0;
+  --color-l4: #7B5432;
+  --color-scrim: #15191B;
+
+  --font-display: "Overpass", ui-sans-serif, sans-serif;
+  --font-body: "Overpass", ui-sans-serif, sans-serif;
+  --font-mono: "Overpass Mono", ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.4375rem;
+  --text-lg--line-height: 1.2;
+  --text-xl: 2rem;
+  --text-xl--line-height: 1.05;
+  --text-2xl: 2.8125rem;
+  --text-2xl--line-height: 1;
+  --text-display: 4rem;
+  --text-display--line-height: 0.95;
+  --text-hero: 5.625rem;
+  --text-hero--line-height: 0.92;
+
+  --radius-*: initial;
+  --radius-bullet: 3px;
+  --radius-sign: 6px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+
+  --animate-flap: flap 320ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
+  @keyframes flap {
+    0% { transform: perspective(200px) rotateX(-90deg); opacity: 0.2; }
+    100% { transform: perspective(200px) rotateX(0); opacity: 1; }
+  }
+}
+
+@utility flap { position: relative; background-color: var(--color-flap); color: var(--color-board-ink); border-radius: 2px; &::after { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 1px; background-color: var(--color-board); } }
+@utility bullet { display: inline-flex; align-items: center; justify-content: center; min-width: 2.25rem; height: 1.75rem; padding-inline: 0.375rem; border-radius: var(--radius-bullet); color: var(--color-bullet-ink); font-family: var(--font-display); font-weight: 800; font-size: 0.875rem; letter-spacing: 0.01em; }
+
+@layer base {
+  .dark {
+    --color-bg: #0E1214;
+    --color-surface: #161C1F;
+    --color-ink: #E9EAE6;
+    --color-muted: #9BA4A7;
+    --color-rule: #283236;
+    --color-edge: #687377;
+    --color-sign: #24323A;
+    --color-sign-press: #2E3F48;
+    --color-sign-ink: #F4F3EE;
+    --color-sign-muted: #A9B4B8;
+    --color-accent: #F5C842;
+    --color-accent-press: #FFD866;
+    --color-accent-ink: #15191B;
+    --color-board: #070A0B;
+    --color-board-ink: #F4F3EE;
+    --color-scrim: #000000;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+/* theme:end */
+  </style>
+</head>
+<body class="">
+  <!-- snippet:start -->
+  <div class="min-h-screen bg-bg pb-24 lg:pb-0">
+    <header class="bg-sign text-sign-ink">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 md:px-6">
+        <a href="#" class="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <span aria-hidden="true" class="inline-flex size-9 items-center justify-center rounded-bullet bg-sign-ink font-display text-lg font-extrabold text-sign">K</span>
+          <span class="flex flex-col leading-none"><span class="font-display text-base font-extrabold">Kessel Valley</span><span class="font-mono text-xs text-sign-muted">Lines</span></span>
+        </a>
+        <nav aria-label="Main" class="hidden items-center md:flex">
+          <a href="#" aria-current="page" class="inline-flex min-h-12 items-center px-3 font-display text-base font-semibold text-sign-ink underline decoration-accent decoration-[3px] underline-offset-[10px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Journeys</a>
+          <a href="#"  class="inline-flex min-h-12 items-center px-3 font-display text-base font-semibold text-sign-muted hover:text-sign-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Departures</a>
+          <a href="#"  class="inline-flex min-h-12 items-center px-3 font-display text-base font-semibold text-sign-muted hover:text-sign-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Map</a>
+          <a href="#"  class="inline-flex min-h-12 items-center px-3 font-display text-base font-semibold text-sign-muted hover:text-sign-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Tickets</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="#"  class="group inline-flex min-h-12 items-stretch whitespace-nowrap rounded-sign font-display text-base font-extrabold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink items-center gap-2 bg-accent px-4 text-accent-ink hover:bg-accent-press !hidden md:!inline-flex">Plan a journey<span class="transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span></a>
+          <details class="relative md:hidden">
+            <summary class="inline-flex size-12 cursor-pointer list-none items-center justify-center rounded-sign border-2 border-sign-ink text-sign-ink hover:bg-sign-press focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden"><span class="sr-only">Menu</span><svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+            <nav aria-label="Main" class="absolute right-0 top-14 z-10 w-72 rounded-sign bg-sign p-2">
+              <a href="#" aria-current="page" class="flex min-h-12 items-center justify-between rounded-bullet px-3 font-display text-lg font-extrabold bg-sign-press text-sign-ink focus-visible:outline-2 focus-visible:outline-accent">Journeys<span class="text-accent"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span></a>
+              <a href="#"  class="flex min-h-12 items-center justify-between rounded-bullet px-3 font-display text-lg font-extrabold text-sign-ink hover:bg-sign-press focus-visible:outline-2 focus-visible:outline-accent">Departures<span class="text-sign-muted"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span></a>
+              <a href="#"  class="flex min-h-12 items-center justify-between rounded-bullet px-3 font-display text-lg font-extrabold text-sign-ink hover:bg-sign-press focus-visible:outline-2 focus-visible:outline-accent">Map<span class="text-sign-muted"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span></a>
+              <a href="#"  class="flex min-h-12 items-center justify-between rounded-bullet px-3 font-display text-lg font-extrabold text-sign-ink hover:bg-sign-press focus-visible:outline-2 focus-visible:outline-accent">Tickets<span class="text-sign-muted"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span></a>
+              <div class="p-1 pt-2"><a href="#"  class="group inline-flex min-h-12 items-stretch whitespace-nowrap rounded-sign font-display text-base font-extrabold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink items-center gap-2 bg-accent px-4 text-accent-ink hover:bg-accent-press w-full justify-center">Plan a journey<span class="transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span></a></div>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+    <div class="border-b-2 border-ink bg-surface">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 md:px-6">
+        <div class="flex flex-col gap-1">
+          <h1 class="flex flex-wrap items-center gap-x-3 font-display text-xl font-extrabold leading-tight text-ink sm:text-2xl">Kessel Central <span class="text-muted"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span> Harbour Road</h1>
+          <p class="font-mono text-sm text-muted">Leave now, 08:10 &middot; step free &middot; 3 journeys</p>
+        </div>
+        <button type="button" class="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-sign border-2 border-ink px-5 font-display text-base font-extrabold text-ink transition-colors duration-150 hover:bg-rule active:bg-rule focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Change search</button>
+      </div>
+    </div>
+
+    <main class="mx-auto grid max-w-6xl gap-8 px-4 py-6 md:px-6 lg:grid-cols-[1fr_1.15fr] lg:gap-10">
+      <section aria-labelledby="res-h" class="flex min-w-0 flex-col gap-3">
+        <h2 id="res-h" class="font-mono text-xs uppercase tracking-[0.14em] text-muted">Journeys</h2>
+        <article class="relative flex flex-col gap-4 rounded-sign border-2 border-ink bg-surface p-4">
+        <span aria-hidden="true" class="absolute -left-0.5 top-4 bottom-4 w-1.5 rounded-r-sm bg-accent"></span>
+        <div class="flex items-baseline justify-between gap-4">
+          <h3 class="whitespace-nowrap font-mono text-lg font-semibold tabular-nums text-ink sm:text-xl"><a href="#" aria-current="true" class="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">08:12 <span class="text-muted"><svg aria-hidden="true" viewBox="0 0 24 24" class="inline size-5 -mt-1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span> 08:41</a></h3>
+          <span class="font-mono text-sm text-muted">29 min</span>
+        </div>
+        <div aria-hidden="true" class="flex h-2 gap-1"><span class="h-full bg-l1" style="flex:9"></span><span class="h-full border-y-[3px] border-dotted border-edge" style="flex:3"></span><span class="h-full bg-l4" style="flex:14"></span></div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="flex items-center gap-1.5"><span class="bullet bg-l1 ">S1</span><span class="text-muted"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span><span class="bullet bg-l4 ">T4</span></span>
+          <span class="text-sm font-semibold text-ink">1 change&ensp;&middot;&ensp;Change at Kessel Central</span>
+        </div>
+      </article>
+        <article class="relative flex flex-col gap-4 rounded-sign border-2 border-rule bg-surface hover:border-edge p-4">
+        
+        <div class="flex items-baseline justify-between gap-4">
+          <h3 class="whitespace-nowrap font-mono text-lg font-semibold tabular-nums text-ink sm:text-xl"><a href="#"  class="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">08:17 <span class="text-muted"><svg aria-hidden="true" viewBox="0 0 24 24" class="inline size-5 -mt-1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span> 08:43</a></h3>
+          <span class="font-mono text-sm text-muted">26 min</span>
+        </div>
+        <div aria-hidden="true" class="flex h-2 gap-1"><span class="h-full bg-l2" style="flex:26"></span></div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="flex items-center gap-1.5"><span class="bullet bg-l2 ">S2</span></span>
+          <span class="text-sm text-muted">Direct&ensp;&middot;&ensp;Minor delays on S2</span>
+        </div>
+      </article>
+        <article class="relative flex flex-col gap-4 rounded-sign border-2 border-rule bg-surface hover:border-edge p-4">
+        
+        <div class="flex items-baseline justify-between gap-4">
+          <h3 class="whitespace-nowrap font-mono text-lg font-semibold tabular-nums text-ink sm:text-xl"><a href="#"  class="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">08:22 <span class="text-muted"><svg aria-hidden="true" viewBox="0 0 24 24" class="inline size-5 -mt-1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span> 08:58</a></h3>
+          <span class="font-mono text-sm text-muted">36 min</span>
+        </div>
+        <div aria-hidden="true" class="flex h-2 gap-1"><span class="h-full bg-l3" style="flex:8"></span><span class="h-full border-y-[3px] border-dotted border-edge" style="flex:4"></span><span class="h-full bg-l4" style="flex:20"></span></div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="flex items-center gap-1.5"><span class="bullet bg-l3 ">S3</span><span class="text-muted"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span><span class="bullet bg-l4 ">T4</span></span>
+          <span class="text-sm text-muted">1 change&ensp;&middot;&ensp;Step free</span>
+        </div>
+      </article>
+        <button type="button" class="inline-flex min-h-12 items-center gap-2 whitespace-nowrap px-1 font-display text-base font-semibold text-ink underline decoration-2 decoration-edge underline-offset-[6px] hover:decoration-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink self-start">Show later journeys</button>
+      </section>
+
+      <section aria-labelledby="det-h" class="flex min-w-0 flex-col self-start rounded-sign border-2 border-ink bg-surface">
+        <div class="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-ink px-5 py-4">
+          <h2 id="det-h" class="font-mono text-lg font-semibold tabular-nums text-ink">08:12 <span class="text-muted"><svg aria-hidden="true" viewBox="0 0 24 24" class="inline size-5 -mt-1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span> 08:41</h2>
+          <span class="font-mono text-sm text-muted">29 min &middot; 1 change</span>
+        </div>
+        <div class="px-5 py-4"><ol class="flex flex-col"><li class="grid grid-cols-[3.5rem_1.5rem_1fr] items-center gap-x-3">
+            <span class="font-mono text-sm font-semibold text-ink">08:12</span>
+            <span class="relative flex h-full min-h-10 items-center justify-center"><span class="absolute inset-x-[7px] top-1/2 bottom-0" style="background:var(--color-l1)"></span><span class="relative size-6 rounded-full border-[5px] bg-surface" style="border-color:var(--color-l1)"></span></span>
+            <span class="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
+              <span class="font-display text-base font-extrabold text-ink">Kessel Central</span>
+              <span class="bullet bg-l1 ">S1</span><span class="text-sm text-muted">towards Airport</span>
+              <span class="rounded-bullet border-2 border-ink px-1.5 font-mono text-xs font-semibold text-ink">Pl. 2</span>
+            </span>
+          </li>
+          <li class="grid grid-cols-[3.5rem_1.5rem_1fr] items-center gap-x-3">
+            <span class="font-mono text-sm text-muted">08:15</span>
+            <span class="relative flex h-full min-h-10 items-center justify-center"><span class="absolute inset-x-[7px] top-0 bottom-0" style="background:var(--color-l1)"></span><span class="relative h-[3px] w-[10px] bg-surface"></span></span>
+            <span class="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
+              <span class="text-sm text-muted">Cannon Street</span>
+              
+              
+            </span>
+          </li>
+          <li class="grid grid-cols-[3.5rem_1.5rem_1fr] items-center gap-x-3">
+            <span class="font-mono text-sm font-semibold text-ink">08:18</span>
+            <span class="relative flex h-full min-h-10 items-center justify-center"><span class="absolute inset-x-[7px] top-0 bottom-1/2" style="background:var(--color-l1)"></span><span class="relative size-6 rounded-full border-[5px] bg-surface" style="border-color:var(--color-l1)"></span></span>
+            <span class="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
+              <span class="font-display text-base font-extrabold text-ink">Linden Yard</span>
+              
+              <span class="rounded-bullet border-2 border-ink px-1.5 font-mono text-xs font-semibold text-ink">Pl. 3</span>
+            </span>
+          </li>
+          <li class="grid grid-cols-[3.5rem_1.5rem_1fr] gap-x-3">
+            <span></span>
+            <span class="flex justify-center"><span class="w-0 border-l-[3px] border-dotted border-edge"></span></span>
+            <span class="flex items-center gap-2 py-3 text-sm text-muted"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8"/><path d="m9 21 2.5-6.5L14 17v4M11.5 14.5l1-5.5-3 1.5-1.5 3M12.5 9l2.5 3 3 1"/></svg><span><strong class="font-semibold text-ink">Walk 3 min</strong> down one level, lift at the north end</span></span>
+          </li>
+          <li class="grid grid-cols-[3.5rem_1.5rem_1fr] items-center gap-x-3">
+            <span class="font-mono text-sm font-semibold text-ink">08:24</span>
+            <span class="relative flex h-full min-h-10 items-center justify-center"><span class="absolute inset-x-[7px] top-1/2 bottom-0" style="background:var(--color-l4)"></span><span class="relative size-6 rounded-full border-[5px] bg-surface" style="border-color:var(--color-l4)"></span></span>
+            <span class="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
+              <span class="font-display text-base font-extrabold text-ink">Linden Yard</span>
+              <span class="bullet bg-l4 ">T4</span><span class="text-sm text-muted">towards Quays</span>
+              <span class="rounded-bullet border-2 border-ink px-1.5 font-mono text-xs font-semibold text-ink">Pl. 7</span>
+            </span>
+          </li>
+          <li class="grid grid-cols-[3.5rem_1.5rem_1fr] items-center gap-x-3">
+            <span class="font-mono text-sm text-muted">08:29</span>
+            <span class="relative flex h-full min-h-10 items-center justify-center"><span class="absolute inset-x-[7px] top-0 bottom-0" style="background:var(--color-l4)"></span><span class="relative h-[3px] w-[10px] bg-surface"></span></span>
+            <span class="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
+              <span class="text-sm text-muted">Rope Walk</span>
+              
+              
+            </span>
+          </li>
+          <li class="grid grid-cols-[3.5rem_1.5rem_1fr] items-center gap-x-3">
+            <span class="font-mono text-sm text-muted">08:33</span>
+            <span class="relative flex h-full min-h-10 items-center justify-center"><span class="absolute inset-x-[7px] top-0 bottom-0" style="background:var(--color-l4)"></span><span class="relative h-[3px] w-[10px] bg-surface"></span></span>
+            <span class="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
+              <span class="text-sm text-muted">Customs House</span>
+              
+              
+            </span>
+          </li>
+          <li class="grid grid-cols-[3.5rem_1.5rem_1fr] items-center gap-x-3">
+            <span class="font-mono text-sm font-semibold text-ink">08:41</span>
+            <span class="relative flex h-full min-h-10 items-center justify-center"><span class="absolute inset-x-[7px] top-0 bottom-1/2" style="background:var(--color-l4)"></span><span class="relative size-6 rounded-full border-[5px] bg-surface" style="border-color:var(--color-l4)"></span></span>
+            <span class="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
+              <span class="font-display text-base font-extrabold text-ink">Harbour Road</span>
+              
+              
+            </span>
+          </li></ol></div>
+        <div class="mx-5 mb-4 flex items-start gap-3 rounded-sign bg-sign p-3 text-sign-ink">
+          <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-bullet bg-accent text-accent-ink"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="m8 10 2-3 2 3M12 14l2 3 2-3"/></svg></span>
+          <p class="text-sm">Step free all the way. Lifts at Kessel Central and Linden Yard are working.</p>
+        </div>
+        <div class="border-t border-rule px-5 py-4"><div class="flex min-h-11 items-start gap-3">
+          <span class="relative mt-0.5 flex size-6 shrink-0 items-center justify-center">
+            <input id="alerts" type="checkbox" checked  class="peer size-6 cursor-pointer appearance-none rounded-bullet border-2 border-edge bg-surface checked:border-ink checked:bg-accent hover:border-ink disabled:cursor-not-allowed disabled:border-dashed disabled:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="pointer-events-none absolute hidden size-4 text-accent-ink peer-checked:block" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"><path d="m5 12 5 5 9-10"/></svg>
+          </span>
+          <label for="alerts" class="flex flex-col cursor-pointer"><span class="text-base font-semibold">Tell me if anything changes</span><span class="text-sm text-muted">Delays and platform changes for this journey.</span></label>
+        </div></div>
+        <div class="fixed inset-x-0 bottom-0 z-10 flex gap-3 border-t-2 border-ink bg-surface px-4 py-3 lg:static lg:border-rule lg:px-5 lg:py-4">
+          <button type="button" class="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-sign border-2 border-ink px-5 font-display text-base font-extrabold text-ink transition-colors duration-150 hover:bg-rule active:bg-rule focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink flex-1 lg:flex-none">Save journey</button>
+          <button type="button"  class="group inline-flex min-h-12 items-stretch whitespace-nowrap rounded-sign font-display text-base font-extrabold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink overflow-hidden bg-sign text-sign-ink hover:bg-sign-press active:bg-sign-press flex-[2] lg:flex-none"><span class="flex w-12 shrink-0 items-center justify-center bg-accent text-accent-ink"><span class="transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span></span><span class="flex items-center px-4">Set alert</span></button>
+        </div>
+      </section>
+    </main>
+
+    <div role="status" class="fixed bottom-6 left-6 z-20 hidden max-w-sm items-stretch overflow-hidden rounded-sign bg-sign text-sign-ink lg:flex">
+      <span class="flex w-12 shrink-0 items-center justify-center bg-accent text-accent-ink"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span>
+      <p class="flex-1 px-4 py-3 text-base">S1 at 08:12 leaves from platform 2.</p>
+    </div>
+  </div>
+  <!-- snippet:end -->
+</body>
+</html>

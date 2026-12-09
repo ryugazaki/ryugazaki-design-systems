@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Darkroom / Input</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&amp;family=Sofia+Sans:wght@400;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+/* theme:start */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-*: initial;
+  --color-bg: #F1EEE8;
+  --color-surface: #FBFAF7;
+  --color-ink: #161412;
+  --color-muted: #5E5852;
+  --color-line: #D9D3CA;
+  --color-edge: #8A8279;
+  --color-accent: #C2311A;
+  --color-accent-press: #9E2513;
+  --color-accent-ink: #FBFAF7;
+  --color-film: #2E1D13;
+  --color-edgeprint: #E0A062;
+  --color-print: #EEE9E0;
+  --color-silver: #141210;
+  --color-scrim: #161412;
+
+  --font-display: "Sofia Sans Extra Condensed", ui-sans-serif, sans-serif;
+  --font-body: "Sofia Sans", ui-sans-serif, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.5rem;
+  --text-lg--line-height: 1.2;
+  --text-xl: 2.25rem;
+  --text-xl--line-height: 1;
+  --text-2xl: 3.375rem;
+  --text-2xl--line-height: 0.95;
+  --text-display: 5.0625rem;
+  --text-display--line-height: 0.88;
+  --text-hero: 7.625rem;
+  --text-hero--line-height: 0.84;
+
+  --radius-*: initial;
+  --radius-tab: 2px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+
+  --animate-develop: develop 900ms ease-out both;
+  @keyframes develop {
+    from { opacity: 0; filter: contrast(0.35) brightness(1.5); }
+    to { opacity: 1; filter: none; }
+  }
+}
+
+@utility sprockets { background-color: var(--color-bg); mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='8'><rect x='4' y='1' width='8' height='6' rx='1.2'/></svg>") left center / 16px 8px repeat-x; }
+@utility edge-print { font-family: var(--font-mono); font-size: 9px; line-height: 1; letter-spacing: 0.12em; color: var(--color-edgeprint); }
+@utility grease { color: var(--color-accent); pointer-events: none; }
+
+@layer base {
+  .dark {
+    --color-bg: #0F0D0C;
+    --color-surface: #1A1614;
+    --color-ink: #EDE6DC;
+    --color-muted: #A69C90;
+    --color-line: #2E2824;
+    --color-edge: #6F655B;
+    --color-accent: #F0533A;
+    --color-accent-press: #FF7A5E;
+    --color-accent-ink: #0F0D0C;
+    --color-film: #3B2416;
+    --color-edgeprint: #E0A062;
+    --color-print: #E6E0D5;
+    --color-silver: #141210;
+    --color-scrim: #000000;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+/* theme:end */
+  </style>
+</head>
+<body class="p-6">
+  <!-- snippet:start -->
+  <div class="flex max-w-2xl flex-col gap-12">
+    <section class="flex flex-col gap-4">
+      <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-muted">Default</h2>
+      <div class="flex max-w-md flex-col gap-2">
+        <label for="roll" class="font-mono text-xs uppercase tracking-[0.12em] text-ink">Roll name</label>
+        <input id="roll" type="text"  class="block min-h-11 w-full rounded-tab bg-surface px-3 py-2 font-body text-base text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink border border-edge hover:border-ink" placeholder="Lisbon, May" >
+        <p class="text-sm text-muted">Only you see this. We write the roll number on the canister.</p>
+      </div>
+    </section>
+    <section class="flex flex-col gap-4">
+      <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-muted">Filled</h2>
+      <div class="flex max-w-md flex-col gap-2">
+        <label for="iso" class="font-mono text-xs uppercase tracking-[0.12em] text-ink">Shot at ISO</label>
+        <input id="iso" type="text"  class="block min-h-11 w-full rounded-tab bg-surface px-3 py-2 font-mono text-base text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink border border-edge hover:border-ink"  value="1600">
+        <p class="text-sm text-muted">Box speed is 400, so we push it two stops.</p>
+      </div>
+    </section>
+    <section class="flex flex-col gap-4">
+      <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-muted">With a unit</h2>
+      <div class="flex max-w-md flex-col gap-2">
+        <label for="dev" class="font-mono text-xs uppercase tracking-[0.12em] text-ink">Development time</label>
+        <div class="flex">
+          <input id="dev" type="text" inputmode="numeric" class="block min-h-11 w-full rounded-tab bg-surface px-3 py-2 font-mono text-base text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink border border-edge hover:border-ink rounded-r-none" value="9:30">
+          <span class="inline-flex min-h-11 items-center rounded-r-tab border border-l-0 border-edge bg-bg px-3 font-mono text-sm text-muted">min at 20&deg;C</span>
+        </div>
+      </div>
+    </section>
+    <section class="flex flex-col gap-4">
+      <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-muted">Error</h2>
+      <div class="flex max-w-md flex-col gap-2">
+        <label for="post" class="font-mono text-xs uppercase tracking-[0.12em] text-ink">Return postcode</label>
+        <input id="post" type="text" aria-invalid="true" aria-describedby="post-e" class="block min-h-11 w-full rounded-tab bg-surface px-3 py-2 font-body text-base text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink border-2 border-accent"  value="1200 45">
+        <p id="post-e" class="text-sm text-accent">That postcode has a space in the wrong place. Portuguese codes look like 1200-045.</p>
+      </div>
+    </section>
+    <section class="flex flex-col gap-4">
+      <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-muted">Disabled</h2>
+      <div class="flex max-w-md flex-col gap-2">
+        <label for="no" class="font-mono text-xs uppercase tracking-[0.12em] text-ink text-muted">Roll number</label>
+        <input id="no" type="text" disabled class="block min-h-11 w-full cursor-not-allowed rounded-tab border border-dashed border-edge bg-bg px-3 font-mono text-base text-muted" value="0412">
+        <p class="text-sm text-muted">Set when the roll reaches the lab.</p>
+      </div>
+    </section>
+    <section class="flex flex-col gap-4">
+      <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-muted">Notes</h2>
+      <div class="flex max-w-md flex-col gap-2">
+        <label for="notes" class="font-mono text-xs uppercase tracking-[0.12em] text-ink">Notes for the printer</label>
+        <textarea id="notes" rows="3" class="block min-h-11 w-full rounded-tab bg-surface px-3 py-2 font-body text-base text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink border border-edge hover:border-ink">Frame 14 is a little thin. Print it a half grade harder.</textarea>
+      </div>
+    </section>
+  </div>
+  <!-- snippet:end -->
+</body>
+</html>

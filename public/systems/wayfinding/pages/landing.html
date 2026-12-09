@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wayfinding / Landing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&amp;family=Overpass+Mono:wght@400;600&amp;display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+/* theme:start */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme static {
+  --color-*: initial;
+  --color-bg: #ECEAE4;
+  --color-surface: #FAF9F6;
+  --color-ink: #15191B;
+  --color-muted: #545B5E;
+  --color-rule: #D3D0C8;
+  --color-edge: #7D8283;
+  --color-sign: #1E2A2F;
+  --color-sign-press: #121A1E;
+  --color-sign-ink: #F4F3EE;
+  --color-sign-muted: #A9B4B8;
+  --color-accent: #F2C230;
+  --color-accent-press: #E0AE12;
+  --color-accent-ink: #15191B;
+  --color-board: #0B0F11;
+  --color-board-ink: #F4F3EE;
+  --color-flap: #1C2327;
+  --color-bullet-ink: #FFFFFF;
+  --color-l1: #0E7C4B;
+  --color-l2: #BF4A14;
+  --color-l3: #1F62B0;
+  --color-l4: #7B5432;
+  --color-scrim: #15191B;
+
+  --font-display: "Overpass", ui-sans-serif, sans-serif;
+  --font-body: "Overpass", ui-sans-serif, sans-serif;
+  --font-mono: "Overpass Mono", ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.4375rem;
+  --text-lg--line-height: 1.2;
+  --text-xl: 2rem;
+  --text-xl--line-height: 1.05;
+  --text-2xl: 2.8125rem;
+  --text-2xl--line-height: 1;
+  --text-display: 4rem;
+  --text-display--line-height: 0.95;
+  --text-hero: 5.625rem;
+  --text-hero--line-height: 0.92;
+
+  --radius-*: initial;
+  --radius-bullet: 3px;
+  --radius-sign: 6px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+
+  --animate-flap: flap 320ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
+  @keyframes flap {
+    0% { transform: perspective(200px) rotateX(-90deg); opacity: 0.2; }
+    100% { transform: perspective(200px) rotateX(0); opacity: 1; }
+  }
+}
+
+@utility flap { position: relative; background-color: var(--color-flap); color: var(--color-board-ink); border-radius: 2px; &::after { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 1px; background-color: var(--color-board); } }
+@utility bullet { display: inline-flex; align-items: center; justify-content: center; min-width: 2.25rem; height: 1.75rem; padding-inline: 0.375rem; border-radius: var(--radius-bullet); color: var(--color-bullet-ink); font-family: var(--font-display); font-weight: 800; font-size: 0.875rem; letter-spacing: 0.01em; }
+
+@layer base {
+  .dark {
+    --color-bg: #0E1214;
+    --color-surface: #161C1F;
+    --color-ink: #E9EAE6;
+    --color-muted: #9BA4A7;
+    --color-rule: #283236;
+    --color-edge: #687377;
+    --color-sign: #24323A;
+    --color-sign-press: #2E3F48;
+    --color-sign-ink: #F4F3EE;
+    --color-sign-muted: #A9B4B8;
+    --color-accent: #F5C842;
+    --color-accent-press: #FFD866;
+    --color-accent-ink: #15191B;
+    --color-board: #070A0B;
+    --color-board-ink: #F4F3EE;
+    --color-scrim: #000000;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+/* theme:end */
+  </style>
+</head>
+<body class="">
+  <!-- snippet:start -->
+  <div class="min-h-screen bg-bg">
+    <header class="bg-sign text-sign-ink">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 md:px-6">
+        <a href="#" class="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <span aria-hidden="true" class="inline-flex size-9 items-center justify-center rounded-bullet bg-sign-ink font-display text-lg font-extrabold text-sign">K</span>
+          <span class="flex flex-col leading-none"><span class="font-display text-base font-extrabold">Kessel Valley</span><span class="font-mono text-xs text-sign-muted">Lines</span></span>
+        </a>
+        <nav aria-label="Main" class="hidden items-center md:flex">
+          <a href="#" aria-current="page" class="inline-flex min-h-12 items-center px-3 font-display text-base font-semibold text-sign-ink underline decoration-accent decoration-[3px] underline-offset-[10px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Journeys</a>
+          <a href="#"  class="inline-flex min-h-12 items-center px-3 font-display text-base font-semibold text-sign-muted hover:text-sign-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Departures</a>
+          <a href="#"  class="inline-flex min-h-12 items-center px-3 font-display text-base font-semibold text-sign-muted hover:text-sign-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Map</a>
+          <a href="#"  class="inline-flex min-h-12 items-center px-3 font-display text-base font-semibold text-sign-muted hover:text-sign-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Tickets</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="#"  class="group inline-flex min-h-12 items-stretch whitespace-nowrap rounded-sign font-display text-base font-extrabold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink items-center gap-2 bg-accent px-4 text-accent-ink hover:bg-accent-press !hidden md:!inline-flex">Plan a journey<span class="transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span></a>
+          <details class="relative md:hidden">
+            <summary class="inline-flex size-12 cursor-pointer list-none items-center justify-center rounded-sign border-2 border-sign-ink text-sign-ink hover:bg-sign-press focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden"><span class="sr-only">Menu</span><svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+            <nav aria-label="Main" class="absolute right-0 top-14 z-10 w-72 rounded-sign bg-sign p-2">
+              <a href="#" aria-current="page" class="flex min-h-12 items-center justify-between rounded-bullet px-3 font-display text-lg font-extrabold bg-sign-press text-sign-ink focus-visible:outline-2 focus-visible:outline-accent">Journeys<span class="text-accent"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span></a>
+              <a href="#"  class="flex min-h-12 items-center justify-between rounded-bullet px-3 font-display text-lg font-extrabold text-sign-ink hover:bg-sign-press focus-visible:outline-2 focus-visible:outline-accent">Departures<span class="text-sign-muted"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span></a>
+              <a href="#"  class="flex min-h-12 items-center justify-between rounded-bullet px-3 font-display text-lg font-extrabold text-sign-ink hover:bg-sign-press focus-visible:outline-2 focus-visible:outline-accent">Map<span class="text-sign-muted"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span></a>
+              <a href="#"  class="flex min-h-12 items-center justify-between rounded-bullet px-3 font-display text-lg font-extrabold text-sign-ink hover:bg-sign-press focus-visible:outline-2 focus-visible:outline-accent">Tickets<span class="text-sign-muted"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span></a>
+              <div class="p-1 pt-2"><a href="#"  class="group inline-flex min-h-12 items-stretch whitespace-nowrap rounded-sign font-display text-base font-extrabold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink items-center gap-2 bg-accent px-4 text-accent-ink hover:bg-accent-press w-full justify-center">Plan a journey<span class="transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span></a></div>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="mx-auto grid max-w-6xl gap-10 px-4 pb-14 pt-10 md:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:pb-20 lg:pt-14">
+        <div class="flex min-w-0 flex-col gap-7">
+          <p class="font-mono text-xs uppercase tracking-[0.14em] text-muted">Kessel Valley Lines &middot; trains and trams</p>
+          <h1 class="font-display text-2xl font-extrabold tracking-[-0.02em] text-ink sm:text-display xl:text-hero">Every ten minutes, all day, across the valley.</h1>
+          <form class="flex flex-col gap-3 rounded-sign border-2 border-ink bg-surface p-4" onsubmit="return false">
+            <div class="relative flex flex-col gap-3">
+              <div class="flex flex-col gap-1.5"><label for="from" class="font-display text-sm font-extrabold text-ink">From</label><input id="from" type="text" class="block min-h-12 w-full rounded-sign bg-surface px-3 py-2 font-body text-base text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink border border-edge hover:border-ink pr-16" value="Kessel Central"></div>
+              <div class="flex flex-col gap-1.5"><label for="to" class="font-display text-sm font-extrabold text-ink">To</label><input id="to" type="text" class="block min-h-12 w-full rounded-sign bg-surface px-3 py-2 font-body text-base text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink border border-edge hover:border-ink pr-16" placeholder="Station, stop or address"></div>
+              <button type="button" class="absolute right-2 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-sign border-2 border-ink bg-surface text-ink hover:bg-rule focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"><span class="sr-only">Swap from and to</span><svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4"/></svg></button>
+            </div>
+            <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+              <p class="font-mono text-sm text-muted">Leave now &middot; step free</p>
+              <button type="submit" class="group inline-flex min-h-12 items-stretch whitespace-nowrap rounded-sign font-display text-base font-extrabold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink overflow-hidden bg-sign text-sign-ink hover:bg-sign-press active:bg-sign-press "><span class="flex w-12 shrink-0 items-center justify-center bg-accent text-accent-ink"><span class="transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span></span><span class="flex items-center px-4">Plan this journey</span></button>
+            </div>
+          </form>
+        </div>
+        <div class="flex min-w-0 flex-col gap-3 lg:pt-12">
+          <div class="overflow-hidden rounded-sign bg-board text-board-ink ">
+    <div class="flex items-center justify-between gap-4 px-4 py-3">
+      <div class="flex items-center gap-3"><span class="inline-flex size-9 items-center justify-center rounded-bullet bg-accent text-accent-ink"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="14" rx="2"/><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9.5" cy="14" r=".8" fill="currentColor"/><circle cx="14.5" cy="14" r=".8" fill="currentColor"/></svg></span><div><h2 class="font-display text-lg font-extrabold leading-none">Departures</h2><p class="mt-1 font-mono text-xs text-sign-muted">Kessel Central</p></div></div>
+      <p class="font-mono text-xs text-sign-muted"><span class="sr-only">Time now </span><span class="inline-flex gap-[2px]" aria-label="08:11"><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.2rem] text-base" style="animation-delay:0ms">0</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.2rem] text-base" style="animation-delay:35ms">8</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.2rem] text-base" style="animation-delay:70ms">:</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.2rem] text-base" style="animation-delay:105ms">1</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.2rem] text-base" style="animation-delay:140ms">1</span></span></p>
+    </div>
+    <div class="relative overflow-x-auto">
+      <table class="w-full min-w-[30rem] border-collapse text-left">
+        <thead><tr class="border-y border-flap"><th scope="col" class="px-3 py-2 font-mono text-xs font-normal uppercase tracking-[0.14em] text-sign-muted pl-4">Time</th><th scope="col" class="px-3 py-2 font-mono text-xs font-normal uppercase tracking-[0.14em] text-sign-muted ">Line</th><th scope="col" class="px-3 py-2 font-mono text-xs font-normal uppercase tracking-[0.14em] text-sign-muted ">To</th><th scope="col" class="px-3 py-2 font-mono text-xs font-normal uppercase tracking-[0.14em] text-sign-muted ">Pl.</th><th scope="col" class="px-3 py-2 font-mono text-xs font-normal uppercase tracking-[0.14em] text-sign-muted "><span class="sr-only">Status</span></th></tr></thead>
+        <tbody>
+          <tr class="border-b border-flap last:border-b-0">
+            <td class="py-2 pr-3 border-l-4 border-l-accent pl-3"><span class="inline-flex gap-[2px]" aria-label="08:12"><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:175ms">0</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:210ms">8</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:245ms">:</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:280ms">1</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:315ms">2</span></span></td>
+            <td class="px-3 py-2"><span class="bullet bg-l1 ">S1</span></td>
+            <td class="px-3 py-2 font-display text-lg font-extrabold ">Airport</td>
+            <td class="px-3 py-2"><span class="inline-flex gap-[2px]" aria-label="2"><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:350ms">2</span></span></td>
+            <td class="px-3 py-2 text-right"><span class="inline-flex min-h-7 items-center rounded-bullet bg-accent px-2 font-display text-sm font-extrabold text-accent-ink">Leaving</span></td>
+          </tr>
+          <tr class="border-b border-flap last:border-b-0">
+            <td class="py-2 pr-3 pl-4"><span class="inline-flex gap-[2px]" aria-label="08:14"><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:385ms">0</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:420ms">8</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:455ms">:</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:490ms">1</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:525ms">4</span></span></td>
+            <td class="px-3 py-2"><span class="bullet bg-l4 ">T4</span></td>
+            <td class="px-3 py-2 font-display text-lg font-extrabold ">Harbour Road</td>
+            <td class="px-3 py-2"><span class="inline-flex gap-[2px]" aria-label="7"><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:560ms">7</span></span></td>
+            <td class="px-3 py-2 text-right"><span class="font-mono text-sm font-semibold text-accent">+3 min</span></td>
+          </tr>
+          <tr class="border-b border-flap last:border-b-0">
+            <td class="py-2 pr-3 pl-4"><span class="inline-flex gap-[2px]" aria-label="08:17"><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:595ms">0</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:630ms">8</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:665ms">:</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:700ms">1</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:735ms">7</span></span></td>
+            <td class="px-3 py-2"><span class="bullet bg-l2 ">S2</span></td>
+            <td class="px-3 py-2 font-display text-lg font-extrabold ">North Gate</td>
+            <td class="px-3 py-2"><span class="inline-flex gap-[2px]" aria-label="4"><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:770ms">4</span></span></td>
+            <td class="px-3 py-2 text-right"><span class="font-display text-sm font-semibold text-sign-muted">On time</span></td>
+          </tr>
+          <tr class="border-b border-flap last:border-b-0">
+            <td class="py-2 pr-3 pl-4"><span class="inline-flex gap-[2px]" aria-label="08:20"><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:805ms">0</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:840ms">8</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:875ms">:</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:910ms">2</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:945ms">0</span></span></td>
+            <td class="px-3 py-2"><span class="bullet bg-l1 ">S1</span></td>
+            <td class="px-3 py-2 font-display text-lg font-extrabold text-sign-muted line-through decoration-2">Westfield</td>
+            <td class="px-3 py-2"><span class="font-mono text-sign-muted">&middot;</span></td>
+            <td class="px-3 py-2 text-right"><span class="font-display text-sm font-semibold text-sign-muted">Cancelled</span></td>
+          </tr>
+          <tr class="border-b border-flap last:border-b-0">
+            <td class="py-2 pr-3 pl-4"><span class="inline-flex gap-[2px]" aria-label="08:22"><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:980ms">0</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:1015ms">8</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:1050ms">:</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:1085ms">2</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:1120ms">2</span></span></td>
+            <td class="px-3 py-2"><span class="bullet bg-l3 ">S3</span></td>
+            <td class="px-3 py-2 font-display text-lg font-extrabold ">Millrace</td>
+            <td class="px-3 py-2"><span class="inline-flex gap-[2px]" aria-label="3"><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:1155ms">3</span></span></td>
+            <td class="px-3 py-2 text-right"><span class="font-display text-sm font-semibold text-sign-muted">On time</span></td>
+          </tr>
+          <tr class="border-b border-flap last:border-b-0">
+            <td class="py-2 pr-3 pl-4"><span class="inline-flex gap-[2px]" aria-label="08:26"><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:1190ms">0</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:1225ms">8</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:1260ms">:</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:1295ms">2</span><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:1330ms">6</span></span></td>
+            <td class="px-3 py-2"><span class="bullet bg-l2 ">S2</span></td>
+            <td class="px-3 py-2 font-display text-lg font-extrabold ">Quays</td>
+            <td class="px-3 py-2"><span class="inline-flex gap-[2px]" aria-label="5"><span aria-hidden="true" class="flap inline-flex items-center justify-center font-mono font-semibold motion-safe:animate-flap h-8 w-[1.35rem] text-base" style="animation-delay:1365ms">5</span></span></td>
+            <td class="px-3 py-2 text-right"><span class="font-display text-sm font-semibold text-sign-muted">On time</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+          <a href="#" class="inline-flex min-h-12 items-center gap-2 whitespace-nowrap px-1 font-display text-base font-semibold text-ink underline decoration-2 decoration-edge underline-offset-[6px] hover:decoration-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink self-start">All departures from Kessel Central</a>
+        </div>
+      </section>
+
+      <section class="border-y-2 border-ink bg-surface">
+        <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:px-6 lg:grid-cols-[1.6fr_1fr] lg:py-20">
+          <div class="flex min-w-0 flex-col gap-5">
+            <div class="flex flex-wrap items-baseline justify-between gap-3">
+              <h2 class="font-display text-xl font-extrabold text-ink sm:text-2xl">Four lines, one hub.</h2>
+              <span class="font-mono text-xs uppercase tracking-[0.14em] text-muted">27 stops &middot; 64 km</span>
+            </div>
+            <div class="-mx-4 overflow-x-auto px-4"><div class="min-w-[40rem]"><svg role="img" aria-label="Network map: lines S1, S2, S3 and tram T4 meet at Kessel Central" viewBox="0 0 800 320" class="w-full">
+        <path d="M40 160H760" fill="none" stroke="var(--color-l1)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M110 40H280L520 280H720" fill="none" stroke="var(--color-l2)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M400 24V300" fill="none" stroke="var(--color-l3)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 250H590L680 160" fill="none" stroke="var(--color-l4)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="120" cy="160" r="3.5" fill="var(--color-surface)"/><circle cx="200" cy="160" r="3.5" fill="var(--color-surface)"/><circle cx="300" cy="160" r="3.5" fill="var(--color-surface)"/><circle cx="520" cy="160" r="3.5" fill="var(--color-surface)"/><circle cx="620" cy="160" r="3.5" fill="var(--color-surface)"/><circle cx="180" cy="40" r="3.5" fill="var(--color-surface)"/><circle cx="340" cy="100" r="3.5" fill="var(--color-surface)"/><circle cx="460" cy="220" r="3.5" fill="var(--color-surface)"/><circle cx="620" cy="280" r="3.5" fill="var(--color-surface)"/><circle cx="400" cy="80" r="3.5" fill="var(--color-surface)"/><circle cx="180" cy="250" r="3.5" fill="var(--color-surface)"/><circle cx="290" cy="250" r="3.5" fill="var(--color-surface)"/><circle cx="520" cy="250" r="3.5" fill="var(--color-surface)"/>
+        <circle cx="40" cy="160" r="7" fill="var(--color-surface)" stroke="var(--color-ink)" stroke-width="3"/><text x="40" y="186" text-anchor="start" font-family="Overpass, sans-serif" font-size="15" font-weight="600" fill="var(--color-ink)">Westfield</text><circle cx="760" cy="160" r="7" fill="var(--color-surface)" stroke="var(--color-ink)" stroke-width="3"/><text x="760" y="186" text-anchor="end" font-family="Overpass, sans-serif" font-size="15" font-weight="600" fill="var(--color-ink)">Airport</text><circle cx="110" cy="40" r="7" fill="var(--color-surface)" stroke="var(--color-ink)" stroke-width="3"/><text x="110" y="26" text-anchor="start" font-family="Overpass, sans-serif" font-size="15" font-weight="600" fill="var(--color-ink)">Hollins</text><circle cx="720" cy="280" r="7" fill="var(--color-surface)" stroke="var(--color-ink)" stroke-width="3"/><text x="720" y="306" text-anchor="end" font-family="Overpass, sans-serif" font-size="15" font-weight="600" fill="var(--color-ink)">Quays</text><circle cx="400" cy="24" r="7" fill="var(--color-surface)" stroke="var(--color-ink)" stroke-width="3"/><text x="414" y="30" text-anchor="start" font-family="Overpass, sans-serif" font-size="15" font-weight="600" fill="var(--color-ink)">Moor Top</text><circle cx="400" cy="300" r="7" fill="var(--color-surface)" stroke="var(--color-ink)" stroke-width="3"/><text x="414" y="306" text-anchor="start" font-family="Overpass, sans-serif" font-size="15" font-weight="600" fill="var(--color-ink)">Millrace</text><circle cx="80" cy="250" r="7" fill="var(--color-surface)" stroke="var(--color-ink)" stroke-width="3"/><text x="80" y="276" text-anchor="start" font-family="Overpass, sans-serif" font-size="15" font-weight="600" fill="var(--color-ink)">Brickfields</text>
+        <circle cx="400" cy="160" r="10" fill="var(--color-surface)" stroke="var(--color-ink)" stroke-width="3.5"/><text x="414" y="146" text-anchor="start" font-family="Overpass, sans-serif" font-size="15" font-weight="800" fill="var(--color-ink)">Kessel Central</text><circle cx="400" cy="250" r="10" fill="var(--color-surface)" stroke="var(--color-ink)" stroke-width="3.5"/><text x="386" y="276" text-anchor="end" font-family="Overpass, sans-serif" font-size="15" font-weight="800" fill="var(--color-ink)">Linden Yard</text><circle cx="490" cy="250" r="10" fill="var(--color-surface)" stroke="var(--color-ink)" stroke-width="3.5"/><text x="502" y="236" text-anchor="start" font-family="Overpass, sans-serif" font-size="15" font-weight="800" fill="var(--color-ink)">Harbour Road</text><circle cx="680" cy="160" r="10" fill="var(--color-surface)" stroke="var(--color-ink)" stroke-width="3.5"/><text x="680" y="142" text-anchor="middle" font-family="Overpass, sans-serif" font-size="15" font-weight="800" fill="var(--color-ink)">East Gate</text><circle cx="280" cy="40" r="10" fill="var(--color-surface)" stroke="var(--color-ink)" stroke-width="3.5"/><text x="292" y="38" text-anchor="start" font-family="Overpass, sans-serif" font-size="15" font-weight="800" fill="var(--color-ink)">North Gate</text>
+      </svg></div></div>
+            <p class="max-w-lg text-base text-muted">Every line meets at Kessel Central. Change between S trains on the same platform, and to tram T4 one level down.</p>
+          </div>
+          <div class="flex flex-col gap-4">
+            <h2 class="font-display text-lg font-extrabold text-ink">Service now</h2>
+            <ul class="flex flex-col border-t-2 border-ink">
+              <li class="flex items-start gap-3 border-b border-rule py-3"><span class="bullet bg-l1 ">S1</span><span class="flex flex-col"><span class="font-display text-base font-extrabold text-ink">Good service</span></span></li>
+              <li class="flex items-start gap-3 border-b border-rule py-3"><span class="bullet bg-l2 ">S2</span><span class="flex flex-col"><span class="font-display text-base font-extrabold text-ink underline decoration-accent decoration-[3px] underline-offset-4">Minor delays</span><span class="text-sm text-muted">Signal fault at North Gate. Trains every 15 minutes.</span></span></li>
+              <li class="flex items-start gap-3 border-b border-rule py-3"><span class="bullet bg-l3 ">S3</span><span class="flex flex-col"><span class="font-display text-base font-extrabold text-ink">Good service</span></span></li>
+              <li class="flex items-start gap-3 border-b border-rule py-3"><span class="bullet bg-l4 ">T4</span><span class="flex flex-col"><span class="font-display text-base font-extrabold text-ink underline decoration-accent decoration-[3px] underline-offset-4">Part closed</span><span class="text-sm text-muted">No trams Linden Yard to Brickfields until Sunday.</span></span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto grid max-w-6xl gap-8 px-4 py-14 md:px-6 lg:grid-cols-[1fr_1.4fr] lg:py-20">
+        <div class="flex flex-col gap-4">
+          <h2 class="font-display text-xl font-extrabold text-ink sm:text-2xl">Fares</h2>
+          <p class="max-w-sm text-base text-muted">Tap in and out with a card or your phone. We charge the cheapest fare for the day, never more than a day pass.</p>
+        </div>
+        <div class="rounded-sign bg-sign p-4 text-sign-ink sm:p-6">
+          <table class="w-full border-collapse text-left">
+            <caption class="sr-only">Fares by zone</caption>
+            <thead><tr class="border-b border-sign-muted/40"><th scope="col" class="pb-3 font-mono text-xs font-normal uppercase tracking-[0.14em] text-sign-muted ">Ticket</th><th scope="col" class="pb-3 font-mono text-xs font-normal uppercase tracking-[0.14em] text-sign-muted text-right">Zone 1</th><th scope="col" class="pb-3 font-mono text-xs font-normal uppercase tracking-[0.14em] text-sign-muted text-right">Zones 1 to 3</th></tr></thead>
+            <tbody class="font-mono tabular-nums">
+              <tr class="border-b border-sign-muted/20 last:border-b-0"><th scope="row" class="py-3 font-display text-base font-extrabold">Single</th><td class="py-3 text-right text-base">&euro;2.10</td><td class="py-3 text-right text-base">&euro;3.40</td></tr>
+              <tr class="border-b border-sign-muted/20 last:border-b-0"><th scope="row" class="py-3 font-display text-base font-extrabold">Day pass</th><td class="py-3 text-right text-base">&euro;5.80</td><td class="py-3 text-right text-base">&euro;8.90</td></tr>
+              <tr class="border-b border-sign-muted/20 last:border-b-0"><th scope="row" class="py-3 font-display text-base font-extrabold">Week pass</th><td class="py-3 text-right text-base">&euro;21.00</td><td class="py-3 text-right text-base">&euro;32.00</td></tr>
+              <tr class="border-b border-sign-muted/20 last:border-b-0"><th scope="row" class="py-3 font-display text-base font-extrabold">Under 16</th><td class="py-3 text-right text-base">free</td><td class="py-3 text-right text-base">free</td></tr>
+            </tbody>
+          </table>
+          <div class="mt-5"><a href="#"  class="group inline-flex min-h-12 items-stretch whitespace-nowrap rounded-sign font-display text-base font-extrabold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink items-center gap-2 bg-accent px-4 text-accent-ink hover:bg-accent-press ">Buy a week pass<span class="transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h14M12 6l6 6-6 6"/></svg></span></a></div>
+        </div>
+      </section>
+    </main>
+    <footer class="bg-sign text-sign-ink">
+      <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 md:flex-row md:items-end md:justify-between md:px-6">
+        <div class="flex flex-col gap-1">
+          <p class="font-display text-lg font-extrabold">Kessel Valley Lines</p>
+          <p class="font-mono text-sm text-sign-muted">Lost property and help: 0800 414 2207, every day 06:00 to 00:30</p>
+        </div>
+        <div class="flex items-center gap-2"><span class="bullet bg-l1 ">S1</span><span class="bullet bg-l2 ">S2</span><span class="bullet bg-l3 ">S3</span><span class="bullet bg-l4 ">T4</span></div>
+      </div>
+    </footer>
+  </div>
+  <!-- snippet:end -->
+</body>
+</html>

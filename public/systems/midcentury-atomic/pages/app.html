@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Midcentury Atomic / Reservation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;700&family=Yellowtail&family=Hanken+Grotesk:wght@400;700&display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+/* theme:start */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-*: initial;
+  --color-bg: #F6EBD4;
+  --color-surface: #FFF8E8;
+  --color-ink: #23302F;
+  --color-muted: #59625B;
+  --color-line: #E0CFA9;
+  --color-edge: #857659;
+  --color-accent: #C23A1E;
+  --color-accent-press: #9E2E16;
+  --color-accent-ink: #FFF8E8;
+  --color-teal: #17696B;
+  --color-teal-tint: #C9E2DA;
+  --color-panel: #17696B;
+  --color-panel-tint: #C9E2DA;
+  --color-panel-ink: #FFF8E8;
+  --color-mustard: #E3A921;
+  --color-mustard-tint: #F5DE9E;
+
+  --font-display: "League Spartan", ui-sans-serif, sans-serif;
+  --font-script: "Yellowtail", cursive;
+  --font-body: "Hanken Grotesk", ui-sans-serif, sans-serif;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.5rem;
+  --text-lg--line-height: 1.25;
+  --text-xl: 2.25rem;
+  --text-xl--line-height: 1.1;
+  --text-2xl: 3.375rem;
+  --text-2xl--line-height: 1;
+  --text-display: 5.0625rem;
+  --text-display--line-height: 0.98;
+  --text-hero: 7.625rem;
+  --text-hero--line-height: 0.95;
+
+  --radius-*: initial;
+  --radius-nick: 0.5rem;
+  --radius-tile: 2rem;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+
+  --ease-bounce-soft: cubic-bezier(0.3, 1.3, 0.6, 1);
+}
+
+@utility tile-corners { border-radius: var(--radius-tile) var(--radius-nick) var(--radius-tile) var(--radius-nick); }
+@utility sputnik { background-color: currentColor; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' stroke='black' stroke-width='2'><path d='M100 100L194.0 100.0M188.0 100.0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M100 100L153.7 131.0M149.7 131.0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M100 100L147.0 181.4M141.0 181.4a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M100 100L100.0 162.0M96.0 162.0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M100 100L53.0 181.4M47.0 181.4a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M100 100L46.3 131.0M42.3 131.0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M100 100L6.0 100.0M0.0 100.0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M100 100L46.3 69.0M42.3 69.0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M100 100L53.0 18.6M47.0 18.6a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M100 100L100.0 38.0M96.0 38.0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M100 100L147.0 18.6M141.0 18.6a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M100 100L153.7 69.0M149.7 69.0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M88 100a12 12 0 1 0 24 0a12 12 0 1 0-24 0'/></svg>") center / contain no-repeat; }
+@utility boomerang { background-color: currentColor; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'><path d='M8 98C22 44 74 8 150 6C186 5 200 34 170 46C134 60 116 76 106 102C98 120 72 118 58 104C44 92 26 96 16 110C8 118 4 108 8 98Z'/></svg>") center / contain no-repeat; }
+
+@layer base {
+  .dark {
+    --color-bg: #12282B;
+    --color-surface: #1B3639;
+    --color-ink: #F6EBD4;
+    --color-muted: #AEBBAF;
+    --color-line: #2F4E50;
+    --color-edge: #7C9491;
+    --color-accent: #FF7A55;
+    --color-accent-press: #FF9B7D;
+    --color-accent-ink: #12282B;
+    --color-teal: #5CC4BE;
+    --color-teal-tint: #1D4A4C;
+    --color-panel: #1D4A4C;
+    --color-panel-tint: #2F7F80;
+    --color-panel-ink: #F6EBD4;
+    --color-mustard: #F0BE3E;
+    --color-mustard-tint: #4A4220;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+/* theme:end */
+  </style>
+</head>
+<body>
+  <!-- snippet:start -->
+  <header class="relative flex min-h-[68px] items-center justify-between gap-4 border-b-2 border-ink bg-bg px-4 md:min-h-20 md:px-8">
+      <a href="#" class="inline-flex min-h-11 items-center gap-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">
+        <svg aria-hidden="true" viewBox="0 0 32 32" class="size-8 shrink-0 text-accent" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M16 2v28M2 16h28M6 6l20 20M26 6 6 26"/><circle cx="16" cy="16" r="3.5"/></svg>
+        <span class="whitespace-nowrap font-script text-xl leading-none text-accent">Starlite</span>
+      </a>
+      <nav aria-label="Main" class="hidden lg:block">
+        <ul class="flex items-center gap-10">
+          <li><a href="#" aria-current="page" class="inline-flex min-h-11 items-center text-base font-bold text-ink underline decoration-accent decoration-2 underline-offset-8 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Rooms</a></li>
+          <li><a href="#" class="inline-flex min-h-11 items-center text-base font-bold text-ink underline decoration-transparent hover:decoration-edge underline-offset-8 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">The pool</a></li>
+          <li><a href="#" class="inline-flex min-h-11 items-center text-base font-bold text-ink underline decoration-transparent hover:decoration-edge underline-offset-8 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Getting here</a></li>
+          <li><a href="#" class="inline-flex min-h-11 items-center text-base font-bold text-ink underline decoration-transparent hover:decoration-edge underline-offset-8 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Diner</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <span class="hidden md:block"><a href="#" class="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full font-body text-base font-bold transition-colors duration-200 ease-bounce-soft border-2 border-ink px-6 text-ink hover:bg-mustard-tint active:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Reserve</a></span>
+        <details class="group lg:hidden">
+          <summary class="grid size-11 cursor-pointer list-none place-items-center text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden">
+            <span class="sr-only">Menu</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18" class="group-open:hidden"/><path d="M5 5l14 14M19 5 5 19" class="hidden group-open:block"/></svg>
+          </summary>
+          <nav aria-label="Main, mobile" class="absolute inset-x-0 top-full z-10 border-b-2 border-ink bg-bg px-4">
+            <ul class="flex flex-col">
+              <li><a href="#" class="flex min-h-14 items-center font-display text-lg font-bold text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Rooms</a></li>
+              <li><a href="#" class="flex min-h-14 items-center border-t-2 border-line font-display text-lg font-bold text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">The pool</a></li>
+              <li><a href="#" class="flex min-h-14 items-center border-t-2 border-line font-display text-lg font-bold text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Getting here</a></li>
+              <li><a href="#" class="flex min-h-14 items-center border-t-2 border-line font-display text-lg font-bold text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">Diner</a></li>
+              <li class="border-t-2 border-line py-4 md:hidden"><a href="#" class="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full font-body text-base font-bold transition-colors duration-200 ease-bounce-soft border-2 border-ink px-6 text-ink hover:bg-mustard-tint active:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink w-full">Reserve</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </header>
+  <main>
+    <div class="relative flex min-h-36 flex-col justify-end gap-1 overflow-hidden rounded-br-[3.75rem] bg-teal-tint px-4 py-7 md:min-h-[12.5rem] md:rounded-br-[7.5rem] md:px-12 lg:px-16">
+      <span aria-hidden="true" class="absolute -top-20 right-[5%] hidden size-60 rounded-full bg-mustard md:block"></span>
+      <span aria-hidden="true" class="sputnik absolute right-[6.5%] top-5 hidden size-36 text-teal md:block"></span>
+      <h1 class="relative font-display text-xl font-bold text-ink md:text-2xl">Reserve a room</h1>
+      <p class="relative text-base text-ink md:text-lg">Two nights in June, from Friday the 18th.</p>
+    </div>
+    <div class="grid gap-8 px-4 py-8 md:px-12 md:py-12 lg:grid-cols-[minmax(0,1fr)_26.25rem] lg:gap-16 lg:px-16">
+      <form id="reserve" action="#" class="flex min-w-0 flex-col gap-10">
+        <div class="grid gap-8 md:grid-cols-[minmax(0,23.5rem)_minmax(0,1fr)] md:gap-12">
+          <section aria-labelledby="month" class="flex flex-col gap-1">
+            <h2 id="month" class="font-display text-lg font-bold text-ink">June 2027</h2>
+            <div aria-hidden="true" class="grid grid-cols-7 gap-1 font-display text-xs font-bold uppercase tracking-[0.08em] text-muted"><span class="grid h-7 place-items-center">S</span><span class="grid h-7 place-items-center">M</span><span class="grid h-7 place-items-center">T</span><span class="grid h-7 place-items-center">W</span><span class="grid h-7 place-items-center">T</span><span class="grid h-7 place-items-center">F</span><span class="grid h-7 place-items-center">S</span></div>
+            <div class="grid grid-cols-7 gap-1">
+            <button type="button" style="grid-column-start:3" disabled class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums cursor-not-allowed text-muted focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">1</button>
+            <button type="button" disabled class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums cursor-not-allowed text-muted focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">2</button>
+            <button type="button" disabled class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums cursor-not-allowed text-muted focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">3</button>
+            <button type="button" disabled class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums cursor-not-allowed text-muted focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">4</button>
+            <button type="button" disabled class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums cursor-not-allowed text-muted focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">5</button>
+            <button type="button" disabled class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums cursor-not-allowed text-muted focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">6</button>
+            <button type="button" disabled class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums cursor-not-allowed text-muted focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">7</button>
+            <button type="button" disabled class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums cursor-not-allowed text-muted focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">8</button>
+            <button type="button" disabled class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums cursor-not-allowed text-muted focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">9</button>
+            <button type="button" disabled class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums cursor-not-allowed text-muted focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">10</button>
+            <button type="button" disabled class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums cursor-not-allowed text-muted focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">11</button>
+            <button type="button" class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums text-ink hover:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">12</button>
+            <button type="button" class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums text-ink hover:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">13</button>
+            <button type="button" class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums text-ink hover:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">14</button>
+            <button type="button" class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums text-ink hover:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">15</button>
+            <button type="button" class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums text-ink hover:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">16</button>
+            <button type="button" class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums text-ink hover:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">17</button>
+            <button type="button" aria-pressed="true" class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums bg-teal text-surface focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">18</button>
+            <button type="button" aria-pressed="true" class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums bg-teal text-surface focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">19</button>
+            <button type="button" class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums border-2 border-teal text-ink hover:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">20</button>
+            <button type="button" class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums text-ink hover:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">21</button>
+            <button type="button" class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums text-ink hover:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">22</button>
+            <button type="button" class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums text-ink hover:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">23</button>
+            <button type="button" class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums text-ink hover:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">24</button>
+            <button type="button" class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums text-ink hover:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">25</button>
+            <button type="button" class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums text-ink hover:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">26</button>
+            <button type="button" class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums text-ink hover:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">27</button>
+            <button type="button" class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums text-ink hover:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">28</button>
+            <button type="button" class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums text-ink hover:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">29</button>
+            <button type="button" class="aspect-square min-h-11 w-full rounded-full text-base font-bold tabular-nums text-ink hover:bg-mustard-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">30</button>
+            </div>
+          </section>
+          <div class="flex flex-col gap-5">
+            <div class="flex flex-col gap-1.5">
+          <label for="r-arrive" class="text-sm font-bold text-ink">Arriving</label>
+          <input id="r-arrive" name="r-arrive" type="text" value="Friday 18 June" aria-describedby="r-arrive-hint" class="min-h-12 w-full rounded-full border-2 border-ink bg-surface px-5 text-base text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">
+          <p id="r-arrive-hint" class="text-sm text-muted">Check in from 3 pm.</p>
+        </div>
+            <div class="flex flex-col gap-1.5">
+          <label for="r-leave" class="text-sm font-bold text-ink">Leaving</label>
+          <input id="r-leave" name="r-leave" type="text" value="Sunday 20 June" aria-describedby="r-leave-hint" class="min-h-12 w-full rounded-full border-2 border-ink bg-surface px-5 text-base text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">
+          <p id="r-leave-hint" class="text-sm text-muted">Check out by 11 am.</p>
+        </div>
+            <div class="flex flex-col gap-1.5">
+          <label for="r-guests" class="text-sm font-bold text-ink">Guests</label>
+          <div class="relative">
+            <select id="r-guests" name="r-guests" class="min-h-12 w-full rounded-full border-2 border-ink bg-surface px-5 text-base text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink cursor-pointer appearance-none pr-12 ">
+              <option>2 adults</option>
+              <option>1 adult</option>
+              <option>2 adults, 2 children</option>
+            </select>
+            <svg aria-hidden="true" viewBox="0 0 16 16" class="pointer-events-none absolute right-5 top-4 size-4 text-ink" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 5 5 5-5"/></svg>
+          </div>
+        </div>
+          </div>
+        </div>
+        <fieldset class="flex flex-col gap-3">
+          <legend class="mb-3 font-display text-xl font-bold text-ink">Your room</legend>
+          <label class="group flex cursor-pointer items-center gap-4 rounded-tile border-2 border-line px-5 py-4 hover:border-edge has-[:checked]:border-ink has-[:checked]:bg-mustard-tint has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink">
+            <span class="relative grid size-6 shrink-0 place-items-center">
+              <input type="radio" name="room" class="peer size-6 cursor-pointer appearance-none rounded-full border-2 border-ink bg-surface">
+              <span aria-hidden="true" class="pointer-events-none absolute hidden size-3 rounded-full bg-accent peer-checked:block"></span>
+            </span>
+            <span class="flex min-w-0 flex-1 flex-col"><span class="font-display text-lg font-bold text-ink">Courtyard single</span><span class="text-sm text-muted group-has-[:checked]:text-ink">Sleeps one, facing the oleander.</span></span>
+            <span class="text-base font-bold tabular-nums text-ink">$96</span>
+          </label>
+          <label class="group flex cursor-pointer items-center gap-4 rounded-tile border-2 border-line px-5 py-4 hover:border-edge has-[:checked]:border-ink has-[:checked]:bg-mustard-tint has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink">
+            <span class="relative grid size-6 shrink-0 place-items-center">
+              <input type="radio" name="room" checked class="peer size-6 cursor-pointer appearance-none rounded-full border-2 border-ink bg-surface">
+              <span aria-hidden="true" class="pointer-events-none absolute hidden size-3 rounded-full bg-accent peer-checked:block"></span>
+            </span>
+            <span class="flex min-w-0 flex-1 flex-col"><span class="font-display text-lg font-bold text-ink">Poolside double</span><span class="text-sm text-muted group-has-[:checked]:text-ink">Sliding door to the water. Room 12 is free.</span></span>
+            <span class="text-base font-bold tabular-nums text-ink">$136</span>
+          </label>
+          <label class="group flex cursor-pointer items-center gap-4 rounded-tile border-2 border-line px-5 py-4 hover:border-edge has-[:checked]:border-ink has-[:checked]:bg-mustard-tint has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink">
+            <span class="relative grid size-6 shrink-0 place-items-center">
+              <input type="radio" name="room" class="peer size-6 cursor-pointer appearance-none rounded-full border-2 border-ink bg-surface">
+              <span aria-hidden="true" class="pointer-events-none absolute hidden size-3 rounded-full bg-accent peer-checked:block"></span>
+            </span>
+            <span class="flex min-w-0 flex-1 flex-col"><span class="font-display text-lg font-bold text-ink">Family cabana</span><span class="text-sm text-muted group-has-[:checked]:text-ink">Sleeps four, with a kitchenette.</span></span>
+            <span class="text-base font-bold tabular-nums text-ink">$188</span>
+          </label>
+        </fieldset>
+        <div class="flex flex-wrap gap-x-8 gap-y-1">
+          <label class="flex min-h-11 cursor-pointer items-center gap-2.5">
+          <span class="relative grid size-6 shrink-0 place-items-center">
+            <input type="checkbox" name="late" checked class="peer size-6 cursor-pointer appearance-none rounded-full border-2 border-ink bg-surface checked:border-accent checked:bg-accent focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <svg aria-hidden="true" viewBox="0 0 16 16" class="pointer-events-none absolute hidden size-4 text-accent-ink peer-checked:block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg>
+          </span>
+          <span class="text-base text-ink">Late arrival</span>
+        </label>
+          <label class="flex min-h-11 cursor-pointer items-center gap-2.5">
+          <span class="relative grid size-6 shrink-0 place-items-center">
+            <input type="checkbox" name="pet" class="peer size-6 cursor-pointer appearance-none rounded-full border-2 border-ink bg-surface checked:border-accent checked:bg-accent focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <svg aria-hidden="true" viewBox="0 0 16 16" class="pointer-events-none absolute hidden size-4 text-accent-ink peer-checked:block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg>
+          </span>
+          <span class="text-base text-ink">Pet in room</span>
+        </label>
+          <div class="flex min-h-11 items-center gap-2.5">
+          <button type="button" role="switch" aria-checked="true" aria-labelledby="r-basket" class="group inline-flex min-h-11 w-[52px] shrink-0 cursor-pointer items-center focus-visible:outline-hidden">
+            <span class="relative flex h-7 w-[52px] items-center rounded-full bg-teal group-focus-visible:outline-3 group-focus-visible:outline-offset-2 group-focus-visible:outline-ink">
+              <span aria-hidden="true" class="absolute right-1 bg-surface size-5 rounded-full"></span>
+            </span>
+          </button>
+          <span id="r-basket" class="text-base text-ink">Breakfast basket</span>
+        </div>
+          <div class="flex min-h-11 items-center gap-2.5">
+          <button type="button" role="switch" aria-checked="false" aria-labelledby="r-towels" class="group inline-flex min-h-11 w-[52px] shrink-0 cursor-pointer items-center focus-visible:outline-hidden">
+            <span class="relative flex h-7 w-[52px] items-center rounded-full border-2 border-ink bg-surface group-focus-visible:outline-3 group-focus-visible:outline-offset-2 group-focus-visible:outline-ink">
+              <span aria-hidden="true" class="absolute left-0.5 bg-ink size-5 rounded-full"></span>
+            </span>
+          </button>
+          <span id="r-towels" class="text-base text-ink">Extra towels</span>
+        </div>
+        </div>
+      </form>
+      <aside aria-labelledby="summary" class="flex flex-col items-start gap-4">
+        <div class="tile-corners flex w-full flex-col gap-4 border-2 border-ink bg-surface p-6 md:p-8">
+          <div class="flex items-center gap-4">
+            <span class="relative grid size-[72px] shrink-0 place-items-center"><span aria-hidden="true" class="absolute size-[50px] rotate-45 rounded-nick bg-teal"></span><span class="relative font-display text-lg font-bold text-surface"><span class="sr-only">Room </span>12</span></span>
+            <div class="min-w-0"><p class="font-script text-xl leading-tight text-accent">Starlite</p><h2 id="summary" class="text-sm font-bold text-ink">Poolside double, room 12</h2></div>
+          </div>
+          <p class="text-sm text-muted">Friday 18 June to Sunday 20 June. Check in from 3 pm, out by 11 am.</p>
+          <dl class="flex flex-col gap-2.5">
+            <div class="flex justify-between gap-4 border-b-2 border-line pb-2.5"><dt class="text-base text-ink">Friday night</dt><dd class="text-base font-bold tabular-nums text-ink">$136</dd></div>
+            <div class="flex justify-between gap-4 border-b-2 border-line pb-2.5"><dt class="text-base text-ink">Saturday night</dt><dd class="text-base font-bold tabular-nums text-ink">$136</dd></div>
+            <div class="flex justify-between gap-4 border-b-2 border-line pb-2.5"><dt class="text-base text-ink">Lodging tax, 8%</dt><dd class="text-base font-bold tabular-nums text-ink">$22</dd></div>
+            <div class="flex items-end justify-between gap-4 pt-1"><dt class="text-sm text-muted">Pay at the desk</dt><dd class="font-display text-xl font-bold tabular-nums text-ink">$294</dd></div>
+          </dl>
+          <button type="submit" form="reserve" class="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full font-body text-base font-bold transition-colors duration-200 ease-bounce-soft bg-accent px-6 text-accent-ink hover:bg-accent-press active:bg-accent-press focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink w-full">Hold room 12</button>
+        </div>
+        <div role="status" class="inline-flex min-h-[52px] max-w-full items-center gap-3 rounded-full bg-ink px-6">
+        <span aria-hidden="true" class="size-3 shrink-0 rounded-full bg-mustard"></span>
+        <span class="text-sm font-bold text-bg">Room 12 is held until 9 pm</span>
+      </div>
+      </aside>
+    </div>
+  </main>
+  <!-- snippet:end -->
+</body>
+</html>

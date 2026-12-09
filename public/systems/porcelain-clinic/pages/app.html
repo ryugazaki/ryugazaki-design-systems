@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Porcelain Clinic / Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Figtree:wght@400;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+/* theme:start */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-*: initial;
+  --color-bg: #F7F1EE;
+  --color-surface: #FFFCFA;
+  --color-ink: #2B1B20;
+  --color-muted: #6E5B60;
+  --color-line: #E8DAD5;
+  --color-edge: #9A8288;
+  --color-accent: #9E3354;
+  --color-accent-press: #7F2742;
+  --color-accent-ink: #FFFCFA;
+  --color-blush: #F3DCD8;
+  --color-blush-deep: #E7BFB9;
+  --color-sage: #44624F;
+  --color-sage-tint: #DCE7DF;
+
+  --font-display: "Cormorant Garamond", ui-serif, serif;
+  --font-body: "Figtree", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.4375rem;
+  --text-lg--line-height: 1.3;
+  --text-xl: 2rem;
+  --text-xl--line-height: 1.15;
+  --text-2xl: 2.8125rem;
+  --text-2xl--line-height: 1.05;
+  --text-display: 4rem;
+  --text-display--line-height: 1;
+  --text-hero: 5.625rem;
+  --text-hero--line-height: 0.95;
+
+  --radius-*: initial;
+  --radius-tick: 0.375rem;
+  --radius-soft: 0.75rem;
+  --radius-card: 1.5rem;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@utility arch { border-radius: 9999px 9999px 0 0; }
+@utility droplet { background-color: currentColor; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140'><path d='M50 0C50 0 6 58 6 92a44 44 0 0 0 88 0C94 58 50 0 50 0Z'/></svg>") center / contain no-repeat; }
+@utility graduation { background-color: currentColor; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='24'><path d='M0.5 0v24M12.5 0v8M24.5 0v8M36.5 0v14M48.5 0v8' stroke='black'/></svg>") left top / 60px 24px repeat-x; }
+
+@layer base {
+  .dark {
+    --color-bg: #1C1416;
+    --color-surface: #261C1F;
+    --color-ink: #F5EBE7;
+    --color-muted: #BCA9AD;
+    --color-line: #3B2D31;
+    --color-edge: #8C7680;
+    --color-accent: #EE93AB;
+    --color-accent-press: #F5B2C3;
+    --color-accent-ink: #1C1416;
+    --color-blush: #3A2A2E;
+    --color-blush-deep: #5A3D44;
+    --color-sage: #97C1A6;
+    --color-sage-tint: #23362B;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-variant-numeric: lining-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+/* theme:end */
+  </style>
+</head>
+<body>
+  <!-- snippet:start -->
+  <header class="relative flex min-h-[68px] items-center justify-between gap-4 border-b border-line bg-bg px-4 md:min-h-20 md:px-8">
+      <a href="#" class="inline-flex min-h-11 items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+        <span aria-hidden="true" class="droplet h-6 w-[17px] shrink-0 text-accent"></span>
+        <span class="font-display text-xl font-medium italic leading-none text-ink">Maren</span>
+        <span class="hidden font-mono text-xs uppercase tracking-[0.12em] text-muted sm:inline">Skin clinic</span>
+      </a>
+      <nav aria-label="Main" class="hidden lg:block">
+        <ul class="flex items-center gap-9">
+          <li><a href="#" aria-current="page" class="inline-flex min-h-11 items-center text-base text-ink underline underline-offset-8 decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Treatments</a></li>
+          <li><a href="#" class="inline-flex min-h-11 items-center text-base text-ink underline underline-offset-8 decoration-transparent hover:decoration-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Our doctors</a></li>
+          <li><a href="#" class="inline-flex min-h-11 items-center text-base text-ink underline underline-offset-8 decoration-transparent hover:decoration-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Before you come</a></li>
+          <li><a href="#" class="inline-flex min-h-11 items-center text-base text-ink underline underline-offset-8 decoration-transparent hover:decoration-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Prices</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <span class="hidden md:block"><a href="#" class="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full font-body text-base font-semibold transition-colors duration-200 ease-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent border border-ink px-7 text-ink hover:bg-blush active:bg-blush">Book a consultation</a></span>
+        <details class="group lg:hidden">
+          <summary class="grid size-11 cursor-pointer list-none place-items-center text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+            <span class="sr-only">Menu</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 8h16M4 16h16" class="group-open:hidden"/><path d="M6 6l12 12M18 6 6 18" class="hidden group-open:block"/></svg>
+          </summary>
+          <nav aria-label="Main, mobile" class="absolute inset-x-0 top-full z-10 border-b border-line bg-bg px-4">
+            <ul class="flex flex-col">
+              <li><a href="#" class="flex min-h-14 items-center font-display text-lg font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Treatments</a></li>
+              <li><a href="#" class="flex min-h-14 items-center border-t border-line font-display text-lg font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Our doctors</a></li>
+              <li><a href="#" class="flex min-h-14 items-center border-t border-line font-display text-lg font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Before you come</a></li>
+              <li><a href="#" class="flex min-h-14 items-center border-t border-line font-display text-lg font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Prices</a></li>
+              <li class="border-t border-line py-4 md:hidden"><a href="#" class="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full font-body text-base font-semibold transition-colors duration-200 ease-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent border border-ink px-7 text-ink hover:bg-blush active:bg-blush w-full">Book a consultation</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </header>
+  <main>
+    <div class="relative flex min-h-36 flex-col justify-end gap-1 overflow-hidden bg-blush px-4 py-7 md:min-h-[12.5rem] md:px-12 lg:px-16">
+      <span aria-hidden="true" class="arch absolute -bottom-8 right-[6%] hidden h-48 w-32 bg-blush-deep md:block"></span>
+      <span aria-hidden="true" class="droplet absolute bottom-6 right-[calc(6%+2.75rem)] hidden h-14 w-10 text-accent md:block"></span>
+      <p class="relative font-mono text-xs uppercase tracking-[0.12em] text-muted">Step 2 of 3</p>
+      <h1 class="relative font-display text-xl font-medium text-ink md:text-2xl">Book a treatment</h1>
+      <p class="relative text-base text-ink md:text-lg">Choose what you came for, then a time that suits you.</p>
+    </div>
+    <div class="grid gap-8 px-4 py-8 md:px-12 md:py-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16 lg:px-16">
+      <form id="book" action="#" class="flex min-w-0 flex-col gap-12">
+        <fieldset class="flex flex-col gap-3">
+          <legend class="mb-3 font-display text-lg font-medium text-ink">1. Treatment</legend>
+            <label class="flex min-h-16 cursor-pointer items-center gap-4 rounded-soft border border-line bg-surface px-4 py-3 hover:border-edge has-checked:border-accent has-checked:bg-blush has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
+              <input type="radio" name="treatment" value="peel" checked class="size-5 shrink-0 cursor-pointer appearance-none rounded-full border border-ink bg-surface checked:border-6 checked:border-accent focus-visible:outline-hidden">
+              <span class="min-w-0 flex-1"><span class="block font-display text-lg font-medium text-ink">Gentle peel</span><span class="block text-sm text-muted">Mandelic acid for dull skin and early marks</span></span>
+              <span class="hidden sm:block"><span class="inline-flex h-7 items-center whitespace-nowrap rounded-tick border border-line bg-surface px-2 font-mono text-xs text-ink">45 min</span></span>
+              <span class="font-mono text-base text-ink">$95</span>
+            </label>
+            <label class="flex min-h-16 cursor-pointer items-center gap-4 rounded-soft border border-line bg-surface px-4 py-3 hover:border-edge has-checked:border-accent has-checked:bg-blush has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
+              <input type="radio" name="treatment" value="facial" class="size-5 shrink-0 cursor-pointer appearance-none rounded-full border border-ink bg-surface checked:border-6 checked:border-accent focus-visible:outline-hidden">
+              <span class="min-w-0 flex-1"><span class="block font-display text-lg font-medium text-ink">Hydrating facial</span><span class="block text-sm text-muted">Cleanse, mild exfoliation, hyaluronic mask</span></span>
+              <span class="hidden sm:block"><span class="inline-flex h-7 items-center whitespace-nowrap rounded-tick border border-line bg-surface px-2 font-mono text-xs text-ink">60 min</span></span>
+              <span class="font-mono text-base text-ink">$70</span>
+            </label>
+            <label class="flex min-h-16 cursor-pointer items-center gap-4 rounded-soft border border-line bg-surface px-4 py-3 hover:border-edge has-checked:border-accent has-checked:bg-blush has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
+              <input type="radio" name="treatment" value="laser" class="size-5 shrink-0 cursor-pointer appearance-none rounded-full border border-ink bg-surface checked:border-6 checked:border-accent focus-visible:outline-hidden">
+              <span class="min-w-0 flex-1"><span class="block font-display text-lg font-medium text-ink">Laser toning</span><span class="block text-sm text-muted">Q-switched laser for uneven pigment</span></span>
+              <span class="hidden sm:block"><span class="inline-flex h-7 items-center whitespace-nowrap rounded-tick border border-line bg-surface px-2 font-mono text-xs text-ink">30 min</span></span>
+              <span class="font-mono text-base text-ink">$160</span>
+            </label>
+        </fieldset>
+
+        <section aria-labelledby="time-title" class="flex flex-col gap-5">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <h2 id="time-title" class="font-display text-lg font-medium text-ink">2. Time</h2>
+            <div class="w-full sm:w-72"><div class="flex flex-col gap-1.5">
+          <label for="doctor" class="text-sm font-semibold text-ink">Doctor</label>
+          <div class="relative">
+            <select id="doctor" name="doctor" class="min-h-12 w-full rounded-soft border border-edge bg-surface px-4 text-base text-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer appearance-none pr-12">
+              <option>Dr. Hana Sato, dermatologist</option>
+              <option>Dr. Ibrahim Nasser, dermatologist</option>
+              <option>First available doctor</option>
+            </select>
+            <svg aria-hidden="true" viewBox="0 0 16 16" class="pointer-events-none absolute right-4 top-4 size-4 text-ink" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 5 5 5-5"/></svg>
+          </div>
+        </div></div>
+          </div>
+          <div role="group" aria-label="Day" class="grid grid-cols-5 gap-2">
+            <button type="button" aria-pressed="true" class="flex min-h-16 flex-col items-center justify-center rounded-soft bg-accent text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"><span class="font-mono text-xs uppercase tracking-[0.12em]">Tue</span><span class="font-display text-lg font-medium">17</span></button>
+            <button type="button" aria-pressed="false" class="flex min-h-16 flex-col items-center justify-center rounded-soft border border-line bg-surface text-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"><span class="font-mono text-xs uppercase tracking-[0.12em]">Wed</span><span class="font-display text-lg font-medium">18</span></button>
+            <button type="button" aria-pressed="false" class="flex min-h-16 flex-col items-center justify-center rounded-soft border border-line bg-surface text-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"><span class="font-mono text-xs uppercase tracking-[0.12em]">Thu</span><span class="font-display text-lg font-medium">19</span></button>
+            <button type="button" aria-pressed="false" disabled class="flex min-h-16 flex-col items-center justify-center rounded-soft cursor-not-allowed border border-dashed border-edge text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"><span class="font-mono text-xs uppercase tracking-[0.12em]">Fri</span><span class="font-display text-lg font-medium">20</span><span class="sr-only">, fully booked</span></button>
+            <button type="button" aria-pressed="false" class="flex min-h-16 flex-col items-center justify-center rounded-soft border border-line bg-surface text-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"><span class="font-mono text-xs uppercase tracking-[0.12em]">Sat</span><span class="font-display text-lg font-medium">21</span></button>
+          </div>
+          <div role="group" aria-label="Time on Tuesday 17 November" class="grid grid-cols-3 gap-2 sm:grid-cols-4">
+            <button type="button" aria-pressed="false" class="min-h-12 rounded-full font-mono text-sm border border-line bg-surface text-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">09:00</button>
+            <button type="button" aria-pressed="false" disabled class="min-h-12 rounded-full font-mono text-sm cursor-not-allowed text-muted line-through focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">09:45<span class="sr-only">, taken</span></button>
+            <button type="button" aria-pressed="true" class="min-h-12 rounded-full font-mono text-sm bg-ink text-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">10:30</button>
+            <button type="button" aria-pressed="false" class="min-h-12 rounded-full font-mono text-sm border border-line bg-surface text-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">11:15</button>
+            <button type="button" aria-pressed="false" class="min-h-12 rounded-full font-mono text-sm border border-line bg-surface text-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">13:00</button>
+            <button type="button" aria-pressed="false" disabled class="min-h-12 rounded-full font-mono text-sm cursor-not-allowed text-muted line-through focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">13:45<span class="sr-only">, taken</span></button>
+            <button type="button" aria-pressed="false" class="min-h-12 rounded-full font-mono text-sm border border-line bg-surface text-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">14:30</button>
+            <button type="button" aria-pressed="false" class="min-h-12 rounded-full font-mono text-sm border border-line bg-surface text-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">16:00</button>
+          </div>
+        </section>
+
+        <section aria-labelledby="about-title" class="flex flex-col gap-6">
+          <h2 id="about-title" class="font-display text-lg font-medium text-ink">3. About you</h2>
+          <div class="grid gap-6 md:grid-cols-2">
+            <div class="flex flex-col gap-1.5">
+      <label for="full-name" class="text-sm font-semibold text-ink">Full name</label>
+      <input id="full-name" name="full-name" type="text" value="Aditi Rao" aria-describedby="full-name-hint" class="min-h-12 w-full rounded-soft border border-edge bg-surface px-4 text-base text-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+      <p id="full-name-hint" class="text-sm text-muted">As it appears on your ID.</p>
+    </div>
+            <div class="flex flex-col gap-1.5">
+      <label for="mobile" class="text-sm font-semibold text-ink">Mobile number</label>
+      <input id="mobile" name="mobile" type="text" value="0812 3344 5566" aria-describedby="mobile-hint" class="min-h-12 w-full rounded-soft border border-edge bg-surface px-4 text-base text-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+      <p id="mobile-hint" class="text-sm text-muted">We text a reminder the day before.</p>
+    </div>
+          </div>
+          <fieldset class="flex flex-col">
+            <legend class="mb-2 font-mono text-xs uppercase tracking-[0.12em] text-muted">Tell the doctor before a peel</legend>
+            <label class="flex min-h-11 cursor-pointer items-center gap-3">
+          <span class="relative grid size-6 shrink-0 place-items-center">
+            <input type="checkbox" name="pregnant" class="peer size-6 cursor-pointer appearance-none rounded-tick border border-ink bg-surface checked:border-accent checked:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <svg aria-hidden="true" viewBox="0 0 16 16" class="pointer-events-none absolute hidden size-4 text-accent-ink peer-checked:block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg>
+          </span>
+          <span class="text-base text-ink">I am pregnant or breastfeeding</span>
+        </label>
+            <label class="flex min-h-11 cursor-pointer items-center gap-3">
+          <span class="relative grid size-6 shrink-0 place-items-center">
+            <input type="checkbox" name="retinoid" checked class="peer size-6 cursor-pointer appearance-none rounded-tick border border-ink bg-surface checked:border-accent checked:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <svg aria-hidden="true" viewBox="0 0 16 16" class="pointer-events-none absolute hidden size-4 text-accent-ink peer-checked:block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg>
+          </span>
+          <span class="text-base text-ink">I use a retinoid or tretinoin cream</span>
+        </label>
+            <label class="flex min-h-11 cursor-pointer items-center gap-3">
+          <span class="relative grid size-6 shrink-0 place-items-center">
+            <input type="checkbox" name="laser" class="peer size-6 cursor-pointer appearance-none rounded-tick border border-ink bg-surface checked:border-accent checked:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <svg aria-hidden="true" viewBox="0 0 16 16" class="pointer-events-none absolute hidden size-4 text-accent-ink peer-checked:block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg>
+          </span>
+          <span class="text-base text-ink">I had a laser or peel in the last 4 weeks</span>
+        </label>
+          </fieldset>
+          <div class="flex items-start gap-3 rounded-soft bg-sage-tint p-4">
+            <span aria-hidden="true" class="droplet mt-0.5 h-5 w-3.5 shrink-0 text-sage"></span>
+            <p class="text-sm text-ink">Retinoid users are still welcome. Stop it three nights before and the doctor will choose a milder strength on the day.</p>
+          </div>
+          <div class="flex min-h-11 items-center gap-3">
+          <button type="button" role="switch" aria-checked="true" aria-labelledby="sw-sms" class="group inline-flex min-h-11 w-12 shrink-0 cursor-pointer items-center focus-visible:outline-hidden">
+            <span class="relative flex h-7 w-12 items-center rounded-full bg-sage group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-accent">
+              <span aria-hidden="true" class="absolute right-1 bg-surface size-5 rounded-full transition-all duration-200 ease-soft"></span>
+            </span>
+          </button>
+          <span id="sw-sms" class="text-base text-ink">Text me the day before</span>
+        </div>
+        </section>
+      </form>
+
+      <aside aria-labelledby="sum-title" class="flex flex-col gap-4 self-start rounded-card border border-ink bg-surface p-6 lg:sticky lg:top-6">
+        <h2 id="sum-title" class="font-display text-xl font-medium text-ink">Your booking</h2>
+        <dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2 border-y border-line py-4 text-sm">
+        <dt class="font-mono text-xs uppercase tracking-[0.12em] text-muted">Treatment</dt><dd class="text-ink">Gentle peel, 45 min</dd>
+        <dt class="font-mono text-xs uppercase tracking-[0.12em] text-muted">Doctor</dt><dd class="text-ink">Dr. Hana Sato</dd>
+        <dt class="font-mono text-xs uppercase tracking-[0.12em] text-muted">When</dt><dd class="font-mono text-ink">Tue 17 Nov, 10:30</dd>
+      </dl>
+        <div class="flex items-baseline justify-between"><span class="text-sm text-muted">Pay after the visit</span><span class="font-mono text-xl text-ink">$95</span></div>
+        <div class="flex flex-wrap gap-2"><span class="inline-flex h-7 items-center whitespace-nowrap rounded-full px-3 text-xs font-semibold bg-blush text-ink">Patch test first</span><span class="inline-flex h-7 items-center whitespace-nowrap rounded-full px-3 text-xs font-semibold border border-ink text-ink">First visit</span></div>
+        <button type="submit" form="book" class="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full font-body text-base font-semibold transition-colors duration-200 ease-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent bg-accent px-7 text-accent-ink hover:bg-accent-press active:bg-accent-press w-full">Confirm booking</button>
+        <p class="text-sm text-muted">Free to move up to 24 hours before. After that we keep $20 for the doctor's time.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="flex flex-col gap-2 border-t border-line px-4 py-6 md:flex-row md:items-center md:justify-between md:px-12 lg:px-16">
+    <a href="#" class="inline-flex min-h-11 items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+        <span aria-hidden="true" class="droplet h-6 w-[17px] shrink-0 text-accent"></span>
+        <span class="font-display text-xl font-medium italic leading-none text-ink">Maren</span>
+        <span class="hidden font-mono text-xs uppercase tracking-[0.12em] text-muted sm:inline">Skin clinic</span>
+      </a>
+    <p class="text-sm text-muted">14 Linden Row, second floor. Open Tuesday to Saturday, 9 am to 7 pm.</p>
+    <a href="tel:5550188" class="inline-flex min-h-11 items-center font-mono text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">555 0188</a>
+  </footer>
+  <!-- snippet:end -->
+</body>
+</html>

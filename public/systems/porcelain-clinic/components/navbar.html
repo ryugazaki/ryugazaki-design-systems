@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Porcelain Clinic / Navbar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Figtree:wght@400;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+/* theme:start */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-*: initial;
+  --color-bg: #F7F1EE;
+  --color-surface: #FFFCFA;
+  --color-ink: #2B1B20;
+  --color-muted: #6E5B60;
+  --color-line: #E8DAD5;
+  --color-edge: #9A8288;
+  --color-accent: #9E3354;
+  --color-accent-press: #7F2742;
+  --color-accent-ink: #FFFCFA;
+  --color-blush: #F3DCD8;
+  --color-blush-deep: #E7BFB9;
+  --color-sage: #44624F;
+  --color-sage-tint: #DCE7DF;
+
+  --font-display: "Cormorant Garamond", ui-serif, serif;
+  --font-body: "Figtree", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.4375rem;
+  --text-lg--line-height: 1.3;
+  --text-xl: 2rem;
+  --text-xl--line-height: 1.15;
+  --text-2xl: 2.8125rem;
+  --text-2xl--line-height: 1.05;
+  --text-display: 4rem;
+  --text-display--line-height: 1;
+  --text-hero: 5.625rem;
+  --text-hero--line-height: 0.95;
+
+  --radius-*: initial;
+  --radius-tick: 0.375rem;
+  --radius-soft: 0.75rem;
+  --radius-card: 1.5rem;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@utility arch { border-radius: 9999px 9999px 0 0; }
+@utility droplet { background-color: currentColor; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140'><path d='M50 0C50 0 6 58 6 92a44 44 0 0 0 88 0C94 58 50 0 50 0Z'/></svg>") center / contain no-repeat; }
+@utility graduation { background-color: currentColor; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='24'><path d='M0.5 0v24M12.5 0v8M24.5 0v8M36.5 0v14M48.5 0v8' stroke='black'/></svg>") left top / 60px 24px repeat-x; }
+
+@layer base {
+  .dark {
+    --color-bg: #1C1416;
+    --color-surface: #261C1F;
+    --color-ink: #F5EBE7;
+    --color-muted: #BCA9AD;
+    --color-line: #3B2D31;
+    --color-edge: #8C7680;
+    --color-accent: #EE93AB;
+    --color-accent-press: #F5B2C3;
+    --color-accent-ink: #1C1416;
+    --color-blush: #3A2A2E;
+    --color-blush-deep: #5A3D44;
+    --color-sage: #97C1A6;
+    --color-sage-tint: #23362B;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-variant-numeric: lining-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+/* theme:end */
+  </style>
+</head>
+<body class="p-6">
+  <!-- snippet:start -->
+  <div class="flex flex-col gap-10">
+    <header class="relative flex min-h-[68px] items-center justify-between gap-4 border-b border-line bg-bg px-4 md:min-h-20 md:px-8">
+      <a href="#" class="inline-flex min-h-11 items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+        <span aria-hidden="true" class="droplet h-6 w-[17px] shrink-0 text-accent"></span>
+        <span class="font-display text-xl font-medium italic leading-none text-ink">Maren</span>
+        <span class="hidden font-mono text-xs uppercase tracking-[0.12em] text-muted sm:inline">Skin clinic</span>
+      </a>
+      <nav aria-label="Main" class="hidden lg:block">
+        <ul class="flex items-center gap-9">
+          <li><a href="#" class="inline-flex min-h-11 items-center text-base text-ink underline underline-offset-8 decoration-transparent hover:decoration-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Treatments</a></li>
+          <li><a href="#" class="inline-flex min-h-11 items-center text-base text-ink underline underline-offset-8 decoration-transparent hover:decoration-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Our doctors</a></li>
+          <li><a href="#" class="inline-flex min-h-11 items-center text-base text-ink underline underline-offset-8 decoration-transparent hover:decoration-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Before you come</a></li>
+          <li><a href="#" class="inline-flex min-h-11 items-center text-base text-ink underline underline-offset-8 decoration-transparent hover:decoration-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Prices</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <span class="hidden md:block"><a href="#" class="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full font-body text-base font-semibold transition-colors duration-200 ease-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent border border-ink px-7 text-ink hover:bg-blush active:bg-blush">Book a consultation</a></span>
+        <details class="group lg:hidden">
+          <summary class="grid size-11 cursor-pointer list-none place-items-center text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+            <span class="sr-only">Menu</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 8h16M4 16h16" class="group-open:hidden"/><path d="M6 6l12 12M18 6 6 18" class="hidden group-open:block"/></svg>
+          </summary>
+          <nav aria-label="Main, mobile" class="absolute inset-x-0 top-full z-10 border-b border-line bg-bg px-4">
+            <ul class="flex flex-col">
+              <li><a href="#" class="flex min-h-14 items-center font-display text-lg font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Treatments</a></li>
+              <li><a href="#" class="flex min-h-14 items-center border-t border-line font-display text-lg font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Our doctors</a></li>
+              <li><a href="#" class="flex min-h-14 items-center border-t border-line font-display text-lg font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Before you come</a></li>
+              <li><a href="#" class="flex min-h-14 items-center border-t border-line font-display text-lg font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Prices</a></li>
+              <li class="border-t border-line py-4 md:hidden"><a href="#" class="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full font-body text-base font-semibold transition-colors duration-200 ease-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent border border-ink px-7 text-ink hover:bg-blush active:bg-blush w-full">Book a consultation</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <div class="flex flex-col gap-2 lg:hidden">
+      <p class="font-mono text-xs uppercase tracking-[0.12em] text-muted">Mobile menu, open</p>
+      <div class="relative min-h-80">
+        <div class="relative flex min-h-[68px] items-center justify-between gap-4 border-b border-line px-4">
+          <a href="#" class="inline-flex min-h-11 items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+        <span aria-hidden="true" class="droplet h-6 w-[17px] shrink-0 text-accent"></span>
+        <span class="font-display text-xl font-medium italic leading-none text-ink">Maren</span>
+        <span class="hidden font-mono text-xs uppercase tracking-[0.12em] text-muted sm:inline">Skin clinic</span>
+      </a>
+          <details open class="group">
+            <summary class="grid size-11 cursor-pointer list-none place-items-center text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+              <span class="sr-only">Close menu</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </summary>
+            <nav aria-label="Main, mobile example" class="absolute inset-x-0 top-full border-b border-line bg-bg px-4">
+              <ul class="flex flex-col">
+                <li><a href="#" aria-current="page" class="flex min-h-14 items-center justify-between font-display text-lg font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Treatments <span class="font-mono text-xs uppercase tracking-[0.12em] text-accent">You are here</span></a></li>
+                <li><a href="#" class="flex min-h-14 items-center border-t border-line font-display text-lg font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Our doctors</a></li>
+                <li><a href="#" class="flex min-h-14 items-center border-t border-line font-display text-lg font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Before you come</a></li>
+                <li><a href="#" class="flex min-h-14 items-center border-t border-line font-display text-lg font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Prices</a></li>
+              </ul>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- snippet:end -->
+</body>
+</html>

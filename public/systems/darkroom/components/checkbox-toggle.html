@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Darkroom / Checkbox and toggle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&amp;family=Sofia+Sans:wght@400;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+/* theme:start */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-*: initial;
+  --color-bg: #F1EEE8;
+  --color-surface: #FBFAF7;
+  --color-ink: #161412;
+  --color-muted: #5E5852;
+  --color-line: #D9D3CA;
+  --color-edge: #8A8279;
+  --color-accent: #C2311A;
+  --color-accent-press: #9E2513;
+  --color-accent-ink: #FBFAF7;
+  --color-film: #2E1D13;
+  --color-edgeprint: #E0A062;
+  --color-print: #EEE9E0;
+  --color-silver: #141210;
+  --color-scrim: #161412;
+
+  --font-display: "Sofia Sans Extra Condensed", ui-sans-serif, sans-serif;
+  --font-body: "Sofia Sans", ui-sans-serif, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.5rem;
+  --text-lg--line-height: 1.2;
+  --text-xl: 2.25rem;
+  --text-xl--line-height: 1;
+  --text-2xl: 3.375rem;
+  --text-2xl--line-height: 0.95;
+  --text-display: 5.0625rem;
+  --text-display--line-height: 0.88;
+  --text-hero: 7.625rem;
+  --text-hero--line-height: 0.84;
+
+  --radius-*: initial;
+  --radius-tab: 2px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+
+  --animate-develop: develop 900ms ease-out both;
+  @keyframes develop {
+    from { opacity: 0; filter: contrast(0.35) brightness(1.5); }
+    to { opacity: 1; filter: none; }
+  }
+}
+
+@utility sprockets { background-color: var(--color-bg); mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='8'><rect x='4' y='1' width='8' height='6' rx='1.2'/></svg>") left center / 16px 8px repeat-x; }
+@utility edge-print { font-family: var(--font-mono); font-size: 9px; line-height: 1; letter-spacing: 0.12em; color: var(--color-edgeprint); }
+@utility grease { color: var(--color-accent); pointer-events: none; }
+
+@layer base {
+  .dark {
+    --color-bg: #0F0D0C;
+    --color-surface: #1A1614;
+    --color-ink: #EDE6DC;
+    --color-muted: #A69C90;
+    --color-line: #2E2824;
+    --color-edge: #6F655B;
+    --color-accent: #F0533A;
+    --color-accent-press: #FF7A5E;
+    --color-accent-ink: #0F0D0C;
+    --color-film: #3B2416;
+    --color-edgeprint: #E0A062;
+    --color-print: #E6E0D5;
+    --color-silver: #141210;
+    --color-scrim: #000000;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+/* theme:end */
+  </style>
+</head>
+<body class="p-6">
+  <!-- snippet:start -->
+  <div class="flex max-w-2xl flex-col gap-12">
+    <section class="flex flex-col gap-4">
+      <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-muted">Checkbox</h2>
+      <div class="flex flex-col gap-4">
+        <div class="flex min-h-11 items-start gap-3">
+          <span class="relative mt-0.5 flex size-5 shrink-0 items-center justify-center">
+            <input id="c1" type="checkbox" checked  class="peer size-5 cursor-pointer appearance-none rounded-tab border border-edge bg-surface checked:border-accent checked:bg-accent hover:border-ink disabled:cursor-not-allowed disabled:border-dashed disabled:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <svg aria-hidden="true" viewBox="0 0 16 16" class="pointer-events-none absolute hidden size-3.5 text-accent-ink peer-checked:block" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>
+          </span>
+          <label for="c1" class="flex flex-col cursor-pointer"><span class="text-base">Keep the negatives sleeved</span><span class="text-sm text-muted">Archival sleeves, six frames to a row.</span></label>
+        </div>
+        <div class="flex min-h-11 items-start gap-3">
+          <span class="relative mt-0.5 flex size-5 shrink-0 items-center justify-center">
+            <input id="c2" type="checkbox" checked  class="peer size-5 cursor-pointer appearance-none rounded-tab border border-edge bg-surface checked:border-accent checked:bg-accent hover:border-ink disabled:cursor-not-allowed disabled:border-dashed disabled:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <svg aria-hidden="true" viewBox="0 0 16 16" class="pointer-events-none absolute hidden size-3.5 text-accent-ink peer-checked:block" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>
+          </span>
+          <label for="c2" class="flex flex-col cursor-pointer"><span class="text-base">Send me a contact sheet</span></label>
+        </div>
+        <div class="flex min-h-11 items-start gap-3">
+          <span class="relative mt-0.5 flex size-5 shrink-0 items-center justify-center">
+            <input id="c3" type="checkbox"   class="peer size-5 cursor-pointer appearance-none rounded-tab border border-edge bg-surface checked:border-accent checked:bg-accent hover:border-ink disabled:cursor-not-allowed disabled:border-dashed disabled:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <svg aria-hidden="true" viewBox="0 0 16 16" class="pointer-events-none absolute hidden size-3.5 text-accent-ink peer-checked:block" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>
+          </span>
+          <label for="c3" class="flex flex-col cursor-pointer"><span class="text-base">Scan the rebate edges</span><span class="text-sm text-muted">Shows the sprocket holes and edge print in each scan.</span></label>
+        </div>
+        <div class="flex min-h-11 items-start gap-3">
+          <span class="relative mt-0.5 flex size-5 shrink-0 items-center justify-center">
+            <input id="c4" type="checkbox"  disabled class="peer size-5 cursor-pointer appearance-none rounded-tab border border-edge bg-surface checked:border-accent checked:bg-accent hover:border-ink disabled:cursor-not-allowed disabled:border-dashed disabled:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <svg aria-hidden="true" viewBox="0 0 16 16" class="pointer-events-none absolute hidden size-3.5 text-accent-ink peer-checked:block" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>
+          </span>
+          <label for="c4" class="flex flex-col text-muted"><span class="text-base">Rush development</span><span class="text-sm text-muted">Full this week. Try again on Monday.</span></label>
+        </div>
+      </div>
+    </section>
+    <section class="flex flex-col gap-4">
+      <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-muted">Toggle</h2>
+      <div class="flex max-w-md flex-col">
+        <div class="flex items-center justify-between gap-6 border-b border-line py-3">
+          <label for="t1" class="flex flex-col cursor-pointer"><span class="text-base">Lamp on</span><span class="text-sm text-muted">Marks picks in safelight on the contact sheet.</span></label>
+          <span class="relative inline-flex min-h-11 shrink-0 items-center">
+            <input id="t1" type="checkbox" role="switch" checked  class="peer h-6 w-11 cursor-pointer appearance-none rounded-full border border-edge bg-bg transition-colors duration-150 hover:border-ink disabled:cursor-not-allowed disabled:border-dashed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <span aria-hidden="true" class="pointer-events-none absolute left-1 top-1/2 size-4 -translate-y-1/2 rounded-full bg-edge transition duration-150 ease-out peer-checked:translate-x-5 peer-checked:bg-accent motion-reduce:transition-none"></span>
+          </span>
+        </div>
+        <div class="flex items-center justify-between gap-6 border-b border-line py-3">
+          <label for="t2" class="flex flex-col cursor-pointer"><span class="text-base">Show rejected frames</span><span class="text-sm text-muted">Rejects stay crossed out, never deleted.</span></label>
+          <span class="relative inline-flex min-h-11 shrink-0 items-center">
+            <input id="t2" type="checkbox" role="switch"   class="peer h-6 w-11 cursor-pointer appearance-none rounded-full border border-edge bg-bg transition-colors duration-150 hover:border-ink disabled:cursor-not-allowed disabled:border-dashed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <span aria-hidden="true" class="pointer-events-none absolute left-1 top-1/2 size-4 -translate-y-1/2 rounded-full bg-edge transition duration-150 ease-out peer-checked:translate-x-5 peer-checked:bg-accent motion-reduce:transition-none"></span>
+          </span>
+        </div>
+        <div class="flex items-center justify-between gap-6 border-b border-line py-3">
+          <label for="t3" class="flex flex-col text-muted"><span class="text-base">Email when dry</span><span class="text-sm text-muted">Locked while the roll is in the tank.</span></label>
+          <span class="relative inline-flex min-h-11 shrink-0 items-center">
+            <input id="t3" type="checkbox" role="switch" checked disabled class="peer h-6 w-11 cursor-pointer appearance-none rounded-full border border-edge bg-bg transition-colors duration-150 hover:border-ink disabled:cursor-not-allowed disabled:border-dashed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <span aria-hidden="true" class="pointer-events-none absolute left-1 top-1/2 size-4 -translate-y-1/2 rounded-full bg-edge transition duration-150 ease-out peer-checked:translate-x-5 peer-checked:bg-accent motion-reduce:transition-none"></span>
+          </span>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- snippet:end -->
+</body>
+</html>

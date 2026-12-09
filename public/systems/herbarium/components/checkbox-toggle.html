@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Herbarium / Checkbox and toggle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&amp;family=Public+Sans:wght@400;600&amp;family=Cutive+Mono&amp;display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+/* theme:start */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-*: initial;
+  --color-bg: #ECE5D3;
+  --color-surface: #F8F4E8;
+  --color-ink: #2A2520;
+  --color-muted: #625A4C;
+  --color-line: #D8CDB5;
+  --color-edge: #887D67;
+  --color-accent: #9A2B1E;
+  --color-accent-press: #7A2016;
+  --color-accent-ink: #F8F4E8;
+  --color-leaf: #4C6838;
+  --color-leaf-tint: #DCE2C8;
+  --color-tape: #D9C79A;
+  --color-scrim: #2A2520;
+
+  --font-display: "IM Fell English", ui-serif, Georgia, serif;
+  --font-body: "Public Sans", ui-sans-serif, sans-serif;
+  --font-mono: "Cutive Mono", ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.5rem;
+  --text-lg--line-height: 1.25;
+  --text-xl: 2.25rem;
+  --text-xl--line-height: 1.1;
+  --text-2xl: 3.375rem;
+  --text-2xl--line-height: 1.02;
+  --text-display: 5.0625rem;
+  --text-display--line-height: 0.95;
+  --text-hero: 7.625rem;
+  --text-hero--line-height: 0.9;
+
+  --radius-*: initial;
+  --radius-slip: 2px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+}
+
+@utility binomial { font-family: var(--font-display); font-style: italic; font-weight: 400; }
+@utility tape { background-color: color-mix(in oklab, var(--color-tape) 80%, transparent); }
+@utility stamp { color: var(--color-accent); border: 2px solid currentColor; outline: 1px solid currentColor; outline-offset: 2px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; line-height: 1.2; }
+
+@layer base {
+  .dark {
+    --color-bg: #171511;
+    --color-surface: #211E18;
+    --color-ink: #EDE5D0;
+    --color-muted: #A99F89;
+    --color-line: #363128;
+    --color-edge: #7F7560;
+    --color-accent: #E0705A;
+    --color-accent-press: #EA9180;
+    --color-accent-ink: #171511;
+    --color-leaf: #9CBA82;
+    --color-leaf-tint: #25301E;
+    --color-tape: #5A4E37;
+    --color-scrim: #000000;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--color-tape); color: var(--color-ink); }
+}
+/* theme:end */
+  </style>
+</head>
+<body class="p-6">
+  <!-- snippet:start -->
+  <div class="flex max-w-2xl flex-col gap-12">
+    <section class="flex flex-col gap-4">
+      <h2 class="font-mono text-sm uppercase tracking-[0.08em] text-muted">Checkbox</h2>
+      <div class="flex flex-col gap-4">
+        <div class="flex min-h-11 items-start gap-3">
+          <span class="relative mt-0.5 flex size-5 shrink-0 items-center justify-center">
+            <input id="c1" type="checkbox" checked  class="peer size-5 cursor-pointer appearance-none rounded-slip border border-edge bg-surface checked:border-accent checked:bg-accent hover:border-ink disabled:cursor-not-allowed disabled:border-dashed disabled:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <svg aria-hidden="true" viewBox="0 0 16 16" class="pointer-events-none absolute hidden size-3.5 text-accent-ink peer-checked:block" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>
+          </span>
+          <label for="c1" class="flex flex-col cursor-pointer"><span class="text-base">Label is hard to read in places</span><span class="text-sm text-muted">A curator will check the words you marked.</span></label>
+        </div>
+        <div class="flex min-h-11 items-start gap-3">
+          <span class="relative mt-0.5 flex size-5 shrink-0 items-center justify-center">
+            <input id="c2" type="checkbox"   class="peer size-5 cursor-pointer appearance-none rounded-slip border border-edge bg-surface checked:border-accent checked:bg-accent hover:border-ink disabled:cursor-not-allowed disabled:border-dashed disabled:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <svg aria-hidden="true" viewBox="0 0 16 16" class="pointer-events-none absolute hidden size-3.5 text-accent-ink peer-checked:block" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>
+          </span>
+          <label for="c2" class="flex flex-col cursor-pointer"><span class="text-base">Specimen has fruit or spores</span></label>
+        </div>
+        <div class="flex min-h-11 items-start gap-3">
+          <span class="relative mt-0.5 flex size-5 shrink-0 items-center justify-center">
+            <input id="c3" type="checkbox"   class="peer size-5 cursor-pointer appearance-none rounded-slip border border-edge bg-surface checked:border-accent checked:bg-accent hover:border-ink disabled:cursor-not-allowed disabled:border-dashed disabled:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <svg aria-hidden="true" viewBox="0 0 16 16" class="pointer-events-none absolute hidden size-3.5 text-accent-ink peer-checked:block" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>
+          </span>
+          <label for="c3" class="flex flex-col cursor-pointer"><span class="text-base">More than one plant on the sheet</span><span class="text-sm text-muted">Each one gets its own record.</span></label>
+        </div>
+        <div class="flex min-h-11 items-start gap-3">
+          <span class="relative mt-0.5 flex size-5 shrink-0 items-center justify-center">
+            <input id="c4" type="checkbox"  disabled class="peer size-5 cursor-pointer appearance-none rounded-slip border border-edge bg-surface checked:border-accent checked:bg-accent hover:border-ink disabled:cursor-not-allowed disabled:border-dashed disabled:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <svg aria-hidden="true" viewBox="0 0 16 16" class="pointer-events-none absolute hidden size-3.5 text-accent-ink peer-checked:block" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>
+          </span>
+          <label for="c4" class="flex flex-col text-muted"><span class="text-base">Type specimen</span><span class="text-sm text-muted">Only curators can set this.</span></label>
+        </div>
+      </div>
+    </section>
+    <section class="flex flex-col gap-4">
+      <h2 class="font-mono text-sm uppercase tracking-[0.08em] text-muted">Toggle</h2>
+      <div class="flex max-w-md flex-col">
+        <div class="flex items-center justify-between gap-6 border-b border-line py-3">
+          <label for="t1" class="flex flex-col cursor-pointer"><span class="text-base">Show the original label</span><span class="text-sm text-muted">Keeps the scan beside the form.</span></label>
+          <span class="relative inline-flex min-h-11 shrink-0 items-center">
+            <input id="t1" type="checkbox" role="switch" checked  class="peer h-6 w-11 cursor-pointer appearance-none rounded-full border border-edge bg-bg transition-colors duration-150 checked:border-accent checked:bg-accent hover:border-ink disabled:cursor-not-allowed disabled:border-dashed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <span aria-hidden="true" class="pointer-events-none absolute left-1 top-1/2 size-4 -translate-y-1/2 rounded-full bg-ink transition-transform duration-150 ease-out peer-checked:translate-x-5 peer-checked:bg-accent-ink peer-disabled:bg-edge motion-reduce:transition-none"></span>
+          </span>
+        </div>
+        <div class="flex items-center justify-between gap-6 border-b border-line py-3">
+          <label for="t2" class="flex flex-col cursor-pointer"><span class="text-base">Typed labels only</span><span class="text-sm text-muted">Hides sheets with handwritten labels.</span></label>
+          <span class="relative inline-flex min-h-11 shrink-0 items-center">
+            <input id="t2" type="checkbox" role="switch"   class="peer h-6 w-11 cursor-pointer appearance-none rounded-full border border-edge bg-bg transition-colors duration-150 checked:border-accent checked:bg-accent hover:border-ink disabled:cursor-not-allowed disabled:border-dashed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <span aria-hidden="true" class="pointer-events-none absolute left-1 top-1/2 size-4 -translate-y-1/2 rounded-full bg-ink transition-transform duration-150 ease-out peer-checked:translate-x-5 peer-checked:bg-accent-ink peer-disabled:bg-edge motion-reduce:transition-none"></span>
+          </span>
+        </div>
+        <div class="flex items-center justify-between gap-6 border-b border-line py-3">
+          <label for="t3" class="flex flex-col text-muted"><span class="text-base">Public record</span><span class="text-sm text-muted">Locked while the sheet is on loan.</span></label>
+          <span class="relative inline-flex min-h-11 shrink-0 items-center">
+            <input id="t3" type="checkbox" role="switch" checked disabled class="peer h-6 w-11 cursor-pointer appearance-none rounded-full border border-edge bg-bg transition-colors duration-150 checked:border-accent checked:bg-accent hover:border-ink disabled:cursor-not-allowed disabled:border-dashed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <span aria-hidden="true" class="pointer-events-none absolute left-1 top-1/2 size-4 -translate-y-1/2 rounded-full bg-ink transition-transform duration-150 ease-out peer-checked:translate-x-5 peer-checked:bg-accent-ink peer-disabled:bg-edge motion-reduce:transition-none"></span>
+          </span>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- snippet:end -->
+</body>
+</html>

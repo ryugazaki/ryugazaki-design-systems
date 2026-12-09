@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Herbarium / Transcription desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&amp;family=Public+Sans:wght@400;600&amp;family=Cutive+Mono&amp;display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+/* theme:start */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-*: initial;
+  --color-bg: #ECE5D3;
+  --color-surface: #F8F4E8;
+  --color-ink: #2A2520;
+  --color-muted: #625A4C;
+  --color-line: #D8CDB5;
+  --color-edge: #887D67;
+  --color-accent: #9A2B1E;
+  --color-accent-press: #7A2016;
+  --color-accent-ink: #F8F4E8;
+  --color-leaf: #4C6838;
+  --color-leaf-tint: #DCE2C8;
+  --color-tape: #D9C79A;
+  --color-scrim: #2A2520;
+
+  --font-display: "IM Fell English", ui-serif, Georgia, serif;
+  --font-body: "Public Sans", ui-sans-serif, sans-serif;
+  --font-mono: "Cutive Mono", ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.5rem;
+  --text-lg--line-height: 1.25;
+  --text-xl: 2.25rem;
+  --text-xl--line-height: 1.1;
+  --text-2xl: 3.375rem;
+  --text-2xl--line-height: 1.02;
+  --text-display: 5.0625rem;
+  --text-display--line-height: 0.95;
+  --text-hero: 7.625rem;
+  --text-hero--line-height: 0.9;
+
+  --radius-*: initial;
+  --radius-slip: 2px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+}
+
+@utility binomial { font-family: var(--font-display); font-style: italic; font-weight: 400; }
+@utility tape { background-color: color-mix(in oklab, var(--color-tape) 80%, transparent); }
+@utility stamp { color: var(--color-accent); border: 2px solid currentColor; outline: 1px solid currentColor; outline-offset: 2px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; line-height: 1.2; }
+
+@layer base {
+  .dark {
+    --color-bg: #171511;
+    --color-surface: #211E18;
+    --color-ink: #EDE5D0;
+    --color-muted: #A99F89;
+    --color-line: #363128;
+    --color-edge: #7F7560;
+    --color-accent: #E0705A;
+    --color-accent-press: #EA9180;
+    --color-accent-ink: #171511;
+    --color-leaf: #9CBA82;
+    --color-leaf-tint: #25301E;
+    --color-tape: #5A4E37;
+    --color-scrim: #000000;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--color-tape); color: var(--color-ink); }
+}
+/* theme:end */
+  </style>
+</head>
+<body class="">
+  <!-- snippet:start -->
+  <div class="min-h-screen bg-bg pb-24 lg:pb-0">
+    <header class="border-b border-ink bg-bg">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 md:px-6">
+        <div class="flex items-baseline gap-3">
+          <a href="#" class="font-display text-lg leading-none text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Whitlow Herbarium</a>
+          <span class="hidden font-mono text-sm text-muted sm:inline">/ Transcription desk</span>
+        </div>
+        <div class="flex w-full items-center gap-3 sm:w-auto">
+          <p class="shrink-0 font-mono text-sm text-ink">Folder 31 &middot; sheet 3 of 40</p>
+          <div class="h-1.5 w-full bg-line sm:w-40" role="progressbar" aria-label="Folder progress" aria-valuemin="0" aria-valuemax="40" aria-valuenow="2"><div class="h-full w-[5%] bg-ink"></div></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto grid max-w-7xl gap-6 px-4 py-6 md:px-6 lg:grid-cols-[16rem_1fr_26rem] lg:gap-8">
+      <nav aria-label="Sheets in this folder" class="order-3 self-start border border-line bg-surface lg:order-1">
+        <div class="flex items-baseline justify-between border-b border-ink px-4 py-3">
+          <h2 class="font-display text-lg text-ink">Folder 31</h2>
+          <span class="font-mono text-sm text-muted">Polystichum</span>
+        </div>
+        <ol>
+            <li>
+              <a href="#"  class="flex min-h-12 items-center justify-between gap-3 border-b border-line px-4 py-2 hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                <span class="flex flex-col">
+                  <span class="font-mono text-sm text-muted">WH 031875</span>
+                  <span class="binomial text-base text-ink">Polystichum munitum</span>
+                </span>
+                <span class="font-mono text-sm text-leaf">saved</span>
+              </a>
+            </li>
+            <li>
+              <a href="#"  class="flex min-h-12 items-center justify-between gap-3 border-b border-line px-4 py-2 hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                <span class="flex flex-col">
+                  <span class="font-mono text-sm text-muted">WH 031876</span>
+                  <span class="binomial text-base text-ink">Polystichum munitum</span>
+                </span>
+                <span class="font-mono text-sm text-leaf">saved</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" aria-current="true" class="flex min-h-12 items-center justify-between gap-3 border-b border-line px-4 py-2 border-l-2 border-l-accent bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                <span class="flex flex-col">
+                  <span class="font-mono text-sm text-accent">WH 031877</span>
+                  <span class="binomial text-base text-ink">Polystichum munitum</span>
+                </span>
+                <span class="font-mono text-sm text-accent">open</span>
+              </a>
+            </li>
+            <li>
+              <a href="#"  class="flex min-h-12 items-center justify-between gap-3 border-b border-line px-4 py-2 hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                <span class="flex flex-col">
+                  <span class="font-mono text-sm text-muted">WH 031878</span>
+                  <span class="binomial text-base text-ink">Polystichum imbricans</span>
+                </span>
+                <span class="font-mono text-sm text-muted">to do</span>
+              </a>
+            </li>
+            <li>
+              <a href="#"  class="flex min-h-12 items-center justify-between gap-3 border-b border-line px-4 py-2 hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                <span class="flex flex-col">
+                  <span class="font-mono text-sm text-muted">WH 031879</span>
+                  <span class="binomial text-base text-ink">Polystichum lonchitis</span>
+                </span>
+                <span class="font-mono text-sm text-muted">to do</span>
+              </a>
+            </li>
+        </ol>
+        <p class="px-4 py-3 font-mono text-sm text-muted">35 more in this folder</p>
+      </nav>
+
+      <section aria-labelledby="sheet-title" class="order-1 flex flex-col gap-4 lg:order-2">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h1 id="sheet-title" class="flex items-baseline gap-3"><span class="font-mono text-base text-accent">WH 031877</span><span class="text-sm text-muted">Cabinet 4, drawer 2</span></h1>
+          <div class="flex gap-2" role="group" aria-label="View">
+            <button type="button" aria-pressed="false" class="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-slip font-body text-base font-semibold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink border border-edge bg-surface px-3 text-sm text-ink hover:border-ink">Whole sheet</button>
+            <button type="button" aria-pressed="true" class="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-slip font-body text-base font-semibold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink border border-accent bg-surface px-3 text-sm text-accent">Label only</button>
+          </div>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-[0.8fr_1fr]">
+          <figure class="relative aspect-[29/42] w-full overflow-hidden border border-line bg-surface ">
+        <div class="absolute left-[-1%] top-[3%] h-[68%] aspect-[200/320] text-ink"><svg aria-hidden="true" viewBox="0 0 200 320" class="h-full w-full" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M104 312C96 220 118 110 92 14M102.4 283.9Q91.3 263.2 67.7 264Q78.9 284.7 102.4 283.9ZM102.4 283.9L74 267.5M102.3 278.7Q127.5 278.2 138.4 255.5Q113.2 256.1 102.3 278.7ZM102.3 278.7L131.9 259.7M102.1 266.6Q88.8 241.2 60.2 241Q73.5 266.4 102.1 266.6ZM102.1 266.6L67.7 245.6M102.1 261.3Q132.2 261 146.2 234.4Q116.1 234.7 102.1 261.3ZM102.1 261.3L138.2 239.3M102.2 249Q87.3 219.6 54.3 218.6Q69.3 248 102.2 249ZM102.2 249L62.9 224.1M102.3 243.7Q136.4 243.7 153 213.9Q118.9 213.9 102.3 243.7ZM102.3 243.7L143.9 219.2M102.6 231.2Q87.2 200.3 52.8 198.7Q68.1 229.6 102.6 231.2ZM102.6 231.2L61.7 204.5M102.8 225.8Q136.5 226.2 153.2 196.8Q119.5 196.5 102.8 225.8ZM102.8 225.8L144.2 202M103.2 213.2Q89.2 184.4 57.3 182.8Q71.2 211.6 103.2 213.2ZM103.2 213.2L65.5 188.3M103.4 207.7Q134.6 208.4 150.1 181.2Q118.8 180.6 103.4 207.7ZM103.4 207.7L141.7 186M103.8 195Q91.1 168.4 61.7 167.1Q74.4 193.7 103.8 195ZM103.8 195L69.3 172.1M104 189.5Q132.7 190.2 146.7 165.2Q118.1 164.5 104 189.5ZM104 189.5L139 169.6M104.4 176.7Q92.9 152.5 66 151.5Q77.6 175.8 104.4 176.7ZM104.4 176.7L72.9 156M104.6 171.2Q130.7 171.9 143.2 149Q117.1 148.3 104.6 171.2ZM104.6 171.2L136.2 153M104.9 158.4Q94.4 136.5 70.1 136Q80.6 157.9 104.9 158.4ZM104.9 158.4L76.4 140.1M105 152.9Q128.5 153.4 139.4 132.5Q115.9 132 105 152.9ZM105 152.9L133.2 136.2M105.1 140Q95.7 120.5 74 120.6Q83.5 140.1 105.1 140ZM105.1 140L79.6 124.1M105.2 134.5Q126 134.8 135.2 116Q114.3 115.8 105.2 134.5ZM105.2 134.5L129.8 119.4M105.1 121.6Q96.6 104.6 77.6 105.4Q86.1 122.3 105.1 121.6ZM105.1 121.6L82.6 108.3M105 116.1Q123.1 116.2 130.5 99.6Q112.4 99.5 105 116.1ZM105 116.1L125.9 102.6M104.5 103.3Q97.1 88.8 80.9 90.1Q88.3 104.6 104.5 103.3ZM104.5 103.3L85.2 92.5M104.3 97.8Q119.7 97.7 125.4 83.4Q110 83.5 104.3 97.8ZM104.3 97.8L121.6 86M103.5 85.1Q97.2 73.1 83.8 74.9Q90.1 86.9 103.5 85.1ZM103.5 85.1L87.4 76.8M103.1 79.7Q115.8 79.5 119.7 67.4Q107 67.6 103.1 79.7ZM103.1 79.7L116.7 69.6M101.8 67Q96.8 57.5 86.4 59.8Q91.4 69.2 101.8 67ZM101.8 67L89.1 61.1M101.2 61.6Q111 61.5 113.3 51.9Q103.5 52 101.2 61.6ZM101.2 61.6L111.1 53.7M99.4 49.1Q95.9 42.1 88.5 44.6Q92 51.5 99.4 49.1ZM99.4 49.1L90.4 45.4M98.5 43.8Q105.5 43.9 106.2 37Q99.3 36.9 98.5 43.8ZM98.5 43.8L104.9 38.2M96.2 31.4Q94.4 26.9 90.2 29.3Q92 33.8 96.2 31.4ZM96.2 31.4L91.3 29.7M95 26.2Q98.9 26.8 98.3 22.9Q94.4 22.3 95 26.2ZM95 26.2L97.7 23.5M94.6 24.1Q98.7 15.5 91.1 9.5Q87 18.2 94.6 24.1ZM94.6 24.1L91.7 12.2"/></svg><span aria-hidden="true" class="tape absolute h-[4%] w-[26%] -translate-x-1/2 -translate-y-1/2" style="left:51.2%;top:88.7%;rotate:-9deg"></span><span aria-hidden="true" class="tape absolute h-[4%] w-[26%] -translate-x-1/2 -translate-y-1/2" style="left:52%;top:59%;rotate:7deg"></span><span aria-hidden="true" class="tape absolute h-[4%] w-[26%] -translate-x-1/2 -translate-y-1/2" style="left:52.1%;top:30.4%;rotate:-4deg"></span></div>
+        <span aria-hidden="true" class="stamp absolute right-[7%] top-[5%] -rotate-6 px-1.5 py-0.5 text-[10px] sm:text-xs">WH 031877</span>
+        <div aria-hidden="true" class="absolute right-[7%] top-[14%] text-ink"><svg aria-hidden="true" viewBox="0 0 48 24" preserveAspectRatio="none" class="h-5 w-20" fill="currentColor"><rect x="0" y="0" width="1" height="24"/><rect x="3" y="0" width="2" height="24"/><rect x="7" y="0" width="1" height="24"/><rect x="9" y="0" width="1" height="24"/><rect x="11" y="0" width="1" height="24"/><rect x="13" y="0" width="1" height="24"/><rect x="15" y="0" width="1" height="24"/><rect x="17" y="0" width="2" height="24"/><rect x="21" y="0" width="2" height="24"/><rect x="24" y="0" width="1" height="24"/><rect x="27" y="0" width="3" height="24"/><rect x="31" y="0" width="2" height="24"/><rect x="34" y="0" width="2" height="24"/><rect x="38" y="0" width="1" height="24"/><rect x="41" y="0" width="2" height="24"/><rect x="45" y="0" width="1" height="24"/></svg></div>
+        <figcaption class="absolute bottom-[4%] right-[5%] w-[58%] border border-edge bg-surface p-2 sm:p-3">
+          <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Whitlow Herbarium</p>
+          <p class="binomial mt-0.5 text-sm leading-tight text-ink sm:text-base">Polystichum munitum</p>
+          <div class="mt-2"><div aria-hidden="true" class="flex flex-col gap-1.5"><span class="h-px w-full bg-line"></span><span class="h-px w-4/5 bg-line"></span><span class="h-px w-full bg-line"></span><span class="h-px w-3/5 bg-line"></span></div></div>
+        </figcaption>
+        <div aria-hidden="true" class="absolute bottom-[5%] left-[6%] text-ink"><svg aria-hidden="true" viewBox="0 0 101 9" class="h-2.5 w-16"><rect x="0" y="2" width="20" height="5" fill="currentColor" stroke="currentColor" stroke-width="0.8"/><rect x="20" y="2" width="20" height="5" fill="none" stroke="currentColor" stroke-width="0.8"/><rect x="40" y="2" width="20" height="5" fill="currentColor" stroke="currentColor" stroke-width="0.8"/><rect x="60" y="2" width="20" height="5" fill="none" stroke="currentColor" stroke-width="0.8"/><rect x="80" y="2" width="20" height="5" fill="currentColor" stroke="currentColor" stroke-width="0.8"/></svg></div>
+      </figure>
+          <figure class="relative order-first self-start border border-edge bg-surface p-5 sm:order-none">
+            <span aria-hidden="true" class="tape absolute -top-1.5 left-8 h-3 w-14 -rotate-3"></span>
+            <figcaption class="flex items-center justify-between font-mono text-xs uppercase tracking-[0.08em] text-muted"><span>Label at 4x</span><span>2019-03-11</span></figcaption>
+            <p class="mt-4 font-display text-lg italic leading-snug text-ink">Polystichum munitum</p>
+            <p class="mt-2 font-display text-base italic leading-relaxed text-ink sm:text-lg sm:leading-snug">Fennick Ridge, N. slope<br>abt. 1400 ft, under firs, damp<br><span class="underline decoration-accent decoration-2 underline-offset-4">Sori not ripe</span><br>E. Marrow no. 212<br>June 14. 1931</p>
+            <p class="mt-4 border-t border-line pt-3 text-sm text-muted">You marked one phrase as hard to read. A curator will look at it.</p>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="form-title" class="order-2 self-start border border-ink bg-surface lg:order-3">
+        <div class="border-b border-line px-5 py-4">
+          <h2 id="form-title" class="font-display text-lg text-ink">Type what the label says</h2>
+          <p class="mt-1 text-sm text-muted">Spelling as written. Fix nothing, we keep the original.</p>
+        </div>
+        <form class="flex flex-col gap-5 px-5 py-5" onsubmit="return false">
+          <div class="flex flex-col gap-2">
+                <label for="taxon" class="font-mono text-sm uppercase tracking-[0.06em] text-ink">Taxon as written</label>
+                <input id="taxon" type="text" class="block min-h-11 w-full rounded-slip border border-edge bg-surface px-3 py-2 font-body text-base text-ink placeholder:text-muted hover:border-ink focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink italic" value="Polystichum munitum">
+                
+              </div>
+          <div class="grid grid-cols-[1fr_6rem] gap-3">
+            <div class="flex flex-col gap-2">
+                <label for="coll" class="font-mono text-sm uppercase tracking-[0.06em] text-ink">Collector</label>
+                <input id="coll" type="text" class="block min-h-11 w-full rounded-slip border border-edge bg-surface px-3 py-2 font-body text-base text-ink placeholder:text-muted hover:border-ink focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink " value="E. Marrow">
+                
+              </div>
+            <div class="flex flex-col gap-2">
+                <label for="num" class="font-mono text-sm uppercase tracking-[0.06em] text-ink">No.</label>
+                <input id="num" type="text" class="block min-h-11 w-full rounded-slip border border-edge bg-surface px-3 py-2 font-mono text-base text-ink placeholder:text-muted hover:border-ink focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" value="212">
+                
+              </div>
+          </div>
+          <div class="flex flex-col gap-2">
+                <label for="date" class="font-mono text-sm uppercase tracking-[0.06em] text-ink">Date as written</label>
+                <input id="date" type="text" class="block min-h-11 w-full rounded-slip border border-edge bg-surface px-3 py-2 font-body text-base text-ink placeholder:text-muted hover:border-ink focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink " value="June 14. 1931">
+                <p class="text-sm text-muted">We read this as 1931-06-14.</p>
+              </div>
+          <div class="flex flex-col gap-2">
+                <label for="loc" class="font-mono text-sm uppercase tracking-[0.06em] text-ink">Locality</label>
+                <input id="loc" type="text" class="block min-h-11 w-full rounded-slip border border-edge bg-surface px-3 py-2 font-body text-base text-ink placeholder:text-muted hover:border-ink focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink " value="Fennick Ridge, N. slope">
+                
+              </div>
+          <div class="flex flex-col gap-2">
+            <label for="elev" class="font-mono text-sm uppercase tracking-[0.06em] text-ink">Elevation as written</label>
+            <input id="elev" type="text" aria-invalid="true" aria-describedby="elev-err" class="block min-h-11 w-full rounded-slip border-2 border-accent bg-surface px-3 py-2 font-body text-base text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" value="1400">
+            <p id="elev-err" class="text-sm text-accent">Add the unit from the label. It says "ft".</p>
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="hab" class="font-mono text-sm uppercase tracking-[0.06em] text-ink">Habitat</label>
+            <textarea id="hab" rows="2" class="block min-h-11 w-full rounded-slip border border-edge bg-surface px-3 py-2 font-body text-base text-ink placeholder:text-muted hover:border-ink focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">under firs, damp. Sori not ripe</textarea>
+          </div>
+          <div class="flex min-h-11 items-start gap-3">
+            <span class="relative mt-0.5 flex size-5 shrink-0 items-center justify-center">
+              <input id="unclear" type="checkbox" checked class="peer size-5 cursor-pointer appearance-none rounded-slip border border-edge bg-surface checked:border-accent checked:bg-accent hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+              <svg aria-hidden="true" viewBox="0 0 16 16" class="pointer-events-none absolute hidden size-3.5 text-accent-ink peer-checked:block" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>
+            </span>
+            <label for="unclear" class="flex cursor-pointer flex-col"><span class="text-base">Parts of the label are hard to read</span><span class="text-sm text-muted">Underline them on the scan.</span></label>
+          </div>
+          <div class="fixed inset-x-0 bottom-0 z-10 flex gap-3 border-t border-ink bg-surface px-4 py-3 lg:static lg:border-line lg:px-0 lg:pb-0 lg:pt-5">
+            <button type="button" class="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-slip font-body text-base font-semibold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink border border-ink bg-surface px-5 text-ink hover:bg-line active:bg-line flex-1 lg:flex-none">Skip sheet</button>
+            <button type="submit" class="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-slip font-body text-base font-semibold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink bg-accent px-5 text-accent-ink hover:bg-accent-press active:bg-accent-press flex-[2] lg:flex-1">Save and next<svg aria-hidden="true" viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <div role="status" class="fixed bottom-6 left-6 z-20 hidden max-w-sm items-center lg:flex justify-between gap-4 border border-line bg-surface py-3 pl-4 pr-2">
+      <span aria-hidden="true" class="tape absolute -left-2 top-1/2 h-3 w-8 -translate-y-1/2 -rotate-6"></span>
+      <p class="pl-4 text-base text-ink">Saved <span class="font-mono text-sm">WH 031876</span>.</p>
+      <button type="button" class="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-slip font-body text-base font-semibold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink px-1 text-ink underline decoration-edge decoration-1 underline-offset-[5px] hover:decoration-ink shrink-0">Undo</button>
+    </div>
+  </div>
+  <!-- snippet:end -->
+</body>
+</html>

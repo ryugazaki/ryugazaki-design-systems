@@ -1,0 +1,263 @@
+{
+  "slug": "midcentury-atomic",
+  "number": 12,
+  "name": "Midcentury Atomic",
+  "tagline": "Optimism in three colours and one good sign.",
+  "description": "A roadside motel from the 1950s, drawn with flat shapes. Tangerine, teal and mustard on warm paper, sputniks and boomerangs for decoration, a script for names and signs. After dark the same sign glows against a deep teal sky.",
+  "tags": [
+    "light",
+    "playful",
+    "retro",
+    "hospitality",
+    "shapes"
+  ],
+  "defaultMode": "light",
+  "useCases": [
+    "motels, diners and small hotels",
+    "booking flows",
+    "local tourism and events",
+    "playful consumer products"
+  ],
+  "fonts": [
+    {
+      "family": "League Spartan",
+      "role": "headings and figures",
+      "weights": [
+        400,
+        700
+      ],
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;700&family=Yellowtail&family=Hanken+Grotesk:wght@400;700&display=swap"
+    },
+    {
+      "family": "Yellowtail",
+      "role": "names and sign lettering, never sentences",
+      "weights": [
+        400
+      ],
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;700&family=Yellowtail&family=Hanken+Grotesk:wght@400;700&display=swap"
+    },
+    {
+      "family": "Hanken Grotesk",
+      "role": "body text, labels and buttons",
+      "weights": [
+        400,
+        700
+      ],
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;700&family=Yellowtail&family=Hanken+Grotesk:wght@400;700&display=swap"
+    }
+  ],
+  "typeScale": {
+    "ratio": 1.5,
+    "steps": {
+      "xs": "12px",
+      "sm": "14px",
+      "base": "16px",
+      "lg": "24px",
+      "xl": "36px",
+      "2xl": "54px",
+      "display": "81px",
+      "hero": "122px"
+    }
+  },
+  "palette": [
+    {
+      "token": "--color-bg",
+      "light": "#F6EBD4",
+      "dark": "#12282B",
+      "role": "paper by day, night sky after dark"
+    },
+    {
+      "token": "--color-surface",
+      "light": "#FFF8E8",
+      "dark": "#1B3639",
+      "role": "raised panels and fields"
+    },
+    {
+      "token": "--color-ink",
+      "light": "#23302F",
+      "dark": "#F6EBD4",
+      "role": "text and firm control edges"
+    },
+    {
+      "token": "--color-muted",
+      "light": "#59625B",
+      "dark": "#AEBBAF",
+      "role": "secondary text"
+    },
+    {
+      "token": "--color-line",
+      "light": "#E0CFA9",
+      "dark": "#2F4E50",
+      "role": "rules"
+    },
+    {
+      "token": "--color-edge",
+      "light": "#857659",
+      "dark": "#7C9491",
+      "role": "quiet control edges that need 3:1"
+    },
+    {
+      "token": "--color-accent",
+      "light": "#C23A1E",
+      "dark": "#FF7A55",
+      "role": "tangerine: the one primary action, selected state, sign lettering"
+    },
+    {
+      "token": "--color-accent-press",
+      "light": "#9E2E16",
+      "dark": "#FF9B7D",
+      "role": "hovered and pressed tangerine"
+    },
+    {
+      "token": "--color-accent-ink",
+      "light": "#FFF8E8",
+      "dark": "#12282B",
+      "role": "text on tangerine"
+    },
+    {
+      "token": "--color-teal",
+      "light": "#17696B",
+      "dark": "#5CC4BE",
+      "role": "key fobs, selected dates, small labels"
+    },
+    {
+      "token": "--color-teal-tint",
+      "light": "#C9E2DA",
+      "dark": "#1D4A4C",
+      "role": "teal page headers and art panels"
+    },
+    {
+      "token": "--color-panel",
+      "light": "#17696B",
+      "dark": "#1D4A4C",
+      "role": "large colour fields that must stay deep at night"
+    },
+    {
+      "token": "--color-panel-tint",
+      "light": "#C9E2DA",
+      "dark": "#2F7F80",
+      "role": "water and shapes on a panel"
+    },
+    {
+      "token": "--color-panel-ink",
+      "light": "#FFF8E8",
+      "dark": "#F6EBD4",
+      "role": "text and sputniks on a panel"
+    },
+    {
+      "token": "--color-mustard",
+      "light": "#E3A921",
+      "dark": "#F0BE3E",
+      "role": "shapes and bulbs only, never text on paper"
+    },
+    {
+      "token": "--color-mustard-tint",
+      "light": "#F5DE9E",
+      "dark": "#4A4220",
+      "role": "mustard tiles and the selected row"
+    }
+  ],
+  "allowedGradients": [],
+  "rules": {
+    "do": [
+      "Give tangerine to one primary action per screen, plus sign lettering and the selected state",
+      "Build decoration from the sputnik and boomerang utilities and plain circles, stacked and cropped by their panel",
+      "Use tile-corners for feature panels and full pills for controls",
+      "Set room numbers and short labels on key fobs and pills",
+      "Use the panel tokens for large colour fields so they stay deep in dark mode"
+    ],
+    "dont": [
+      "Do not set sentences in the script",
+      "Do not use shadows or gradients; depth comes from shapes on shapes",
+      "Do not set text in mustard on paper; it fails contrast",
+      "Do not place more than one sputnik in a section",
+      "Do not use sharp corners, except the diamonds in the band"
+    ]
+  },
+  "components": [
+    {
+      "id": "button",
+      "name": "Button",
+      "file": "components/button.html",
+      "notes": "Full pills, 48 px tall. Primary is tangerine; secondary has a firm 2 px ink edge; ghost is an underlined label."
+    },
+    {
+      "id": "input",
+      "name": "Input",
+      "file": "components/input.html",
+      "notes": "Bold label above a pill field with a 2 px ink edge. Errors take a 3 px tangerine edge and say what to fix."
+    },
+    {
+      "id": "select",
+      "name": "Select",
+      "file": "components/select.html",
+      "notes": "The same pill with a chevron; a native select with the option list left to the platform."
+    },
+    {
+      "id": "checkbox-toggle",
+      "name": "Checkbox and toggle",
+      "file": "components/checkbox-toggle.html",
+      "notes": "A round checkbox filled with tangerine when on. The toggle is a pill with a ball that rolls across and turns the pill teal."
+    },
+    {
+      "id": "badge",
+      "name": "Badge",
+      "file": "components/badge.html",
+      "notes": "Status pills, plus the key fob: a rotated rounded square that carries a room number."
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "file": "components/card.html",
+      "notes": "A room card: cropped shapes on a tinted panel under tile corners, then name, note and price."
+    },
+    {
+      "id": "navbar",
+      "name": "Navbar",
+      "file": "components/navbar.html",
+      "notes": "Script wordmark on a small sputnik, bold links, a 2 px rule below, one outline action. Mobile menu is a details disclosure."
+    },
+    {
+      "id": "modal",
+      "name": "Modal and sheet",
+      "file": "components/modal.html",
+      "notes": "A tile-cornered panel with a key fob. Rises from the bottom edge on phones, floats from md up."
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "file": "components/table.html",
+      "notes": "A rate card with bold room names, a 2 px ink rule on top and 2 px rules between rows. Scrolls sideways on narrow screens."
+    },
+    {
+      "id": "bento",
+      "name": "Bento grid",
+      "file": "components/bento.html",
+      "notes": "The pool gets the room, the figures take the corners, and a tall outlined tile holds the diner note."
+    },
+    {
+      "id": "empty-state",
+      "name": "Empty state",
+      "file": "components/empty-state.html",
+      "notes": "The sign with its light off, one plain sentence, one ghost action."
+    },
+    {
+      "id": "toast",
+      "name": "Toast",
+      "file": "components/toast.html",
+      "notes": "A dark pill with a mustard ball of light. Failures take a 3 px tangerine edge and a retry."
+    }
+  ],
+  "pages": [
+    {
+      "id": "landing",
+      "name": "Landing",
+      "file": "pages/landing.html"
+    },
+    {
+      "id": "app",
+      "name": "Reservation",
+      "file": "pages/app.html"
+    }
+  ]
+}

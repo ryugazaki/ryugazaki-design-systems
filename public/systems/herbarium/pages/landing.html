@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Herbarium / Landing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&amp;family=Public+Sans:wght@400;600&amp;family=Cutive+Mono&amp;display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+/* theme:start */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-*: initial;
+  --color-bg: #ECE5D3;
+  --color-surface: #F8F4E8;
+  --color-ink: #2A2520;
+  --color-muted: #625A4C;
+  --color-line: #D8CDB5;
+  --color-edge: #887D67;
+  --color-accent: #9A2B1E;
+  --color-accent-press: #7A2016;
+  --color-accent-ink: #F8F4E8;
+  --color-leaf: #4C6838;
+  --color-leaf-tint: #DCE2C8;
+  --color-tape: #D9C79A;
+  --color-scrim: #2A2520;
+
+  --font-display: "IM Fell English", ui-serif, Georgia, serif;
+  --font-body: "Public Sans", ui-sans-serif, sans-serif;
+  --font-mono: "Cutive Mono", ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.5rem;
+  --text-lg--line-height: 1.25;
+  --text-xl: 2.25rem;
+  --text-xl--line-height: 1.1;
+  --text-2xl: 3.375rem;
+  --text-2xl--line-height: 1.02;
+  --text-display: 5.0625rem;
+  --text-display--line-height: 0.95;
+  --text-hero: 7.625rem;
+  --text-hero--line-height: 0.9;
+
+  --radius-*: initial;
+  --radius-slip: 2px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+}
+
+@utility binomial { font-family: var(--font-display); font-style: italic; font-weight: 400; }
+@utility tape { background-color: color-mix(in oklab, var(--color-tape) 80%, transparent); }
+@utility stamp { color: var(--color-accent); border: 2px solid currentColor; outline: 1px solid currentColor; outline-offset: 2px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; line-height: 1.2; }
+
+@layer base {
+  .dark {
+    --color-bg: #171511;
+    --color-surface: #211E18;
+    --color-ink: #EDE5D0;
+    --color-muted: #A99F89;
+    --color-line: #363128;
+    --color-edge: #7F7560;
+    --color-accent: #E0705A;
+    --color-accent-press: #EA9180;
+    --color-accent-ink: #171511;
+    --color-leaf: #9CBA82;
+    --color-leaf-tint: #25301E;
+    --color-tape: #5A4E37;
+    --color-scrim: #000000;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--color-tape); color: var(--color-ink); }
+}
+/* theme:end */
+  </style>
+</head>
+<body class="">
+  <!-- snippet:start -->
+  <div class="min-h-screen bg-bg">
+    <header class="border-b border-ink bg-bg">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6">
+        <a href="#" class="flex items-baseline gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+          <span class="font-display text-lg leading-none text-ink">Whitlow Herbarium</span>
+          <span class="hidden font-mono text-sm text-muted sm:inline">est. 1889</span>
+        </a>
+        <nav aria-label="Main" class="hidden items-center gap-1 md:flex">
+          <a href="#" aria-current="page" class="inline-flex min-h-11 items-center px-3 text-base text-ink underline decoration-accent decoration-2 underline-offset-[7px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Catalogue</a>
+          <a href="#"  class="inline-flex min-h-11 items-center px-3 text-base text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Transcribe</a>
+          <a href="#"  class="inline-flex min-h-11 items-center px-3 text-base text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Collections</a>
+          <a href="#"  class="inline-flex min-h-11 items-center px-3 text-base text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Visit</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="#" class="hidden min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-slip font-body text-base font-semibold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink bg-accent px-5 text-accent-ink hover:bg-accent-press active:bg-accent-press md:inline-flex"><svg aria-hidden="true" viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>Search the sheets</a>
+          <details class="group relative md:hidden">
+            <summary class="inline-flex size-11 cursor-pointer list-none items-center justify-center rounded-slip border border-ink text-ink hover:bg-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden"><span class="sr-only">Menu</span><svg aria-hidden="true" viewBox="0 0 16 16" class="size-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 4.5h12M2 8h12M2 11.5h8"/></svg></summary>
+            <nav aria-label="Main" class="absolute right-0 top-13 z-10 w-64 border border-ink bg-surface">
+              <a href="#" aria-current="page" class="flex min-h-12 items-center justify-between border-b border-line px-4 text-base text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Catalogue<span class="font-mono text-sm text-muted">01</span></a>
+              <a href="#"  class="flex min-h-12 items-center justify-between border-b border-line px-4 text-base text-ink hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Transcribe<span class="font-mono text-sm text-muted">02</span></a>
+              <a href="#"  class="flex min-h-12 items-center justify-between border-b border-line px-4 text-base text-ink hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Collections<span class="font-mono text-sm text-muted">03</span></a>
+              <a href="#"  class="flex min-h-12 items-center justify-between border-b border-line px-4 text-base text-ink hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Visit<span class="font-mono text-sm text-muted">04</span></a>
+              <div class="p-3"><a href="#" class="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-slip font-body text-base font-semibold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink bg-accent px-5 text-accent-ink hover:bg-accent-press active:bg-accent-press w-full"><svg aria-hidden="true" viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>Search the sheets</a></div>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="mx-auto grid max-w-6xl gap-12 px-4 pb-16 pt-10 md:grid-cols-[1.15fr_1fr] md:gap-10 md:px-6 md:pb-24 md:pt-16">
+        <div class="flex flex-col gap-7">
+          <p class="font-mono text-sm uppercase tracking-[0.08em] text-muted">Fennick Valley &middot; since 1889</p>
+          <h1 class="font-display text-2xl leading-[0.95] text-ink sm:text-display lg:text-hero">A valley, pressed flat.</h1>
+          <p class="max-w-lg text-base text-ink sm:text-lg sm:leading-snug">48,210 plants from the Fennick Valley, dried between newspaper, glued to cotton sheets and filed in twelve oak cabinets. Every sheet is scanned and free to look at.</p>
+          <form class="flex max-w-xl flex-col gap-2" role="search" onsubmit="return false">
+            <label for="q" class="font-mono text-sm uppercase tracking-[0.06em] text-ink">Latin name, collector or place</label>
+            <div class="flex flex-col gap-2 sm:flex-row">
+              <input id="q" type="search" class="block min-h-11 w-full rounded-slip border border-edge bg-surface px-3 py-2 font-body text-base text-ink placeholder:text-muted hover:border-ink focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" placeholder="Polystichum, Marrow, Fennick Ridge">
+              <button type="submit" class="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-slip font-body text-base font-semibold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink bg-accent px-5 text-accent-ink hover:bg-accent-press active:bg-accent-press shrink-0"><svg aria-hidden="true" viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>Search the sheets</button>
+            </div>
+          </form>
+          <p class="text-sm text-muted">Or browse by <a href="#" class="text-ink underline decoration-edge underline-offset-4 hover:decoration-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">family</a>, <a href="#" class="text-ink underline decoration-edge underline-offset-4 hover:decoration-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">collector</a> or <a href="#" class="text-ink underline decoration-edge underline-offset-4 hover:decoration-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">decade</a>.</p>
+        </div>
+        <div class="relative mx-auto w-full max-w-sm md:max-w-none md:pl-8">
+          <div aria-hidden="true" class="absolute inset-0 translate-x-3 translate-y-3 border border-line bg-surface md:left-8"></div>
+          <div class="relative"><figure class="relative aspect-[29/42] w-full overflow-hidden border border-line bg-surface ">
+        <div class="absolute left-[-1%] top-[3%] h-[68%] aspect-[200/320] text-ink"><svg aria-hidden="true" viewBox="0 0 200 320" class="h-full w-full" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M104 312C96 220 118 110 92 14M102.4 283.9Q91.3 263.2 67.7 264Q78.9 284.7 102.4 283.9ZM102.4 283.9L74 267.5M102.3 278.7Q127.5 278.2 138.4 255.5Q113.2 256.1 102.3 278.7ZM102.3 278.7L131.9 259.7M102.1 266.6Q88.8 241.2 60.2 241Q73.5 266.4 102.1 266.6ZM102.1 266.6L67.7 245.6M102.1 261.3Q132.2 261 146.2 234.4Q116.1 234.7 102.1 261.3ZM102.1 261.3L138.2 239.3M102.2 249Q87.3 219.6 54.3 218.6Q69.3 248 102.2 249ZM102.2 249L62.9 224.1M102.3 243.7Q136.4 243.7 153 213.9Q118.9 213.9 102.3 243.7ZM102.3 243.7L143.9 219.2M102.6 231.2Q87.2 200.3 52.8 198.7Q68.1 229.6 102.6 231.2ZM102.6 231.2L61.7 204.5M102.8 225.8Q136.5 226.2 153.2 196.8Q119.5 196.5 102.8 225.8ZM102.8 225.8L144.2 202M103.2 213.2Q89.2 184.4 57.3 182.8Q71.2 211.6 103.2 213.2ZM103.2 213.2L65.5 188.3M103.4 207.7Q134.6 208.4 150.1 181.2Q118.8 180.6 103.4 207.7ZM103.4 207.7L141.7 186M103.8 195Q91.1 168.4 61.7 167.1Q74.4 193.7 103.8 195ZM103.8 195L69.3 172.1M104 189.5Q132.7 190.2 146.7 165.2Q118.1 164.5 104 189.5ZM104 189.5L139 169.6M104.4 176.7Q92.9 152.5 66 151.5Q77.6 175.8 104.4 176.7ZM104.4 176.7L72.9 156M104.6 171.2Q130.7 171.9 143.2 149Q117.1 148.3 104.6 171.2ZM104.6 171.2L136.2 153M104.9 158.4Q94.4 136.5 70.1 136Q80.6 157.9 104.9 158.4ZM104.9 158.4L76.4 140.1M105 152.9Q128.5 153.4 139.4 132.5Q115.9 132 105 152.9ZM105 152.9L133.2 136.2M105.1 140Q95.7 120.5 74 120.6Q83.5 140.1 105.1 140ZM105.1 140L79.6 124.1M105.2 134.5Q126 134.8 135.2 116Q114.3 115.8 105.2 134.5ZM105.2 134.5L129.8 119.4M105.1 121.6Q96.6 104.6 77.6 105.4Q86.1 122.3 105.1 121.6ZM105.1 121.6L82.6 108.3M105 116.1Q123.1 116.2 130.5 99.6Q112.4 99.5 105 116.1ZM105 116.1L125.9 102.6M104.5 103.3Q97.1 88.8 80.9 90.1Q88.3 104.6 104.5 103.3ZM104.5 103.3L85.2 92.5M104.3 97.8Q119.7 97.7 125.4 83.4Q110 83.5 104.3 97.8ZM104.3 97.8L121.6 86M103.5 85.1Q97.2 73.1 83.8 74.9Q90.1 86.9 103.5 85.1ZM103.5 85.1L87.4 76.8M103.1 79.7Q115.8 79.5 119.7 67.4Q107 67.6 103.1 79.7ZM103.1 79.7L116.7 69.6M101.8 67Q96.8 57.5 86.4 59.8Q91.4 69.2 101.8 67ZM101.8 67L89.1 61.1M101.2 61.6Q111 61.5 113.3 51.9Q103.5 52 101.2 61.6ZM101.2 61.6L111.1 53.7M99.4 49.1Q95.9 42.1 88.5 44.6Q92 51.5 99.4 49.1ZM99.4 49.1L90.4 45.4M98.5 43.8Q105.5 43.9 106.2 37Q99.3 36.9 98.5 43.8ZM98.5 43.8L104.9 38.2M96.2 31.4Q94.4 26.9 90.2 29.3Q92 33.8 96.2 31.4ZM96.2 31.4L91.3 29.7M95 26.2Q98.9 26.8 98.3 22.9Q94.4 22.3 95 26.2ZM95 26.2L97.7 23.5M94.6 24.1Q98.7 15.5 91.1 9.5Q87 18.2 94.6 24.1ZM94.6 24.1L91.7 12.2"/></svg><span aria-hidden="true" class="tape absolute h-[4%] w-[26%] -translate-x-1/2 -translate-y-1/2" style="left:51.2%;top:88.7%;rotate:-9deg"></span><span aria-hidden="true" class="tape absolute h-[4%] w-[26%] -translate-x-1/2 -translate-y-1/2" style="left:52%;top:59%;rotate:7deg"></span><span aria-hidden="true" class="tape absolute h-[4%] w-[26%] -translate-x-1/2 -translate-y-1/2" style="left:52.1%;top:30.4%;rotate:-4deg"></span></div>
+        <span aria-hidden="true" class="stamp absolute right-[7%] top-[5%] -rotate-6 px-1.5 py-0.5 text-[10px] sm:text-xs">WH 031877</span>
+        <div aria-hidden="true" class="absolute right-[7%] top-[14%] text-ink"><svg aria-hidden="true" viewBox="0 0 48 24" preserveAspectRatio="none" class="h-5 w-20" fill="currentColor"><rect x="0" y="0" width="1" height="24"/><rect x="3" y="0" width="2" height="24"/><rect x="7" y="0" width="1" height="24"/><rect x="9" y="0" width="1" height="24"/><rect x="11" y="0" width="1" height="24"/><rect x="13" y="0" width="1" height="24"/><rect x="15" y="0" width="1" height="24"/><rect x="17" y="0" width="2" height="24"/><rect x="21" y="0" width="2" height="24"/><rect x="24" y="0" width="1" height="24"/><rect x="27" y="0" width="3" height="24"/><rect x="31" y="0" width="2" height="24"/><rect x="34" y="0" width="2" height="24"/><rect x="38" y="0" width="1" height="24"/><rect x="41" y="0" width="2" height="24"/><rect x="45" y="0" width="1" height="24"/></svg></div>
+        <figcaption class="absolute bottom-[4%] right-[5%] w-[58%] border border-edge bg-surface p-2 sm:p-3">
+          <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Whitlow Herbarium</p>
+          <p class="binomial mt-0.5 text-sm leading-tight text-ink sm:text-base">Polystichum munitum</p>
+          <div class="mt-2"><dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 font-mono text-[11px] leading-snug text-ink sm:text-xs">
+            <dt class="text-muted">Fam.</dt><dd>Dryopteridaceae</dd>
+            <dt class="text-muted">Loc.</dt><dd>Fennick Ridge, north slope, 420 m</dd>
+            <dt class="text-muted">Coll.</dt><dd>E. Marrow 212</dd>
+            <dt class="text-muted">Date</dt><dd>14 Jun 1931</dd>
+          </dl></div>
+        </figcaption>
+        <div aria-hidden="true" class="absolute bottom-[5%] left-[6%] text-ink"><svg aria-hidden="true" viewBox="0 0 101 9" class="h-2.5 w-16"><rect x="0" y="2" width="20" height="5" fill="currentColor" stroke="currentColor" stroke-width="0.8"/><rect x="20" y="2" width="20" height="5" fill="none" stroke="currentColor" stroke-width="0.8"/><rect x="40" y="2" width="20" height="5" fill="currentColor" stroke="currentColor" stroke-width="0.8"/><rect x="60" y="2" width="20" height="5" fill="none" stroke="currentColor" stroke-width="0.8"/><rect x="80" y="2" width="20" height="5" fill="currentColor" stroke="currentColor" stroke-width="0.8"/></svg></div>
+      </figure></div>
+        </div>
+      </section>
+
+      <section class="border-y border-ink bg-surface">
+        <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-[1fr_1.2fr] md:gap-16 md:px-6 md:py-20">
+          <div class="mx-auto w-full max-w-xs md:max-w-sm"><figure class="relative aspect-[29/42] w-full overflow-hidden border border-line bg-surface ">
+        <div class="absolute left-[-1%] top-[3%] h-[68%] aspect-[200/320] text-ink"><svg aria-hidden="true" viewBox="0 0 200 320" class="h-full w-full" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M96 314C112 230 78 130 110 40M99.8 283.1L95.9 279.9C103.7 261.5 79 246.8 59.3 250M95.9 279.9C79.4 291.2 60.1 269.9 59.3 250M95.9 279.9L62.9 253M85.7 271.6Q86.3 264.8 84.8 257.6M85.7 271.6Q79.1 273.6 71.9 273.5M76.9 264.4Q77.5 257.6 76 250.4M76.9 264.4Q70.3 266.4 63.1 266.3M100.5 259.9L104.6 257C119.7 268.8 139.6 249.7 141.6 230.7M104.6 257C98.4 238.8 123 226.4 141.6 230.7M104.6 257L137.9 233.3M115 249.6Q121.1 251.9 128.1 252.3M115 249.6Q114.8 243.1 116.7 236.3M123.9 243.3Q130 245.6 137 246M123.9 243.3Q123.7 236.7 125.6 230M100.1 236.2L95.9 233.4C101.3 215.8 77.3 204.7 59.6 209.4M95.9 233.4C81.8 245.2 62.2 227.6 59.6 209.4M95.9 233.4L63.2 211.8M85.7 226.7Q85.7 220.4 83.7 214M85.7 226.7Q80 229.1 73.3 229.7M77 220.9Q77 214.7 74.9 208.3M77 220.9Q71.2 223.4 64.6 224M98.9 212L102.8 208.9C117.2 218.9 134.3 200.3 135.2 182.8M102.8 208.9C96.1 192.7 117.9 179.9 135.2 182.8M102.8 208.9L132 185.4M111.9 201.6Q117.6 203.4 124 203.4M111.9 201.6Q111.3 195.6 112.7 189.4M119.6 195.3Q125.4 197.1 131.8 197.1M119.6 195.3Q119.1 189.4 120.5 183.1M97.5 187.7L93.2 185C97.8 168.9 75.8 159.2 59.7 163.8M93.2 185C80.6 196 62.4 180.3 59.7 163.8M93.2 185L63.1 165.9M83.9 179.1Q83.7 173.3 81.7 167.6M83.9 179.1Q78.6 181.4 72.6 182.1M75.8 174Q75.7 168.3 73.7 162.5M75.8 174Q70.6 176.3 64.5 177M96.2 163.1L100.2 160C113.1 169.3 128.9 152.8 130 136.9M100.2 160C94.4 145.2 114.4 134 130 136.9M100.2 160L127 139.2M108.5 153.6Q113.7 155.3 119.5 155.4M108.5 153.6Q108.1 148.1 109.5 142.5M115.7 148Q120.8 149.7 126.6 149.8M115.7 148Q115.3 142.6 116.6 136.9M95.7 138.5L91.6 135.6C96.5 121.3 77.1 111.4 62.4 114.8M91.6 135.6C79.7 144.9 64.1 129.8 62.4 114.8M91.6 135.6L65.3 116.9M83.4 129.8Q83.6 124.6 82.1 119.3M83.4 129.8Q78.6 131.6 73.1 131.9M76.4 124.8Q76.6 119.6 75.1 114.3M76.4 124.8Q71.6 126.6 66.1 126.9M96.3 113.9L100.5 111.2C111.3 120.6 126.8 107.1 129.1 93M100.5 111.2C96.5 97.4 115.3 89.1 129.1 93M100.5 111.2L126.2 94.8M108.5 106.1Q113 108.1 118.1 108.6M108.5 106.1Q108.6 101.2 110.3 96.3M115.3 101.7Q119.8 103.7 125 104.2M115.3 101.7Q115.4 96.8 117.1 91.9M98.5 89.4L94.8 86C100.8 73.9 84.8 63 71.4 64.2M94.8 86C83.2 92.9 71.1 77.7 71.4 64.2M94.8 86L73.7 66.4M88.2 79.9Q89 75.4 88.3 70.5M88.2 79.9Q83.8 81 78.9 80.6M82.6 74.7Q83.4 70.1 82.7 65.3M82.6 74.7Q78.1 75.8 73.2 75.4M99.2 83.9L85 76.6M101.1 72.8L122.9 69.9M104.2 59L94.1 52.6M107.3 48.1L117.3 47.9M95.9 151.1L112.8 145.1M110 40Q115.7 37.2 113 31.5Q107.4 34.3 110 40ZM110 40L112.5 33"/><circle cx="85" cy="81.6" r="5.5"/><path d="M83.4 85.8l1.6 -1.4l1.6 1.4"/><circle cx="122.9" cy="74.9" r="5.5"/><path d="M121.3 79.1l1.6 -1.4l1.6 1.4"/><circle cx="94.1" cy="57.6" r="5.5"/><path d="M92.5 61.8l1.6 -1.4l1.6 1.4"/><circle cx="117.3" cy="52.9" r="5.5"/><path d="M115.7 57.1l1.6 -1.4l1.6 1.4"/><circle cx="112.8" cy="150.1" r="5.5"/><path d="M111.2 154.3l1.6 -1.4l1.6 1.4"/></svg><span aria-hidden="true" class="tape absolute h-[4%] w-[26%] -translate-x-1/2 -translate-y-1/2" style="left:49.7%;top:90.1%;rotate:-9deg"></span><span aria-hidden="true" class="tape absolute h-[4%] w-[26%] -translate-x-1/2 -translate-y-1/2" style="left:49.1%;top:63%;rotate:7deg"></span><span aria-hidden="true" class="tape absolute h-[4%] w-[26%] -translate-x-1/2 -translate-y-1/2" style="left:48%;top:36.7%;rotate:-4deg"></span></div>
+        <span aria-hidden="true" class="stamp absolute right-[7%] top-[5%] -rotate-6 px-1.5 py-0.5 text-[10px] sm:text-xs">WH 008412</span>
+        <div aria-hidden="true" class="absolute right-[7%] top-[14%] text-ink"><svg aria-hidden="true" viewBox="0 0 47 24" preserveAspectRatio="none" class="h-5 w-20" fill="currentColor"><rect x="0" y="0" width="1" height="24"/><rect x="3" y="0" width="2" height="24"/><rect x="7" y="0" width="1" height="24"/><rect x="9" y="0" width="1" height="24"/><rect x="11" y="0" width="1" height="24"/><rect x="13" y="0" width="1" height="24"/><rect x="15" y="0" width="1" height="24"/><rect x="17" y="0" width="1" height="24"/><rect x="19" y="0" width="3" height="24"/><rect x="23" y="0" width="2" height="24"/><rect x="26" y="0" width="2" height="24"/><rect x="30" y="0" width="3" height="24"/><rect x="34" y="0" width="2" height="24"/><rect x="37" y="0" width="1" height="24"/><rect x="40" y="0" width="3" height="24"/><rect x="44" y="0" width="2" height="24"/></svg></div>
+        <figcaption class="absolute bottom-[4%] right-[5%] w-[58%] border border-edge bg-surface p-2 sm:p-3">
+          <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Whitlow Herbarium</p>
+          <p class="binomial mt-0.5 text-sm leading-tight text-ink sm:text-base">Vaccinium ovatum</p>
+          <div class="mt-2"><dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 font-mono text-[11px] leading-snug text-ink sm:text-xs">
+            <dt class="text-muted">Fam.</dt><dd>Ericaceae</dd>
+            <dt class="text-muted">Loc.</dt><dd>Orrin Head, sea bluff</dd>
+            <dt class="text-muted">Coll.</dt><dd>A. Whitlow 37</dd>
+            <dt class="text-muted">Date</dt><dd>2 Sep 1904</dd>
+          </dl></div>
+        </figcaption>
+        <div aria-hidden="true" class="absolute bottom-[5%] left-[6%] text-ink"><svg aria-hidden="true" viewBox="0 0 101 9" class="h-2.5 w-16"><rect x="0" y="2" width="20" height="5" fill="currentColor" stroke="currentColor" stroke-width="0.8"/><rect x="20" y="2" width="20" height="5" fill="none" stroke="currentColor" stroke-width="0.8"/><rect x="40" y="2" width="20" height="5" fill="currentColor" stroke="currentColor" stroke-width="0.8"/><rect x="60" y="2" width="20" height="5" fill="none" stroke="currentColor" stroke-width="0.8"/><rect x="80" y="2" width="20" height="5" fill="currentColor" stroke="currentColor" stroke-width="0.8"/></svg></div>
+      </figure></div>
+          <div class="flex flex-col gap-6 md:pt-6">
+            <p class="font-mono text-sm uppercase tracking-[0.08em] text-muted">Sheet of the month &middot; December</p>
+            <h2 class="text-xl leading-tight text-ink sm:text-2xl"><span class="binomial">Vaccinium ovatum</span><span class="mt-2 block font-body text-base text-muted">Evergreen huckleberry, collected by Ada Whitlow</span></h2>
+            <p class="max-w-prose text-base text-ink">Ada Whitlow took this sprig from the bluff at Orrin Head in September 1904, the year she opened the herbarium in her front room. The berries have pressed to black, but the leaves still show the fine teeth that tell this huckleberry from its neighbours.</p>
+            <div class="flex flex-col gap-3">
+              <p class="font-mono text-sm uppercase tracking-[0.08em] text-muted">Determination slips</p>
+              <ol class="flex max-w-md flex-col gap-2">
+            <li class="border border-edge bg-surface px-3 py-2 ">
+              <p class="font-mono text-sm text-muted">A. Whitlow &middot; 1904</p>
+              <p class="text-base text-ink"><span class="binomial">Vaccinium ovatum</span> Pursh</p>
+            </li>
+            <li class="border border-edge bg-surface px-3 py-2 sm:ml-4">
+              <p class="font-mono text-sm text-muted">R. Haldane &middot; 1952</p>
+              <p class="text-base text-ink">Confirmed, leaf margin checked</p>
+            </li>
+            <li class="border border-edge bg-surface px-3 py-2 sm:ml-8">
+              <p class="font-mono text-sm text-muted">Digitised &middot; 2019</p>
+              <p class="text-base text-ink">Barcoded and scanned at 600 dpi</p>
+            </li>
+              </ol>
+            </div>
+            <a href="#" class="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-slip font-body text-base font-semibold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink border border-ink bg-surface px-5 text-ink hover:bg-line active:bg-line self-start">View the full sheet</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-20">
+        <h2 class="font-mono text-sm uppercase tracking-[0.08em] text-muted">The collection</h2>
+        <dl class="mt-6 border-t border-ink">
+          <div class="grid gap-1 border-b border-line py-5 sm:grid-cols-[14rem_10rem_1fr] sm:items-baseline sm:gap-6">
+            <dd class="order-1 font-display text-2xl leading-none text-ink sm:text-2xl">48,210</dd>
+            <dt class="order-2 font-mono text-sm uppercase tracking-[0.08em] text-muted">sheets</dt>
+            <dd class="order-3 max-w-md text-base text-ink">Mounted, barcoded and scanned. About 300 more arrive each summer.</dd>
+          </div>
+          <div class="grid gap-1 border-b border-line py-5 sm:grid-cols-[14rem_10rem_1fr] sm:items-baseline sm:gap-6">
+            <dd class="order-1 font-display text-2xl leading-none text-ink sm:text-2xl">164</dd>
+            <dt class="order-2 font-mono text-sm uppercase tracking-[0.08em] text-muted">families</dt>
+            <dd class="order-3 max-w-md text-base text-ink">Heaviest in sedges, ferns and heaths, the plants of a wet valley.</dd>
+          </div>
+          <div class="grid gap-1 border-b border-line py-5 sm:grid-cols-[14rem_10rem_1fr] sm:items-baseline sm:gap-6">
+            <dd class="order-1 font-display text-2xl leading-none text-ink sm:text-2xl">1889</dd>
+            <dt class="order-2 font-mono text-sm uppercase tracking-[0.08em] text-muted">oldest sheet</dt>
+            <dd class="order-3 max-w-md text-base text-ink">A moss from Sallow Marsh, labelled in pencil by an unknown hand.</dd>
+          </div>
+          <div class="grid gap-1 border-b border-line py-5 sm:grid-cols-[14rem_10rem_1fr] sm:items-baseline sm:gap-6">
+            <dd class="order-1 font-display text-2xl leading-none text-ink sm:text-2xl">3,102</dd>
+            <dt class="order-2 font-mono text-sm uppercase tracking-[0.08em] text-muted">labels to read</dt>
+            <dd class="order-3 max-w-md text-base text-ink">Handwritten labels we have scanned but not yet typed up.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="bg-leaf-tint">
+        <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-2 md:items-center md:px-6 md:py-20">
+          <div class="flex flex-col gap-5">
+            <p class="font-mono text-sm uppercase tracking-[0.08em] text-ink">Volunteer from home</p>
+            <h2 class="font-display text-xl leading-tight text-ink sm:text-2xl">Help us read the labels.</h2>
+            <p class="max-w-md text-base text-ink">Pick a folder, read the handwriting on each label and type what it says. Ten minutes is about four sheets. A curator checks every one before it goes public.</p>
+            <a href="#" class="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-slip font-body text-base font-semibold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink border border-ink bg-surface px-5 text-ink hover:bg-line active:bg-line self-start"><svg aria-hidden="true" viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 13.5 3 11l7.5-7.5 2 2L5 13l-2.5.5Z"/><path d="m9 5 2 2"/></svg>Start with Folder 31</a>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+            <figure class="relative border border-edge bg-surface p-4">
+              <span aria-hidden="true" class="tape absolute -top-1.5 left-6 h-3 w-12 -rotate-3"></span>
+              <figcaption class="font-mono text-xs uppercase tracking-[0.08em] text-muted">On the label</figcaption>
+              <p class="mt-3 font-display text-lg italic leading-snug text-ink">Polystichum munitum<br>Fennick Ridge, N. slope<br>abt. 1400 ft, under firs<br>E. Marrow 212, June 14. 31</p>
+            </figure>
+            <figure class="border border-ink bg-surface p-4">
+              <figcaption class="font-mono text-xs uppercase tracking-[0.08em] text-muted">Typed by a volunteer</figcaption>
+              <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 font-mono text-sm text-ink">
+                <dt class="text-muted">Taxon</dt><dd class="binomial text-base">Polystichum munitum</dd>
+                <dt class="text-muted">Loc.</dt><dd>Fennick Ridge, N. slope</dd>
+                <dt class="text-muted">Elev.</dt><dd>1400 ft</dd>
+                <dt class="text-muted">Coll.</dt><dd>E. Marrow 212</dd>
+                <dt class="text-muted">Date</dt><dd>1931-06-14</dd>
+              </dl>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-[1fr_1.4fr] md:px-6 md:py-20">
+        <div class="flex flex-col gap-4">
+          <h2 class="font-display text-xl leading-tight text-ink">Visit the cabinets</h2>
+          <p class="max-w-sm text-base text-ink">The reading room is on the first floor of the old Whitlow house, 14 Mill Lane, Fennick. Book a desk two days ahead and tell us which folders you need.</p>
+          <a href="#" class="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-slip font-body text-base font-semibold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink px-1 text-ink underline decoration-edge decoration-1 underline-offset-[5px] hover:decoration-ink self-start">Book a desk</a>
+        </div>
+        <table class="w-full border-collapse self-start text-left">
+          <caption class="sr-only">Reading room hours</caption>
+          <tbody class="font-mono text-base">
+            <tr class="border-b border-line"><th scope="row" class="py-3 pr-6 font-normal text-muted">Tue to Thu</th><td class="py-3 text-ink">10:00 to 16:00</td></tr>
+            <tr class="border-b border-line"><th scope="row" class="py-3 pr-6 font-normal text-muted">Fri</th><td class="py-3 text-ink">10:00 to 13:00</td></tr>
+            <tr class="border-b border-line"><th scope="row" class="py-3 pr-6 font-normal text-muted">Sat</th><td class="py-3 text-ink">first Saturday of the month only</td></tr>
+            <tr class="border-b border-line"><th scope="row" class="py-3 pr-6 font-normal text-muted">Sun, Mon</th><td class="py-3 text-ink">closed</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+    <footer class="border-t border-ink">
+      <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 md:flex-row md:items-end md:justify-between md:px-6">
+        <div>
+          <p class="font-display text-lg text-ink">Whitlow Herbarium</p>
+          <p class="font-mono text-sm text-muted">Index Herbariorum code WH &middot; 14 Mill Lane, Fennick</p>
+        </div>
+        <div aria-hidden="true" class="text-ink"><svg aria-hidden="true" viewBox="0 0 37 24" preserveAspectRatio="none" class="h-6 w-32" fill="currentColor"><rect x="0" y="0" width="1" height="24"/><rect x="3" y="0" width="2" height="24"/><rect x="7" y="0" width="1" height="24"/><rect x="9" y="0" width="1" height="24"/><rect x="11" y="0" width="1" height="24"/><rect x="13" y="0" width="1" height="24"/><rect x="15" y="0" width="1" height="24"/><rect x="17" y="0" width="1" height="24"/><rect x="19" y="0" width="1" height="24"/><rect x="21" y="0" width="1" height="24"/><rect x="23" y="0" width="1" height="24"/><rect x="25" y="0" width="1" height="24"/><rect x="27" y="0" width="1" height="24"/><rect x="29" y="0" width="1" height="24"/><rect x="31" y="0" width="2" height="24"/><rect x="34" y="0" width="1" height="24"/></svg></div>
+      </div>
+    </footer>
+  </div>
+  <!-- snippet:end -->
+</body>
+</html>

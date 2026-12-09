@@ -1,0 +1,244 @@
+{
+  "slug": "herbarium",
+  "number": 14,
+  "name": "Herbarium",
+  "tagline": "Every record pressed, mounted and labelled.",
+  "description": "A system taken from the cabinets of a natural history herbarium. Content sits on mounted sheets held down with strips of linen tape, every record ends in a typed label box, and Latin names run in italic Fell type. The only colour that acts is the oxblood of the accession stamp, used for the one primary action, the selected state and the stamp itself.",
+  "tags": [
+    "light",
+    "archival",
+    "editorial",
+    "museum",
+    "textured"
+  ],
+  "defaultMode": "light",
+  "useCases": [
+    "museum and collection catalogues",
+    "archive and records management tools",
+    "citizen science and transcription projects",
+    "plant nurseries and seed libraries"
+  ],
+  "fonts": [
+    {
+      "family": "IM Fell English",
+      "role": "headings, figures and italic Latin names",
+      "weights": [
+        400
+      ],
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Public+Sans:wght@400;600&family=Cutive+Mono&display=swap"
+    },
+    {
+      "family": "Public Sans",
+      "role": "body text, field values and buttons",
+      "weights": [
+        400,
+        600
+      ],
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Public+Sans:wght@400;600&family=Cutive+Mono&display=swap"
+    },
+    {
+      "family": "Cutive Mono",
+      "role": "typed label text: accession numbers, dates, field labels and counts",
+      "weights": [
+        400
+      ],
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Public+Sans:wght@400;600&family=Cutive+Mono&display=swap"
+    }
+  ],
+  "typeScale": {
+    "ratio": 1.5,
+    "steps": {
+      "xs": "12px",
+      "sm": "14px",
+      "base": "16px",
+      "lg": "24px",
+      "xl": "36px",
+      "2xl": "54px",
+      "display": "81px",
+      "hero": "122px"
+    }
+  },
+  "palette": [
+    {
+      "token": "--color-bg",
+      "light": "#ECE5D3",
+      "dark": "#171511",
+      "role": "mount board, the page behind every sheet"
+    },
+    {
+      "token": "--color-surface",
+      "light": "#F8F4E8",
+      "dark": "#211E18",
+      "role": "cotton rag sheets, label boxes and fields"
+    },
+    {
+      "token": "--color-ink",
+      "light": "#2A2520",
+      "dark": "#EDE5D0",
+      "role": "iron gall ink: text, drawings and focus rings"
+    },
+    {
+      "token": "--color-muted",
+      "light": "#625A4C",
+      "dark": "#A99F89",
+      "role": "secondary text and typed field names"
+    },
+    {
+      "token": "--color-line",
+      "light": "#D8CDB5",
+      "dark": "#363128",
+      "role": "hairline rules and sheet edges"
+    },
+    {
+      "token": "--color-edge",
+      "light": "#887D67",
+      "dark": "#7F7560",
+      "role": "control and label box edges that need 3:1"
+    },
+    {
+      "token": "--color-accent",
+      "light": "#9A2B1E",
+      "dark": "#E0705A",
+      "role": "oxblood stamp ink: the one primary action, the selected state, accession stamps"
+    },
+    {
+      "token": "--color-accent-press",
+      "light": "#7A2016",
+      "dark": "#EA9180",
+      "role": "hovered and pressed stamp ink"
+    },
+    {
+      "token": "--color-accent-ink",
+      "light": "#F8F4E8",
+      "dark": "#171511",
+      "role": "text on stamp ink"
+    },
+    {
+      "token": "--color-leaf",
+      "light": "#4C6838",
+      "dark": "#9CBA82",
+      "role": "pressed leaf green: verified determinations, never actions"
+    },
+    {
+      "token": "--color-leaf-tint",
+      "light": "#DCE2C8",
+      "dark": "#25301E",
+      "role": "family folder fill and verified badges"
+    },
+    {
+      "token": "--color-tape",
+      "light": "#D9C79A",
+      "dark": "#5A4E37",
+      "role": "linen mounting tape and text selection, decorative only"
+    },
+    {
+      "token": "--color-scrim",
+      "light": "#2A2520",
+      "dark": "#000000",
+      "role": "backdrop behind dialogs, used at 50 percent"
+    }
+  ],
+  "allowedGradients": [],
+  "rules": {
+    "do": [
+      "Put records on mounted sheets: a surface panel with a 1px line edge, held down by two or three strips of tape",
+      "End every record with a typed label box: field names in muted Cutive Mono, values in ink",
+      "Set Latin names in italic IM Fell English with the binomial utility, and keep the author and year in roman",
+      "Spend oxblood on one primary action, the selected state and the accession stamp, nothing else",
+      "Draw plants as single weight ink line drawings with currentColor so they follow the mode"
+    ],
+    "dont": [
+      "Do not use shadows, or radii above 2px except on round toggles and radio dots",
+      "Do not use leaf green for buttons or links; it marks a verified determination",
+      "Do not set body text or buttons in Cutive Mono; it is for typed label text and numbers",
+      "Do not tilt anything except tape strips and stamps, and keep tilts under 10 degrees",
+      "Do not use photographs of plants with coloured backgrounds; use line drawings or plain scans"
+    ]
+  },
+  "components": [
+    {
+      "id": "button",
+      "name": "Button",
+      "file": "components/button.html",
+      "notes": "Primary is a stamp ink fill, secondary a 1px ink outline on sheet paper, ghost an underlined label. All 44 px tall with a 2 px radius."
+    },
+    {
+      "id": "input",
+      "name": "Input",
+      "file": "components/input.html",
+      "notes": "Typed uppercase label above a sheet coloured field. Errors take a 2 px stamp ink edge and a sentence saying what to fix."
+    },
+    {
+      "id": "select",
+      "name": "Select",
+      "file": "components/select.html",
+      "notes": "The input field with a chevron; a native select so the option list stays with the platform."
+    },
+    {
+      "id": "checkbox-toggle",
+      "name": "Checkbox and toggle",
+      "file": "components/checkbox-toggle.html",
+      "notes": "Square checkbox filled with stamp ink when on. The toggle slides an ink knob along a ruled track and turns stamp ink when on."
+    },
+    {
+      "id": "badge",
+      "name": "Badge",
+      "file": "components/badge.html",
+      "notes": "Typed labels with a 1px edge. Verified determinations take leaf tint; type specimens take a small stamp."
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "file": "components/card.html",
+      "notes": "A mounted sheet thumbnail, the italic Latin name, then accession, year and locality in a typed row."
+    },
+    {
+      "id": "navbar",
+      "name": "Navbar",
+      "file": "components/navbar.html",
+      "notes": "Fell wordmark with a typed founding year, quiet links underlined on the current page, one primary action. The mobile menu is a details disclosure."
+    },
+    {
+      "id": "modal",
+      "name": "Modal and sheet",
+      "file": "components/modal.html",
+      "notes": "A loan request on a sheet with a typed label header and a strip of tape. Rises from the bottom on phones, floats from md up."
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "file": "components/table.html",
+      "notes": "The accession register: typed numbers, italic names, roman families and a status badge. Scrolls sideways on narrow screens."
+    },
+    {
+      "id": "bento",
+      "name": "Bento grid",
+      "file": "components/bento.html",
+      "notes": "One mounted sheet takes the tall tile, Fell figures take the corners and a field notebook quote fills the long tile."
+    },
+    {
+      "id": "empty-state",
+      "name": "Empty state",
+      "file": "components/empty-state.html",
+      "notes": "An unmounted sheet with dashed tape marks and a blank label box, one plain sentence and one ghost action."
+    },
+    {
+      "id": "toast",
+      "name": "Toast",
+      "file": "components/toast.html",
+      "notes": "A slip of sheet paper with a tape strip and one typed line. Failures take a 2 px stamp ink edge and a retry."
+    }
+  ],
+  "pages": [
+    {
+      "id": "landing",
+      "name": "Landing",
+      "file": "pages/landing.html"
+    },
+    {
+      "id": "app",
+      "name": "Transcription desk",
+      "file": "pages/app.html"
+    }
+  ]
+}
